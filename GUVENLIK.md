@@ -11,23 +11,26 @@ Bildirimlerini okuyan, mağaza dışından gelen bir uygulamadan şüphelenmen n
 - **Uygulama internete çıkamaz.** İnternet izni yok; bağlanmayı denediğimde Android bağlantıyı reddetti. Okuduğu bildirimi bir sunucuya gönderemez.
 - **Yalnız seçtiklerin saate gider:** WhatsApp, SMS ve aramalar. Diğer uygulamaların bildirimleri içeriğine bakılmadan atlanır.
 - **Doğrulama kodları saate gitmez.** Kod içeren SMS'te yalnız "doğrulama kodu içeriyor" yazar. Bu süzgeç kelimelere bakar, alışılmadık bir mesajı kaçırabilir. Bankanı **Engellenen SMS gönderenler**'e eklersen mesajı hiç gitmez.
-- **Kod açık.** İndirdiğin dosyanın buradaki koddan çıktığı her değişiklikte GitHub'ın bilgisayarında karşılaştırılır.
+- **Kod açık.** GitHub'ın bilgisayarı kodu baştan derler ve yayımladığım dosyayla içeriğini karşılaştırır.
 
 ## Yaptığım testler
 
-Sonuçlar 24 Aralık 2026 tarihli 1.5 sürümüne aittir.
+Sonuçlar 24 Aralık 2026 tarihli 1.5.1 sürümüne aittir.
 
 | Test | Sonuç | Kendin dene |
 |---|---|---|
 | **İnternete çıkma denemesi.** Uygulamanın kimliğiyle bir sunucuya bağlanmayı denedim; aynı telefonda başka bir program bağlanabiliyordu | Android reddetti: `Operation not permitted` | Aşağıdaki izin denetimi |
 | **İzin denetimi.** Kurulum dosyasındaki bütün izinler ve dışarıya açık parçalar | İnternet, konum, rehber, SMS okuma, arama kaydı, kamera ve mikrofon yok. Dışarı açık 6 parça var: biri uygulamanın simgesi, kalan beşine yalnız Android'in kendisi ulaşabilir | `python araclar/denetle.py uygulama.apk` |
 | **Telefonda saldırı denemesi.** Yabancı bir uygulama gibi iç ekranları açmayı, saate komut göndermeyi, hava eklentisini kullanmayı ve bozuk veriyle çökertmeyi denedim | 22 kontrolün 22'si geçti | `python araclar/telefon_testi.py` |
-| **Kütüphanelerde bilinen açık.** 188 parça, Google'ın OSV veritabanıyla | Kalan açık yok | [Otomatik denetim](https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml) |
+| **Kütüphanelerde bilinen açık.** 186 parça, Google'ın OSV veritabanıyla | Kalan açık yok | [Otomatik denetim](https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml) |
 | **Sızmış parola ve anahtar.** Gitleaks ile bütün geçmiş | Benim eklediğim kodda yok. Gadgetbridge'den gelen 39 uyarının türüne baktım: ayar adları ve herkese açık protokol sabitleri | Otomatik denetim |
 | **Kod taraması.** Semgrep, 130 kural, saatle konuşan ve benim yazdığım bölümler | 9 uyarı: 6'sı aşağıda düzeltildi, 3'ü zararsız | `semgrep scan --config p/java --config p/kotlin` |
+| **Yayımlanan dosya bu koddan mı çıkmış?** GitHub kodu baştan derleyip imza dışındaki bütün dosyaları karşılaştırır | Hepsi aynı | `python araclar/karsilastir.py` |
 | **Birim testleri.** Kod gizleme, bildirim süzme, hava durumu ve saat protokolü | 288 test, hata yok (3'ü atlandı) | Otomatik denetim |
 
-Otomatik denetim her değişiklikte ve her pazartesi yeniden çalışır.
+Otomatik denetim her değişiklikte ve her pazartesi, dosya karşılaştırması her yeni sürümde ve her pazartesi çalışır.
+
+Semgrep'i kendin çalıştırırsan kadran dosyası uyarısını hâlâ görürsün: araç, okumadan önce eklediğim denetimi tanımıyor.
 
 ## Bulduğum ve düzelttiğim sorunlar
 
@@ -50,7 +53,7 @@ Dosyaları yalnız [bu deponun sürümler sayfasından](https://github.com/brkyy
 SHA-256: 9b461af55d555b17f7c6b0ee33fdc2061b048803edf09266341f9bd59ad1689c
 ```
 
-Bilgisayarda bakmak için: `apksigner verify --print-certs SaatKoprusu-1.5.apk`. Uygulamayı kurduktan sonra Android, başka imzalı bir dosyanın onu güncellemesine izin vermez.
+Bilgisayarda bakmak için: `apksigner verify --print-certs SaatKoprusu-1.5.1.apk`. Uygulamayı kurduktan sonra Android, başka imzalı bir dosyanın onu güncellemesine izin vermez.
 
 ## Garanti edemediklerim
 

@@ -11,23 +11,26 @@ It is normal to be suspicious of an app from outside the store that reads your n
 - **The app cannot go online.** It has no internet permission, and Android refused the connection when I tried. It cannot send your notifications to a server.
 - **Only what you choose goes to the watch:** WhatsApp, SMS and calls. Notifications from other apps are skipped without looking at their content.
 - **Verification codes do not go to the watch.** For an SMS with a code, the watch only says that it contains one. This filter looks for words, so an unusual message may get through. Add your bank to **Blocked SMS senders** and its messages are never sent.
-- **The code is open.** On every change, GitHub's own computers compare the published file with a build of this code.
+- **The code is open.** GitHub's own computers build the code from scratch and compare the contents with the file I published.
 
 ## Tests
 
-Results are for version 1.5, 24 December 2026.
+Results are for version 1.5.1, 24 December 2026.
 
 | Test | Result | Try it yourself |
 |---|---|---|
 | **Going online.** I tried to reach a server using the app's identity; another program on the same phone could connect | Android refused: `Operation not permitted` | The permission check below |
 | **Permissions.** Every permission and every part of the package open to other apps | No internet, location, contacts, SMS reading, call log, camera or microphone. 6 parts are open: one is the app's icon, and only Android itself can reach the other five | `python araclar/denetle.py app.apk` |
 | **Attacking it on a phone.** Acting as a stranger app, I tried to open internal screens, send commands to the watch, use the weather add-on and crash the app with bad data | All 22 checks passed | `python araclar/telefon_testi.py` |
-| **Known vulnerabilities in libraries.** 188 components against Google's OSV database | None left | [Automatic checks](https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml) |
+| **Known vulnerabilities in libraries.** 186 components against Google's OSV database | None left | [Automatic checks](https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml) |
 | **Leaked passwords and keys.** Gitleaks over the whole history | None in the code I added. I checked the kinds of the 39 warnings inherited from Gadgetbridge: setting names and public protocol constants | Automatic checks |
 | **Code scan.** Semgrep, 130 rules, on the parts that talk to the watch and the parts I wrote | 9 warnings: 6 fixed below, 3 harmless | `semgrep scan --config p/java --config p/kotlin` |
+| **Does the published file come from this code?** GitHub builds the code from scratch and compares every file except the signature | All identical | `python araclar/karsilastir.py` |
 | **Unit tests.** Code hiding, notification filtering, weather and the watch protocol | 288 tests, no failures (3 skipped) | Automatic checks |
 
-The automatic checks run again on every change and every Monday.
+The automatic checks run on every change and every Monday. The file comparison runs on every new release and every Monday.
+
+If you run Semgrep yourself, you will still see the watch face file warning: the tool does not recognise the check I added before reading.
 
 ## Problems I found and fixed
 
@@ -50,7 +53,7 @@ Only download from [this repository's releases page](https://github.com/brkyyrr/
 SHA-256: 9b461af55d555b17f7c6b0ee33fdc2061b048803edf09266341f9bd59ad1689c
 ```
 
-To check on a computer: `apksigner verify --print-certs SaatKoprusu-1.5.apk`. Once installed, Android will not let a file with a different signature update the app.
+To check on a computer: `apksigner verify --print-certs SaatKoprusu-1.5.1.apk`. Once installed, Android will not let a file with a different signature update the app.
 
 ## What I cannot promise
 
