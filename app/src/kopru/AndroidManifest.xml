@@ -86,6 +86,8 @@
     <application android:usesCleartextTraffic="false" tools:replace="android:networkSecurityConfig" android:networkSecurityConfig="@xml/kopru_ag">
         <receiver android:name=".kopru.SabahOzeti$Alici" android:exported="false" />
         <activity android:name=".kopru.KadranlarActivity" android:exported="false" android:label="@string/kopru_kadranlar" android:theme="@style/KopruTema" />
+        <activity android:name=".kopru.AntrenmanActivity" android:exported="false" android:label="@string/kopru_antrenman" android:theme="@style/KopruTema" />
+        <activity android:name=".kopru.BilekMuzikActivity" android:exported="false" android:label="@string/kopru_bilek_muzik" android:theme="@style/KopruTema" android:screenOrientation="portrait" />
         <activity android:name=".kopru.KopruActivity" android:exported="true" android:launchMode="singleTop"
             android:label="@string/app_name" android:theme="@style/KopruTema">
             <intent-filter>

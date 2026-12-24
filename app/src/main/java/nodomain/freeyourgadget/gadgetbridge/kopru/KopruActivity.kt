@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.provider.Settings
+import android.text.InputType
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
@@ -139,6 +140,10 @@ class KopruActivity : AppCompatActivity() {
         }
         b.kopruCevaplar.setOnClickListener { bagliyken { cevaplariDuzenle() } }
         b.kopruEngelli.setOnClickListener { engelliDuzenle() }
+        b.kopruSite.setOnClickListener { siteDuzenle() }
+        b.kopruUygulamaSite.setOnClickListener { siteDuzenle() }
+        b.kopruUygulamaAntrenman.setOnClickListener { startActivity(Intent(this, AntrenmanActivity::class.java)) }
+        b.kopruUygulamaMuzik.setOnClickListener { startActivity(Intent(this, BilekMuzikActivity::class.java)) }
 
         b.kopruDeneme.setOnClickListener { denemeGonder() }
         b.kopruKadran.setOnClickListener { bagliyken { kadranSec.launch(arrayOf("*/*")) } }
@@ -203,6 +208,7 @@ class KopruActivity : AppCompatActivity() {
     private fun sekme(id: Int) {
         b.kopruSayfaBugun.isVisible = id == R.id.kopruSekmeBugun
         b.kopruSayfaBildirim.isVisible = id == R.id.kopruSekmeBildirim
+        b.kopruSayfaUygulama.isVisible = id == R.id.kopruSekmeUygulama
         b.kopruSayfaSaat.isVisible = id == R.id.kopruSekmeSaat
     }
 
@@ -274,6 +280,7 @@ class KopruActivity : AppCompatActivity() {
 
         etkin(b.kopruKodGizle, b.kopruSms.isChecked)
         b.kopruEngelliListe.text = ayarlar.getString(Kopru.AYAR_ENGELLI, "").orEmpty().ifBlank { getString(R.string.kopru_engelli_bos) }
+        b.kopruSiteAlt.text = Kopru.site() ?: getString(R.string.kopru_site_bos)
         val (giden, atlanan) = Kopru.sayac()
         b.kopruSayac.text = getString(R.string.kopru_sayac, giden, atlanan)
         adimlariYenile()
@@ -502,8 +509,24 @@ class KopruActivity : AppCompatActivity() {
             yenile()
         }
 
-    private fun yaziSor(baslik: Int, eski: String, aciklama: String, dugme: Int = R.string.kopru_kaydet, kaydet: (String) -> Unit) {
+    private fun siteDuzenle() =
+        yaziSor(R.string.kopru_site, Kopru.site().orEmpty(), getString(R.string.kopru_site_ipucu), tur = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI) { yazi ->
+            val adres = SiteKurallari.adres(yazi)
+            if (yazi.isNotBlank() && adres == null) {
+                Toast.makeText(this, R.string.kopru_site_hatali, Toast.LENGTH_LONG).show()
+                return@yaziSor
+            }
+            ayarlar.edit { putString(Kopru.AYAR_SITE, adres) }
+            // "Bitti" ve "Ertele" yanıtları saatin listesine eklensin ya da listeden çıksın
+            saat()?.takeIf { it.isInitialized }?.let {
+                GBApplication.deviceService(it).onSetCannedMessages(CannedMessagesSpec(CannedMessagesSpec.TYPE_GENERIC, Kopru.hazirCevaplar(it).toTypedArray()))
+            }
+            yenile()
+        }
+
+    private fun yaziSor(baslik: Int, eski: String, aciklama: String, dugme: Int = R.string.kopru_kaydet, tur: Int? = null, kaydet: (String) -> Unit) {
         val kutu = EditText(this).apply {
+            tur?.let { inputType = it }
             setText(eski)
             setSelection(text.length)
         }

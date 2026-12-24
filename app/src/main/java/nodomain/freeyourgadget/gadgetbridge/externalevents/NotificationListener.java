@@ -223,7 +223,7 @@ public class NotificationListener extends NotificationListenerService {
                     }
 
                     for (StatusBarNotification sbn : sbns) {
-                        if (Kopru.getAcik() && !Kopru.izinli(sbn.getPackageName())) continue;
+                        if (Kopru.getAcik() && !Kopru.izinli(sbn.getPackageName(), sbn.getTag())) continue;
                         if (sbn.getPostTime() == ts) {
                             try {
                                 PendingIntent pi = sbn.getNotification().contentIntent;
@@ -254,7 +254,7 @@ public class NotificationListener extends NotificationListenerService {
                         break;
                     }
                     for (StatusBarNotification sbn : sbns) {
-                        if (Kopru.getAcik() && !Kopru.izinli(sbn.getPackageName())) continue;
+                        if (Kopru.getAcik() && !Kopru.izinli(sbn.getPackageName(), sbn.getTag())) continue;
                         if (sbn.getPostTime() == ts) {
                             String key = sbn.getKey();
                             NotificationListener.this.cancelNotification(key);
@@ -266,7 +266,7 @@ public class NotificationListener extends NotificationListenerService {
                     if (Kopru.getAcik()) {
                         // Yalnız saate gidebilen bildirimler temizlenir, diğerlerine dokunulmaz
                         for (final StatusBarNotification sbn : NotificationListener.this.getActiveNotifications()) {
-                            if (Kopru.izinli(sbn.getPackageName())) {
+                            if (Kopru.izinli(sbn.getPackageName(), sbn.getTag())) {
                                 NotificationListener.this.cancelNotification(sbn.getKey());
                             }
                         }
@@ -275,8 +275,10 @@ public class NotificationListener extends NotificationListenerService {
                     }
                     break;
                 case ACTION_REPLY:
-                    NotificationAction wearableAction = mActionLookup.lookup(handle);
                     String reply = intent.getStringExtra("reply");
+                    // Saat Köprüsü: site hatırlatmasında cevap, bildirimin kendi düğmesine çevrilir
+                    if (Kopru.getAcik()) handle = Kopru.siteDugmesi(handle, reply);
+                    NotificationAction wearableAction = mActionLookup.lookup(handle);
                     if (wearableAction != null) {
                         PendingIntent actionIntent = wearableAction.getIntent();
                         if (actionIntent == null) {
@@ -379,7 +381,7 @@ public class NotificationListener extends NotificationListenerService {
     public void onNotificationPosted(StatusBarNotification sbn, RankingMap rankingMap) {
         // Saat Köprüsü: izinli olmayan uygulamanın bildirimi hiçbir alanı okunmadan bırakılır
         if (Kopru.getAcik()) {
-            if (!Kopru.kapi(sbn.getPackageName())) return;
+            if (!Kopru.kapi(sbn.getPackageName(), sbn.getTag())) return;
             if (isServiceNotRunningAndShouldIgnoreNotifications()) Kopru.servisiUyandir();
         }
 
@@ -1026,7 +1028,7 @@ public class NotificationListener extends NotificationListenerService {
         if (Kopru.getAcik()) {
             // Arama ayarı konuşma sırasında kapatılsa bile saatteki çağrı ekranı kapanmalı
             Kopru.kalkti(sbn);
-            if (!Kopru.izinli(sbn.getPackageName())) return;
+            if (!Kopru.izinli(sbn.getPackageName(), sbn.getTag())) return;
         }
 
         logNotification(sbn, false);
@@ -1242,7 +1244,8 @@ public class NotificationListener extends NotificationListenerService {
         if (isFitnessApp(sbn)) {
             return true;
         }
-        return false;
+        // Hatırlatmanın zamanı görevin saatidir, sırayla gelmesi gerekmez
+        return Kopru.getAcik() && nodomain.freeyourgadget.gadgetbridge.kopru.SiteKurallari.INSTANCE.paket(sbn.getPackageName());
     }
 
     private boolean shouldSendOngoing(StatusBarNotification sbn, NotificationType type) {

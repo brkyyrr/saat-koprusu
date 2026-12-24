@@ -3,6 +3,7 @@
 <p align="center">
 <a href="https://github.com/brkyyrr/saat-koprusu/releases/latest"><b>⬇ Uygulamayı indirin</b></a> ·
 <a href="#kurulum"><b>Kurulum</b></a> ·
+<a href="UYGULAMALAR.md"><b>Saat uygulamaları</b></a> ·
 <a href="GUVENLIK.md"><b>Güvenlik raporu</b></a> ·
 <a href="#sık-sorulanlar"><b>Sık sorulanlar</b></a> ·
 <a href="https://github.com/brkyyrr/watch-gt5-kadranlari"><b>12 ücretsiz kadran</b></a> ·
@@ -17,7 +18,8 @@ Saat Köprüsü, Huawei Watch GT 5'i Huawei Health olmadan kullanmanızı sağla
 
 ## Özellikler
 
-- **Bildirimler:** WhatsApp, SMS ve aramalar saate iletilir. Diğer uygulamaların bildirimleri okunmadan atlanır.
+- **Bildirimler:** WhatsApp, SMS ve aramalar saate iletilir. Siz eklemedikçe diğer uygulamaların bildirimleri okunmadan atlanır.
+- **Site hatırlatmaları:** Adresini yazdığınız bir web uygulamasının görev hatırlatmalarını saatten tamamlayabilir veya erteleyebilirsiniz. Bu özellik kapalı olarak gelir.
 - **Hazır yanıtlar:** Mesajlara saatten, "Yoldayım" gibi önceden yazdığınız yanıtlarla karşılık verebilirsiniz.
 - **Doğrulama kodlarının gizlenmesi:** Banka veya şifre kodu içeren bir SMS geldiğinde bildirim alırsınız, ancak içeriği saatte görünmez.
 - **Kadranlar:** Saatinizdeki kadranları görselleriyle görüntüleyebilir, seçebilir, silebilir ve yenilerini yükleyebilirsiniz.
@@ -25,6 +27,18 @@ Saat Köprüsü, Huawei Watch GT 5'i Huawei Health olmadan kullanmanızı sağla
 - **Sabah özeti:** Uyku süreniz, hava durumu ve saatin pil düzeyi her sabah tek bildirimde sunulur.
 - **Sağlık:** Adım, nabız ve uyku kayıtları saatten alınır ve grafik olarak gösterilir.
 - **Diğer:** Saati çaldırma, saat alarmları, saatten aranacak kişiler, müzik kumandası, pil uyarısı.
+
+## Saatle kullanılan uygulamalar
+
+1.6 sürümüyle gelen üç küçük uygulama telefonunuzda çalışır. Antrenman sayacı ve Bilekten müzik, saatin müzik kartındaki tuşlarla yönetilir. Saatinize bir şey kurulmaz. Kullanımı **[resimli anlatımda](UYGULAMALAR.md)** bulabilirsiniz.
+
+<table><tr>
+<td width="33%"><a href="UYGULAMALAR.md#site-hatırlatmaları"><img src="onizleme/uygulama_site.png" alt="Site hatırlatmaları"></a></td>
+<td width="33%"><a href="UYGULAMALAR.md#antrenman-sayacı"><img src="onizleme/uygulama_antrenman.png" alt="Antrenman sayacı"></a></td>
+<td width="33%"><a href="UYGULAMALAR.md#bilekten-müzik"><img src="onizleme/uygulama_muzik.png" alt="Bilekten müzik"></a></td>
+</tr></table>
+
+<sub>Telefon ekranları gerçektir, saat ekranları temsilî çizimdir.</sub>
 
 ## Gereksinimler
 
@@ -55,7 +69,7 @@ Uygulama internete bağlanamaz, dolayısıyla bildirimlerinizi bir sunucuya gön
 | İzin | Neden gerekli |
 |---|---|
 | Yakındaki cihazlar | Saatle Bluetooth üzerinden iletişim kurmak için |
-| Bildirim erişimi | WhatsApp, SMS ve aramaları saate iletmek için. İstemediğiniz bildirim türlerini uygulamadan kapatabilirsiniz |
+| Bildirim erişimi | WhatsApp, SMS, aramalar ve isterseniz belirlediğiniz bir sitenin hatırlatmalarını saate iletmek için. İstemediğiniz bildirim türlerini uygulamadan kapatabilirsiniz |
 | Arka planda çalışma | Telefon uyku modundayken de bildirimleri iletebilmek için |
 
 Uygulama; internet, konum, rehber, SMS okuma ve arama kaydı izinlerini **istemez**. Hava durumu ayrı bir eklentidir. İnternete yalnız bu eklenti bağlanır, [Open-Meteo](https://open-meteo.com) hizmetine yalnız seçtiğiniz şehri sorar ve bildirimlerinize erişemez.

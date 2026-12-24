@@ -6,6 +6,7 @@ import java.util.Locale
 /**
  * Saate neyin gidebileceğine karar veren kurallar. Android'e bağlı değildir, tek başına sınanır.
  * İzinli paket listesi bilerek koda gömülüdür: listede olmayan bir uygulama hiçbir ayarla açılamaz.
+ * Tek istisna, kullanıcının adresini yazdığı bir sitenin hatırlatmalarıdır: bkz. [SiteKurallari].
  */
 object KopruKurallari {
     enum class Kaynak { WHATSAPP, SMS, ARAMA }

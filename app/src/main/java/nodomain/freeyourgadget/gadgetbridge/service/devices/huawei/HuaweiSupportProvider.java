@@ -109,6 +109,7 @@ import nodomain.freeyourgadget.gadgetbridge.externalevents.gps.GBLocationProvide
 import nodomain.freeyourgadget.gadgetbridge.externalevents.gps.GBLocationService;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.kopru.Kopru;
+import nodomain.freeyourgadget.gadgetbridge.kopru.Kumanda;
 import nodomain.freeyourgadget.gadgetbridge.entities.Alarm;
 import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
 import nodomain.freeyourgadget.gadgetbridge.entities.Device;
@@ -2015,10 +2016,12 @@ public class HuaweiSupportProvider {
     public void sendSetMusic() {
         // This often gets called twice in a row because of onSetMusicState and onSetMusicInfo
         // Maybe we can consolidate that into just one request?
+        // Saat Köprüsü: antrenman ya da bilek müziği açıkken müzik ekranı onların yazısını gösterir
+        final boolean kumanda = Kumanda.getAcik();
         SetMusicRequest setMusicRequest = new SetMusicRequest(
                 this,
-                mediaManager.getBufferMusicStateSpec(),
-                mediaManager.getBufferMusicSpec()
+                kumanda ? Kumanda.durum() : mediaManager.getBufferMusicStateSpec(),
+                kumanda ? Kumanda.parca() : mediaManager.getBufferMusicSpec()
         );
         try {
             setMusicRequest.doPerform();

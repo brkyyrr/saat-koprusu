@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp">
+        <ImageButton android:id="@+id/antrenmanGeri" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/kopru_geri" android:src="@drawable/ic_arrow_back" app:tint="@color/kopru_yazi" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" android:paddingHorizontal="8dp" android:text="@string/kopru_antrenman" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:textColor="@color/kopru_yazi" />
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="20dp">
+            <nodomain.freeyourgadget.gadgetbridge.kopru.HalkaGorunumu android:id="@+id/antrenmanHalka" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanBasla" style="@style/Widget.Material3.Button" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="56dp" android:text="@string/kopru_antrenman_basla" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/antrenmanKumanda" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanOnceki" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="56dp" android:text="@string/kopru_antrenman_onceki" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanSonraki" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="56dp" android:text="@string/kopru_antrenman_sonraki" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanBitir" style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/kopru_antrenman_bitir" />
+            <LinearLayout android:id="@+id/antrenmanPlan" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanTabata" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:paddingHorizontal="4dp" android:text="@string/kopru_antrenman_tabata" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanInterval" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:paddingHorizontal="4dp" android:text="@string/kopru_antrenman_interval" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanKuvvet" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:paddingHorizontal="4dp" android:text="@string/kopru_antrenman_kuvvet" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/kopru_antrenman_setler" android:textColor="@color/kopru_yazi" android:textSize="16sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanSetEksi" style="@style/Widget.Material3.Button.IconButton.Filled.Tonal" android:layout_width="48dp" android:layout_height="wrap_content" android:minHeight="56dp" app:icon="@drawable/ic_kopru_eksi" app:iconGravity="textStart" android:contentDescription="@string/kopru_antrenman_setler_eksi" />
+                <TextView android:id="@+id/antrenmanSetDeger" style="@style/KopruSayi" android:layout_width="96dp" android:textSize="18sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanSetArti" style="@style/Widget.Material3.Button.IconButton.Filled.Tonal" android:layout_width="48dp" android:layout_height="wrap_content" android:minHeight="56dp" app:icon="@drawable/ic_add" app:iconGravity="textStart" android:contentDescription="@string/kopru_antrenman_setler_arti" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/kopru_antrenman_calisma" android:textColor="@color/kopru_yazi" android:textSize="16sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanCalisEksi" style="@style/Widget.Material3.Button.IconButton.Filled.Tonal" android:layout_width="48dp" android:layout_height="wrap_content" android:minHeight="56dp" app:icon="@drawable/ic_kopru_eksi" app:iconGravity="textStart" android:contentDescription="@string/kopru_antrenman_calisma_eksi" />
+                <TextView android:id="@+id/antrenmanCalisDeger" style="@style/KopruSayi" android:layout_width="96dp" android:textSize="18sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanCalisArti" style="@style/Widget.Material3.Button.IconButton.Filled.Tonal" android:layout_width="48dp" android:layout_height="wrap_content" android:minHeight="56dp" app:icon="@drawable/ic_add" app:iconGravity="textStart" android:contentDescription="@string/kopru_antrenman_calisma_arti" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/kopru_antrenman_dinlenme" android:textColor="@color/kopru_yazi" android:textSize="16sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanDinlenEksi" style="@style/Widget.Material3.Button.IconButton.Filled.Tonal" android:layout_width="48dp" android:layout_height="wrap_content" android:minHeight="56dp" app:icon="@drawable/ic_kopru_eksi" app:iconGravity="textStart" android:contentDescription="@string/kopru_antrenman_dinlenme_eksi" />
+                <TextView android:id="@+id/antrenmanDinlenDeger" style="@style/KopruSayi" android:layout_width="96dp" android:textSize="18sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/antrenmanDinlenArti" style="@style/Widget.Material3.Button.IconButton.Filled.Tonal" android:layout_width="48dp" android:layout_height="wrap_content" android:minHeight="56dp" app:icon="@drawable/ic_add" app:iconGravity="textStart" android:contentDescription="@string/kopru_antrenman_dinlenme_arti" />
+            </LinearLayout>
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/antrenmanSes" style="@style/KopruAnahtar" android:layout_marginTop="8dp" android:text="@string/kopru_antrenman_ses" />
+            </LinearLayout>
+            <TextView android:id="@+id/antrenmanNot" style="@style/KopruMetin" android:layout_marginTop="16dp" android:gravity="center" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

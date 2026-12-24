@@ -94,4 +94,59 @@ class KopruTest : TestBase() {
         assertTrue(Kopru.icerik(bildirim(mms, "Annem", "Neredesin?")))
         ayarlar.edit(commit = true) { remove(Kopru.AYAR_ENGELLI) }
     }
+
+    private val chrome = "com.android.chrome"
+    private val etiket = "p#https://defter.ornek.com#0task-1"
+
+    private fun hatirlatma() = bildirim(chrome, "🔔 Fatura", "🕒 15 dk sonra").apply {
+        attachedActions = arrayListOf(
+            NotificationSpec.Action(NotificationSpec.Action.TYPE_SYNTHETIC_DISMISS, 0, "Kapat"),
+            NotificationSpec.Action(NotificationSpec.Action.TYPE_CUSTOM_SIMPLE, 162, "✓ Tamamla"),
+            NotificationSpec.Action(NotificationSpec.Action.TYPE_CUSTOM_SIMPLE, 163, "⏰ 1 saat ertele"),
+            NotificationSpec.Action(NotificationSpec.Action.TYPE_SYNTHETIC_OPEN, 0, "Aç")
+        )
+    }
+
+    @Test
+    fun tarayiciBildirimiYalnizYazilanSitedenGecer() {
+        ayarlar.edit(commit = true) { remove(Kopru.AYAR_SITE) }
+        assertFalse(Kopru.kapi(chrome, etiket)); assertFalse(Kopru.icerik(hatirlatma()))
+        ayarlar.edit(commit = true) { putString(Kopru.AYAR_SITE, "defter.ornek.com") }
+        assertTrue(Kopru.kapi(chrome, etiket)); assertTrue(Kopru.izinli("org.chromium.webapk.abc_v2", etiket))
+        assertFalse(Kopru.kapi(chrome, "p#https://haber.ornek.com#0")); assertFalse(Kopru.kapi(chrome)); assertFalse(Kopru.kapi("com.garanti.cepsubesi", etiket))
+        ayarlar.edit(commit = true) { remove(Kopru.AYAR_SITE) }
+    }
+
+    @Test
+    fun hatirlatmaSaatteYanitlaIleGiderVeYanitDugmeyeCevrilir() {
+        ayarlar.edit(commit = true) { putString(Kopru.AYAR_SITE, "defter.ornek.com") }
+        val s = hatirlatma()
+        assertTrue(Kopru.icerik(s))
+        assertEquals(listOf(NotificationSpec.Action.TYPE_SYNTHETIC_DISMISS, NotificationSpec.Action.TYPE_CUSTOM_REPLY), s.attachedActions!!.map { it!!.type })
+        val tutamak = s.attachedActions!![1]!!.handle.toInt()
+        assertEquals(162, Kopru.siteDugmesi(tutamak, "Bitti"))
+        assertEquals(163, Kopru.siteDugmesi(tutamak, "Ertele"))
+        assertEquals(-1, Kopru.siteDugmesi(tutamak, "Yoldayım"))
+        assertEquals("WhatsApp yanıtına dokunulmaz", 9001, Kopru.siteDugmesi(9001, "Bitti"))
+        ayarlar.edit(commit = true) { remove(Kopru.AYAR_SITE) }
+    }
+
+    @Test
+    fun kumandaTuslariYalnizOturumVarkenTutulur() {
+        val basilan = ArrayList<Kumanda.Tus>()
+        val oturum = Kumanda.Oturum { basilan.add(it) }
+        val olay = nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventMusicControl.Event.NEXT
+        assertFalse(Kumanda.tus(olay))
+        Kumanda.basla(oturum)
+        Kumanda.yaz(oturum, "Dinlen 0:20", "Set 2 / 4", true)
+        assertTrue(Kumanda.tus(olay))
+        assertFalse("ses tuşu telefonundur", Kumanda.tus(nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventMusicControl.Event.VOLUMEUP))
+        org.robolectric.shadows.ShadowLooper.idleMainLooper()
+        assertEquals(listOf(Kumanda.Tus.SONRAKI), basilan)
+        assertEquals("Dinlen 0:20", Kumanda.parca().track)
+        Kumanda.bitir { }
+        assertTrue("başkası kapatamaz", Kumanda.acik)
+        Kumanda.bitir(oturum)
+        assertFalse(Kumanda.acik); assertFalse(Kumanda.tus(olay))
+    }
 }

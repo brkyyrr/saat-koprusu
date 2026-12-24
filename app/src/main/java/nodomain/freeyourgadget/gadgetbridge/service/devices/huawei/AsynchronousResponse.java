@@ -338,7 +338,8 @@ public class AsynchronousResponse {
                                 break;
                             default:
                         }
-                        this.support.evaluateGBDeviceEvent(musicControl);
+                        if (!nodomain.freeyourgadget.gadgetbridge.kopru.Kumanda.tus(musicControl.event))
+                            this.support.evaluateGBDeviceEvent(musicControl);
                     }
                 }
                 if (resp.volumePresent) {

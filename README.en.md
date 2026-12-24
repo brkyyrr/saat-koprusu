@@ -3,6 +3,7 @@
 <p align="center">
 <a href="https://github.com/brkyyrr/saat-koprusu/releases/latest"><b>⬇ Download the app</b></a> ·
 <a href="#installation"><b>Installation</b></a> ·
+<a href="APPS.md"><b>Watch apps</b></a> ·
 <a href="SECURITY.md"><b>Security report</b></a> ·
 <a href="#questions"><b>Questions</b></a> ·
 <a href="https://github.com/brkyyrr/watch-gt5-kadranlari/blob/main/README.en.md"><b>12 free watch faces</b></a> ·
@@ -17,7 +18,8 @@ Saat Köprüsü ("Watch Bridge") is a free Android app for using the Huawei Watc
 
 ## Features
 
-- **Notifications:** WhatsApp, texts and calls go to the watch. Other apps' notifications are skipped without being read.
+- **Notifications:** WhatsApp, texts and calls go to the watch. Unless you add them, other apps' notifications are skipped without being read.
+- **Site reminders:** complete or snooze task reminders from a web app whose address you enter. Off by default.
 - **Quick replies:** answer messages from the watch with replies you wrote yourself.
 - **Hidden codes:** you see that a text with a verification code arrived, but the code is not shown on the watch.
 - **Watch faces:** see the faces on your watch as pictures, then switch, delete or install one.
@@ -25,6 +27,18 @@ Saat Köprüsü ("Watch Bridge") is a free Android app for using the Huawei Watc
 - **Morning summary:** one notification with your sleep, the weather and the watch battery.
 - **Health:** steps, heart rate and sleep from the watch, shown as charts.
 - **More:** ring the watch, watch alarms, contacts to call from the watch, music control, low battery alert.
+
+## Apps you use with the watch
+
+Version 1.6 adds three small apps that run on your phone. Workout timer and Wrist music are controlled with the buttons on the watch's music card. Nothing is installed on the watch. See the **[illustrated guide](APPS.md)**.
+
+<table><tr>
+<td width="33%"><a href="APPS.md#site-reminders"><img src="onizleme/uygulama_site_en.png" alt="Site reminders"></a></td>
+<td width="33%"><a href="APPS.md#workout-timer"><img src="onizleme/uygulama_antrenman_en.png" alt="Workout timer"></a></td>
+<td width="33%"><a href="APPS.md#wrist-music"><img src="onizleme/uygulama_muzik_en.png" alt="Wrist music"></a></td>
+</tr></table>
+
+<sub>The phone screens are real, the watch screens are illustrations.</sub>
 
 ## Requirements
 
@@ -55,7 +69,7 @@ The app cannot go online, so it cannot send your notifications to a server. It w
 | Permission | Why |
 |---|---|
 | Nearby devices | To talk to the watch over Bluetooth |
-| Notification access | To pass WhatsApp, texts and calls to the watch. You can turn each one off |
+| Notification access | To pass WhatsApp, texts, calls and, if you choose, reminders from one site to the watch. You can turn each one off |
 | Background use | So messages arrive while the phone sleeps |
 
 It does **not** ask for internet, location, contacts, SMS or call log access. Weather is a separate add-on: only that part goes online, it asks [Open-Meteo](https://open-meteo.com) only about the city you chose, and it cannot see your notifications.

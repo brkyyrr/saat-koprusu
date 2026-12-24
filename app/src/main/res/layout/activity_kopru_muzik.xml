@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp">
+        <ImageButton android:id="@+id/muzikGeri" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/kopru_geri" android:src="@drawable/ic_arrow_back" app:tint="@color/kopru_yazi" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" android:paddingHorizontal="8dp" android:text="@string/kopru_bilek_muzik" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:textColor="@color/kopru_yazi" />
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="20dp">
+            <nodomain.freeyourgadget.gadgetbridge.kopru.HalkaGorunumu android:id="@+id/muzikHalka" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/muzikOnceki" style="@style/Widget.Material3.Button.IconButton.Filled.Tonal" android:layout_width="56dp" android:layout_height="wrap_content" android:minHeight="56dp" app:icon="@drawable/ic_skip_previous" app:iconGravity="textStart" android:contentDescription="@string/kopru_muzik_onceki" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/muzikCal" style="@style/Widget.Material3.Button" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="56dp" android:text="@string/kopru_muzik_cal" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/muzikSonraki" style="@style/Widget.Material3.Button.IconButton.Filled.Tonal" android:layout_width="56dp" android:layout_height="wrap_content" android:minHeight="56dp" app:icon="@drawable/ic_skip_next" app:iconGravity="textStart" android:contentDescription="@string/kopru_muzik_sonraki" />
+            </LinearLayout>
+            <TextView style="@style/KopruBaslik" android:layout_marginTop="20dp" android:text="@string/kopru_muzik_tempo" />
+            <com.google.android.material.slider.Slider android:id="@+id/muzikTempo" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="@string/kopru_muzik_tempo" android:stepSize="1" android:value="72" android:valueFrom="45" android:valueTo="190" app:tickVisible="false" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/muzikNabiz" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="@string/kopru_muzik_nabiz_bagla" app:icon="@drawable/ic_heart" app:iconGravity="textStart" />
+            </LinearLayout>
+            <TextView android:id="@+id/muzikNabizDurum" style="@style/KopruMetin" android:layout_marginTop="4dp" android:accessibilityLiveRegion="polite" android:gravity="center" />
+            <TextView android:id="@+id/muzikNot" style="@style/KopruMetin" android:layout_marginTop="16dp" android:gravity="center" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

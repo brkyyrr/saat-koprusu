@@ -185,8 +185,8 @@ android {
         kopru {
             dimension "device_type"
             applicationId "com.brkyyrr.saatkoprusu"
-            versionCode 7
-            versionName "1.5.1"
+            versionCode 8
+            versionName "1.6"
             // Hazir testler Android 6 benzetiminde kosar; -PkopruTest yalniz test icindir, bununla APK uretilmez
             minSdk = project.hasProperty("kopruTest") ? 23 : 31
             buildConfigField "boolean", "KOPRU", "true"

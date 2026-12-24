@@ -44,6 +44,7 @@ object Kopru {
     const val AYAR_ENGELLI = "kopru_engelli_gondericiler"
     const val AYAR_MUZIK = "kopru_muzik"
     const val AYAR_HAVA = "kopru_hava"
+    const val AYAR_SITE = "kopru_site"
     const val AYAR_SABAH = "kopru_sabah"
     const val AYAR_SABAH_SAAT = "kopru_sabah_saat"
     const val AYAR_EKRAN_ACIKKEN = "notifications_generic_whenscreenon"
@@ -74,14 +75,20 @@ object Kopru {
         }, true
     )
 
-    /** Yalnız paket adına bakar; bildirimin içeriğine dokunmaz. */
+    /** Hatırlatmaları saate giden site; yazılmadıysa null ve tarayıcı bildirimleri hiç geçmez. */
+    fun site(): String? = SiteKurallari.adres(ayarlar.getString(AYAR_SITE, null))
+
+    /** Yalnız paket adına, tarayıcıda bir de sitenin adresini taşıyan etikete bakar; bildirimin içeriğine dokunmaz. */
     @JvmStatic
-    fun izinli(paket: String?): Boolean = KopruKurallari.kaynak(paket)?.let(::kaynakAcik) ?: false
+    @JvmOverloads
+    fun izinli(paket: String?, etiket: String? = null): Boolean = KopruKurallari.kaynak(paket)?.let(::kaynakAcik)
+        ?: (SiteKurallari.paket(paket) && SiteKurallari.siteden(etiket, site()))
 
     /** Kapı: false dönerse bildirim hiçbir alanı okunmadan bırakılır. */
     @JvmStatic
-    fun kapi(paket: String?): Boolean {
-        val gecer = izinli(paket)
+    @JvmOverloads
+    fun kapi(paket: String?, etiket: String? = null): Boolean {
+        val gecer = izinli(paket, etiket)
         if (!gecer) say(atlanan)
         return gecer
     }
@@ -92,6 +99,7 @@ object Kopru {
     /** İçerik kuralları. false dönerse bildirim saate gitmez. Kod gizleme metni yerinde değiştirir. */
     @JvmStatic
     fun icerik(spec: NotificationSpec): Boolean {
+        if (SiteKurallari.paket(spec.sourceAppId)) return siteIcerigi(spec)
         val kaynak = KopruKurallari.kaynak(spec.sourceAppId) ?: return false
         if (kaynak == Kaynak.SMS) {
             // Sohbet türü seçilir: "SMS" türünde saat, cevabı telefon numarasıyla ister; bizde numara yok
@@ -116,6 +124,57 @@ object Kopru {
         spec.attachedActions?.removeAll { it == null || !(it.isReply || it.type in KAPAT_TURLERI) || it.title.isNullOrBlank() }
         say(giden)
         return true
+    }
+
+    // ---- Site hatırlatmaları (örneğin Defter) ----
+
+    private const val EN_COK_SITE = 30
+    /** Saate giden hatırlatmanın yanıt düğmesi -> bildirimdeki gerçek düğmeler */
+    private val siteDugmeleri = object : LinkedHashMap<Int, List<NotificationSpec.Action>>() {
+        override fun removeEldestEntry(eski: Map.Entry<Int, List<NotificationSpec.Action>>) = size > EN_COK_SITE
+    }
+
+    /** Saat düğme göstermez, yalnız yanıt verebilir. Bu yüzden "Bitti" ve "Ertele" hazır yanıtları düğmelere çevrilir. */
+    private fun siteIcerigi(spec: NotificationSpec): Boolean {
+        if (site() == null) return false
+        spec.type = NotificationType.GOOGLE_MESSENGER
+        if (spec.title.isNullOrBlank()) spec.title = site()
+        val hepsi = spec.attachedActions.orEmpty().filterNotNull()
+        val dugmeler = hepsi.filter { it.type == NotificationSpec.Action.TYPE_CUSTOM_SIMPLE || it.type == NotificationSpec.Action.TYPE_WEARABLE_SIMPLE }
+        val yeni = ArrayList(hepsi.filter { it.type == NotificationSpec.Action.TYPE_SYNTHETIC_DISMISS })
+        if (dugmeler.isNotEmpty()) {
+            synchronized(siteDugmeleri) { siteDugmeleri[dugmeler[0].handle.toInt()] = dugmeler }
+            yeni.add(NotificationSpec.Action(NotificationSpec.Action.TYPE_CUSTOM_REPLY, dugmeler[0].handle, GBApplication.getContext().getString(R.string.kopru_site_yanitla)))
+        }
+        spec.attachedActions = yeni
+        say(giden)
+        return true
+    }
+
+    /** Saatten gelen yanıtın basacağı düğme. Yanıt hiçbir düğmeye uymuyorsa -1 döner, saate kısa bir açıklama gider. */
+    @JvmStatic
+    fun siteDugmesi(tutamak: Int, cevap: String?): Int {
+        val dugmeler = synchronized(siteDugmeleri) { siteDugmeleri[tutamak] } ?: return tutamak
+        val sira = SiteKurallari.dugme(dugmeler.map { it.title.orEmpty() }, cevap)
+        if (sira >= 0) return dugmeler[sira].handle.toInt()
+        val c = GBApplication.getContext()
+        saateYaz(c.getString(R.string.kopru_site_anlasilmadi), c.getString(R.string.kopru_site_anlasilmadi_alt))
+        return -1
+    }
+
+    /** Uygulamanın kendi kısa bildirimi; saat titrer. Saat bağlı değilse bir şey yapmaz. */
+    fun saateYaz(baslik: String, metin: String): Int? {
+        val saat = bagliSaat() ?: return null
+        val c = GBApplication.getContext()
+        val spec = NotificationSpec().apply {
+            type = NotificationType.GENERIC_SMS
+            sourceAppId = c.packageName
+            sourceName = c.getString(R.string.app_name)
+            title = baslik
+            body = metin
+        }
+        GBApplication.deviceService(saat).onNotification(spec)
+        return spec.id
     }
 
     // ---- Aramalar ----
@@ -316,8 +375,11 @@ object Kopru {
     /** WhatsApp ve SMS'e saatten verilecek kısa cevaplar. Hiç yazılmadıysa ya da eski sürümün İngilizceleri duruyorsa Türkçe örnekler. */
     @JvmStatic
     fun hazirCevaplar(saat: GBDevice): List<String> {
-        val yazili = yaziliCevaplar(saat)
-        return if (yazili.isEmpty() || yazili == ESKI_CEVAPLAR) GBApplication.getContext().getString(R.string.kopru_cevaplar_ornek).lines() else yazili
+        val yazili = yaziliCevaplar(saat).let { if (it.isEmpty() || it == ESKI_CEVAPLAR) GBApplication.getContext().getString(R.string.kopru_cevaplar_ornek).lines() else it }
+        if (site() == null) return yazili
+        // Hatırlatmayı saatten bitirmek ve ertelemek için gereken iki yanıt listede hep bulunur
+        val gerekli = GBApplication.getContext().getString(R.string.kopru_site_cevaplar).lines()
+        return gerekli + yazili.filterNot { y -> gerekli.any { it.equals(y, ignoreCase = true) } }.take(EN_COK_CEVAP - gerekli.size)
     }
 
     @JvmStatic
