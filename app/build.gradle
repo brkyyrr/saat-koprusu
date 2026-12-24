@@ -202,8 +202,8 @@ android {
         kopru {
             dimension "device_type"
             applicationId "com.brkyyrr.saatkoprusu"
-            versionCode 5
-            versionName "1.4"
+            versionCode 6
+            versionName "1.5"
             // Hazir testler Android 6 benzetiminde kosar; -PkopruTest yalniz test icindir, bununla APK uretilmez
             minSdk = project.hasProperty("kopruTest") ? 23 : 31
             buildConfigField "boolean", "KOPRU", "true"
@@ -338,6 +338,8 @@ androidComponents {
 dependencies {
     coreLibraryDesugaring libs.desugar.jdk.libs
 
+    // CVE-2026-102554: kütüphanelerin getirdiği eski guava yerine düzeltilmiş sürüm
+    constraints { kopruImplementation("com.google.guava:guava:33.7.2-android") }
     implementation libs.androidx.constraintlayout
     implementation libs.bundles.androidx.camera
 

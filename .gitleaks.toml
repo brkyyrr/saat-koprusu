@@ -1,0 +1,5 @@
+# İlk commit Gadgetbridge'in değiştirilmemiş kaynağıdır; oradaki 39 uyarı ayar adları ve herkese açık protokol sabitleridir, gizli bilgi değildir
+[extend]
+useDefault = true
+[[allowlists]]
+commits = ["77d24478817d42b2c2b5516d7545928c6d0c7bcd"]

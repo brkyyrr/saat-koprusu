@@ -109,6 +109,8 @@
         <provider android:name=".contentprovider.PebbleContentProvider" tools:node="remove" />
         <receiver android:name=".SleepAlarmWidget" tools:node="remove" />
         <receiver android:name=".Widget" tools:node="remove" />
+        <!-- Hava yalnız imzası bizimle aynı olan eklentiden alınır; başka uygulama uydurma hava gönderemez -->
+        <receiver android:name=".externalevents.GenericWeatherReceiver" tools:node="remove" />
         <receiver android:name=".widgets.launcher.LauncherWidgetProvider" tools:node="remove" />
         <activity android:name=".activities.dashboard.LauncherWidgetConfigureActivity" tools:node="remove" />
         <activity android:name=".activities.ExternalPebbleJSActivity" tools:node="remove" />

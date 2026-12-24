@@ -3,14 +3,13 @@
 <p align="center">
 <a href="https://github.com/brkyyrr/saat-koprusu/releases/latest"><b>⬇ Download the app</b></a> ·
 <a href="#installation"><b>Installation</b></a> ·
+<a href="SECURITY.md"><b>Is it safe?</b></a> ·
 <a href="#questions"><b>Questions</b></a> ·
 <a href="https://github.com/brkyyrr/watch-gt5-kadranlari/blob/main/README.en.md"><b>12 free watch faces</b></a> ·
 <a href="README.md"><b>Türkçe</b></a>
 </p>
 
-Saat Köprüsü ("Watch Bridge") is an Android app for using a Huawei Watch GT 5 without Huawei Health. WhatsApp messages, texts and calls reach your watch, and you manage watch faces, weather and alarms from your phone. **The app has no internet permission**, so your data stays on your phone.
-
-> The app's own screens are in **Turkish only** for now.
+Saat Köprüsü ("Watch Bridge") is an Android app for using a Huawei Watch GT 5 without Huawei Health. WhatsApp messages, texts and calls reach your watch, and you manage watch faces, weather and alarms from your phone. **The app has no internet permission**, so your data stays on your phone. It follows your phone's language: Turkish or English.
 
 ![Five screens of the app](onizleme/ekranlar_en.png)
 
@@ -39,11 +38,17 @@ Saat Köprüsü ("Watch Bridge") is an Android app for using a Huawei Watch GT 5
 
 1. **Download.** From the [latest release](https://github.com/brkyyrr/saat-koprusu/releases/latest), get the file starting with `SaatKoprusu`. If you want weather on the watch, get `SaatKoprusuHava` too.
 2. **Install.** Tap the file. If your phone asks to allow unknown sources, allow it; you can turn that off again afterwards.
-3. **Finish the setup.** The **Kurulumu tamamla** section opens the needed permissions one by one and says why each is needed.
+3. **Finish the setup.** The **Finish setup** section opens the needed permissions one by one and says why each is needed.
 4. **Add the watch.** If it was paired with Huawei Health before, you have two options:
    - **Without a reset:** enter your 17-digit Huawei account number as the "Auth key". [Gadgetbridge's Huawei page](https://gadgetbridge.org/basics/pairing/huawei-honor-pairing/) explains how to find it. Do not share this number.
    - **With a reset:** factory reset the watch and add it as a new one. Data on the watch is erased.
-5. **Choose your city.** If you installed the weather add-on, tap **Şehir seç** on the **Bugün** tab.
+5. **Choose your city.** If you installed the weather add-on, tap **Choose city** on the **Today** tab.
+
+## Is it safe?
+
+<a href="https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml"><img src="https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml/badge.svg" alt="Status of the automatic security checks"></a>
+
+The app cannot go online, so it cannot send your notifications anywhere. I attacked it on a phone, scanned the code and its libraries, fixed what I found, and wrote down what I cannot promise: **[security report](SECURITY.md)**. The checks run again on every change.
 
 ## Permissions
 
@@ -57,9 +62,9 @@ It does **not** ask for internet, location, contacts, SMS or call log access. We
 
 ## Questions
 
-**Why do some faces have no picture?** The watch only sends the name of a face. Pictures of my [twelve faces](https://github.com/brkyyrr/watch-gt5-kadranlari/blob/main/README.en.md) are built in when they carry their Turkish names, and faces you install with this app get theirs automatically. For the rest, tap the face and pick your own picture with **Resim seç**.
+**Why do some faces have no picture?** The watch only sends the name of a face. Pictures of my [twelve faces](https://github.com/brkyyrr/watch-gt5-kadranlari/blob/main/README.en.md) are built in, and faces you install with this app get theirs automatically. For the rest, tap the face and pick your own picture with **Choose a picture**.
 
-**Messages stop arriving after a while.** Your phone may be putting the app to sleep. Finish the background steps under **Kurulumu tamamla**. Xiaomi phones may turn this permission off after an update.
+**Messages stop arriving after a while.** Your phone may be putting the app to sleep. Finish the background steps under **Finish setup**. Xiaomi phones may turn this permission off after an update.
 
 **The notification access switch is greyed out.** Open the app's info screen, tap ⋮ at the top right and choose **Allow restricted settings**.
 

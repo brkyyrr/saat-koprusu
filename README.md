@@ -3,12 +3,13 @@
 <p align="center">
 <a href="https://github.com/brkyyrr/saat-koprusu/releases/latest"><b>⬇ Uygulamayı indir</b></a> ·
 <a href="#kurulum"><b>Kurulum</b></a> ·
+<a href="GUVENLIK.md"><b>Güvenli mi?</b></a> ·
 <a href="#sık-sorulanlar"><b>Sık sorulanlar</b></a> ·
 <a href="https://github.com/brkyyrr/watch-gt5-kadranlari"><b>12 ücretsiz kadran</b></a> ·
 <a href="README.en.md"><b>English</b></a>
 </p>
 
-Saat Köprüsü, Huawei Watch GT 5'i Huawei Health olmadan kullanmanı sağlayan Türkçe bir Android uygulaması. WhatsApp mesajların, SMS'lerin ve aramaların saate gelir; kadranlarını, hava durumunu ve alarmlarını telefondan yönetirsin. **Uygulamanın internet izni yoktur**, verilerin telefonunda kalır.
+Saat Köprüsü, Huawei Watch GT 5'i Huawei Health olmadan kullanmanı sağlayan bir Android uygulaması. WhatsApp mesajların, SMS'lerin ve aramaların saate gelir; kadranlarını, hava durumunu ve alarmlarını telefondan yönetirsin. **Uygulamanın internet izni yoktur**, verilerin telefonunda kalır. Telefonunun diline göre Türkçe ya da İngilizce açılır.
 
 ![Uygulamanın beş ekranı](onizleme/ekranlar.png)
 
@@ -42,6 +43,12 @@ Saat Köprüsü, Huawei Watch GT 5'i Huawei Health olmadan kullanmanı sağlayan
    - **Sıfırlamadan:** Huawei hesabının 17 haneli numarasını eşleşme anahtarı ("Auth key") olarak girersin. Nasıl bulunacağı [Gadgetbridge'in Huawei sayfasında](https://gadgetbridge.org/basics/pairing/huawei-honor-pairing/) anlatılır. Bu numarayı kimseyle paylaşma.
    - **Sıfırlayarak:** Saati fabrika ayarlarına döndürüp yeni saat gibi eklersin. Saatteki veriler silinir.
 5. **Şehrini seç.** Hava eklentisini kurduysan **Bugün** sekmesindeki **Şehir seç**'e dokun.
+
+## Güvenli mi?
+
+<a href="https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml"><img src="https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml/badge.svg" alt="Otomatik güvenlik denetiminin durumu"></a>
+
+Uygulama internete çıkamaz, yani bildirimlerini hiçbir yere gönderemez. Telefonda ona dışarıdan saldırmayı denedim, kodu ve kütüphaneleri taradım, bulduklarımı düzelttim ve garanti edemediklerimi de yazdım: **[güvenlik raporu](GUVENLIK.md)**. Denetim her değişiklikte yeniden çalışır.
 
 ## Hangi izni neden istiyor
 

@@ -35,7 +35,7 @@ public class HavaSaglayici extends ContentProvider {
         final SharedPreferences kayit = c.getSharedPreferences("hava", Context.MODE_PRIVATE);
         try {
             switch (is) {
-                case "ara" -> cevap.putString("json", indir("https://geocoding-api.open-meteo.com/v1/search?count=8&language=tr&format=json&name=" + Uri.encode(arg)));
+                case "ara" -> cevap.putString("json", indir("https://geocoding-api.open-meteo.com/v1/search?count=8&language=" + ("tr".equals(Locale.getDefault().getLanguage()) ? "tr" : "en") + "&format=json&name=" + Uri.encode(arg)));
                 case "sec" -> kayit.edit().clear().putString("ad", ek.getString("ad"))
                         .putString("yer", String.format(Locale.ROOT, "latitude=%.2f&longitude=%.2f", ek.getDouble("enlem"), ek.getDouble("boylam"))).commit();
                 case "veri" -> veri(kayit, cevap);
@@ -75,7 +75,7 @@ public class HavaSaglayici extends ContentProvider {
             b.setConnectTimeout(5000);
             b.setReadTimeout(7000);
             // Varsayılan değer telefonun modelini yazar
-            b.setRequestProperty("User-Agent", "hava/1.0");
+            b.setRequestProperty("User-Agent", "hava/1.1");
             if (b.getResponseCode() != 200) throw new IOException("kod " + b.getResponseCode());
             try (InputStream i = b.getInputStream()) {
                 return new String(i.readNBytes(EN_COK_BAYT), StandardCharsets.UTF_8);

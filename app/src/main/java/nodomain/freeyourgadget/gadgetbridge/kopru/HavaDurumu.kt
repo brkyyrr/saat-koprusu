@@ -11,6 +11,7 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
+import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.model.WeatherSpec
 import nodomain.freeyourgadget.gadgetbridge.model.weather.Weather
 import org.slf4j.LoggerFactory
@@ -22,7 +23,7 @@ import kotlin.math.roundToInt
 
 /**
  * Saatin hava durumu. Bu uygulama internete çıkamaz; veriyi, aynı anahtarla imzalanmış "Saat Köprüsü Hava" eklentisi
- * (kaynak/hava) Open-Meteo'dan getirir. Eklenti yoksa GenericWeatherReceiver üzerinden gelen veri kullanılır.
+ * (kaynak/hava) Open-Meteo'dan getirir. Başka kaynaktan hava kabul edilmez.
  */
 object HavaDurumu {
     private val LOG = LoggerFactory.getLogger(HavaDurumu::class.java)
@@ -108,7 +109,7 @@ object HavaDurumu {
     private fun oku(baglam: Context) {
         if (!acik()) return
         val yeni = try {
-            cagir(baglam, "veri")?.let { b -> b.getString("json")?.let { cevir(it, b.getString("ad"), Instant.now()) } }
+            cagir(baglam, "veri")?.let { b -> b.getString("json")?.let { cevir(it, b.getString("ad"), Instant.now(), baglam.getString(R.string.kopru_dil)) } }
         } catch (e: RuntimeException) {
             LOG.warn("Hava durumu çözülemedi", e)
             null
@@ -133,7 +134,7 @@ object HavaDurumu {
         }
 
     /** Bugünün satırı yoksa null döner: dünkü tahmin bugünmüş gibi gösterilmez. */
-    fun cevir(json: String, ad: String?, simdi: Instant): WeatherSpec? {
+    fun cevir(json: String, ad: String?, simdi: Instant, dil: String = "tr"): WeatherSpec? {
         val kok = JsonParser.parseString(json).asJsonObject
         val an = kok.getAsJsonObject("current") ?: return null
         val gun = kok.getAsJsonObject("daily") ?: return null
@@ -154,7 +155,7 @@ object HavaDurumu {
         h.todayMaxTemp = kelvin(g("temperature_2m_max", bugun) ?: sicaklik)
         h.todayMinTemp = kelvin(g("temperature_2m_min", bugun) ?: sicaklik)
         h.currentConditionCode = kod(an.get("weather_code").sayi())
-        h.currentCondition = aciklama(an.get("weather_code").sayi())
+        h.currentCondition = aciklama(an.get("weather_code").sayi(), dil)
         h.currentHumidity = an.get("relative_humidity_2m").sayi()?.roundToInt() ?: 0
         h.pressure = an.get("pressure_msl").sayi()?.toFloat() ?: 0f
         h.windSpeed = an.get("wind_speed_10m").sayi()?.toFloat() ?: 0f
@@ -190,17 +191,17 @@ object HavaDurumu {
 
     /** Dünya Meteoroloji Örgütü kodu → OpenWeatherMap kodu ve ekranda görünen adı */
     private val KODLAR = mapOf(
-        0 to (800 to "Açık"), 1 to (801 to "Az bulutlu"), 2 to (802 to "Parçalı bulutlu"), 3 to (804 to "Bulutlu"), 45 to (741 to "Sisli"),
-        48 to (741 to "Kırağılı sis"), 51 to (300 to "Hafif çisenti"), 53 to (301 to "Çisenti"), 55 to (302 to "Yoğun çisenti"),
-        56 to (511 to "Donan çisenti"), 57 to (511 to "Donan çisenti"), 61 to (500 to "Hafif yağmurlu"), 63 to (501 to "Yağmurlu"),
-        65 to (502 to "Kuvvetli yağmurlu"), 66 to (511 to "Donan yağmur"), 67 to (511 to "Donan yağmur"), 71 to (600 to "Hafif karlı"),
-        73 to (601 to "Karlı"), 75 to (602 to "Yoğun karlı"), 77 to (600 to "Kar taneli"), 80 to (520 to "Hafif sağanak"), 81 to (521 to "Sağanak"),
-        82 to (522 to "Kuvvetli sağanak"), 85 to (620 to "Kar sağanağı"), 86 to (622 to "Yoğun kar sağanağı"), 95 to (211 to "Gök gürültülü"),
-        96 to (202 to "Dolulu fırtına"), 99 to (202 to "Dolulu fırtına")
+        0 to Triple(800, "Açık", "Clear"), 1 to Triple(801, "Az bulutlu", "Mostly clear"), 2 to Triple(802, "Parçalı bulutlu", "Partly cloudy"), 3 to Triple(804, "Bulutlu", "Cloudy"), 45 to Triple(741, "Sisli", "Foggy"),
+        48 to Triple(741, "Kırağılı sis", "Freezing fog"), 51 to Triple(300, "Hafif çisenti", "Light drizzle"), 53 to Triple(301, "Çisenti", "Drizzle"), 55 to Triple(302, "Yoğun çisenti", "Heavy drizzle"),
+        56 to Triple(511, "Donan çisenti", "Freezing drizzle"), 57 to Triple(511, "Donan çisenti", "Freezing drizzle"), 61 to Triple(500, "Hafif yağmurlu", "Light rain"), 63 to Triple(501, "Yağmurlu", "Rain"),
+        65 to Triple(502, "Kuvvetli yağmurlu", "Heavy rain"), 66 to Triple(511, "Donan yağmur", "Freezing rain"), 67 to Triple(511, "Donan yağmur", "Freezing rain"), 71 to Triple(600, "Hafif karlı", "Light snow"),
+        73 to Triple(601, "Karlı", "Snow"), 75 to Triple(602, "Yoğun karlı", "Heavy snow"), 77 to Triple(600, "Kar taneli", "Snow grains"), 80 to Triple(520, "Hafif sağanak", "Light showers"), 81 to Triple(521, "Sağanak", "Showers"),
+        82 to Triple(522, "Kuvvetli sağanak", "Heavy showers"), 85 to Triple(620, "Kar sağanağı", "Snow showers"), 86 to Triple(622, "Yoğun kar sağanağı", "Heavy snow showers"), 95 to Triple(211, "Gök gürültülü", "Thunderstorm"),
+        96 to Triple(202, "Dolulu fırtına", "Thunderstorm with hail"), 99 to Triple(202, "Dolulu fırtına", "Thunderstorm with hail")
     )
 
     fun kod(wmo: Double?): Int = KODLAR[wmo?.toInt()]?.first ?: 3200
-    fun aciklama(wmo: Double?): String = KODLAR[wmo?.toInt()]?.second.orEmpty()
+    fun aciklama(wmo: Double?, dil: String = "tr"): String = KODLAR[wmo?.toInt()]?.let { if (dil == "tr") it.second else it.third }.orEmpty()
 
     fun celsius(kelvin: Int): Int = kelvin - KELVIN
 

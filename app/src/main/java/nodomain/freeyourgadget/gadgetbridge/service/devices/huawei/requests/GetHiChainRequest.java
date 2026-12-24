@@ -24,7 +24,7 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
+import java.security.SecureRandom;
 
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.HuaweiConstants;
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.HuaweiPacket;
@@ -106,9 +106,9 @@ public class GetHiChainRequest extends Request {
         try {
             if (step == 0x01) {
                 seed = new byte[32];
-                new Random().nextBytes(seed);
+                new SecureRandom().nextBytes(seed);
                 randSelf = new byte[16];
-                new Random().nextBytes(randSelf);
+                new SecureRandom().nextBytes(randSelf);
                 HiChain.Request.StepOne stepOne = req.new StepOne(paramsProvider, messageId, randSelf, seed );
                 packet = stepOne;
             } else if (step == 0x02) {
@@ -133,9 +133,9 @@ public class GetHiChainRequest extends Request {
                 LOG.debug("sessionKey: " + GB.hexdump(sessionKey));
                 if (operationCode == 0x01) {
                     byte[] nonce = new byte[12];
-                    new Random().nextBytes(nonce);
+                    new SecureRandom().nextBytes(nonce);
                     challenge = new byte[16];
-                    new Random().nextBytes(challenge);
+                    new SecureRandom().nextBytes(challenge);
                     byte[] aad = "hichain_iso_exchange".getBytes(StandardCharsets.UTF_8);
                     byte[] encData = CryptoUtils.encryptAES_GCM_NoPad(challenge, sessionKey, nonce, aad); //aesGCMNoPadding encrypt(sessionKey as key, challenge to encrypt, nonce as iv)
                     HiChain.Request.StepThree stepThree = req.new StepThree(paramsProvider, messageId, nonce, encData);
@@ -147,7 +147,7 @@ public class GetHiChainRequest extends Request {
             if (step == 0x04) {
                 LOG.debug("Step " + step);
                 byte[] nonce = new byte[12];
-                new Random().nextBytes(nonce);
+                new SecureRandom().nextBytes(nonce);
                 byte[] input = new byte[]{0x00, 0x00, 0x00, 0x00};
                 byte[] aad = "hichain_iso_result".getBytes(StandardCharsets.UTF_8);
                 byte[] encResult = CryptoUtils.encryptAES_GCM_NoPad(input, sessionKey, nonce, aad);

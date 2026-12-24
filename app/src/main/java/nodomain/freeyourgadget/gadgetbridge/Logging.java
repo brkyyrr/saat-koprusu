@@ -175,7 +175,9 @@ public class Logging {
     }
 
     private void applyRootLevel() {
-        final Level level = resolveRootLevel(traceEnabled, fileLogger != null, BuildConfig.DEBUG);
+        // Saat Köprüsü: kullanıcı günlük tutmayı açmadıkça telefona yalnız uyarılar yazılır
+        final Level level = BuildConfig.KOPRU && !BuildConfig.DEBUG && fileLogger == null ? Level.WARN
+                : resolveRootLevel(traceEnabled, fileLogger != null, BuildConfig.DEBUG);
         try {
             ch.qos.logback.classic.Logger root = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
             root.setLevel(level);

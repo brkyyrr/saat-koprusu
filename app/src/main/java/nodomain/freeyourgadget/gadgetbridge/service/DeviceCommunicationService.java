@@ -378,12 +378,12 @@ public class DeviceCommunicationService extends Service implements SharedPrefere
         ContextCompat.registerReceiver(this, mBlueToothConnectReceiver, new IntentFilter(BluetoothDevice.ACTION_ACL_CONNECTED), ContextCompat.RECEIVER_EXPORTED);
 
         mAutoConnectIntervalReceiver = new AutoConnectIntervalReceiver(this);
-        ContextCompat.registerReceiver(this, mAutoConnectIntervalReceiver, new IntentFilter("GB_RECONNECT"), ContextCompat.RECEIVER_EXPORTED);
+        ContextCompat.registerReceiver(this, mAutoConnectIntervalReceiver, new IntentFilter("GB_RECONNECT"), nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU ? ContextCompat.RECEIVER_NOT_EXPORTED : ContextCompat.RECEIVER_EXPORTED);
 
         IntentFilter bluetoothCommandFilter = new IntentFilter();
         bluetoothCommandFilter.addAction(API_LEGACY_COMMAND_BLUETOOTH_CONNECT);
         bluetoothCommandFilter.addAction(API_LEGACY_COMMAND_BLUETOOTH_DISCONNECT);
-        ContextCompat.registerReceiver(this, bluetoothCommandReceiver, bluetoothCommandFilter, ContextCompat.RECEIVER_EXPORTED);
+        ContextCompat.registerReceiver(this, bluetoothCommandReceiver, bluetoothCommandFilter, nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU ? ContextCompat.RECEIVER_NOT_EXPORTED : ContextCompat.RECEIVER_EXPORTED);
 
         deviceReceiversManager.registerReceivers();
     }

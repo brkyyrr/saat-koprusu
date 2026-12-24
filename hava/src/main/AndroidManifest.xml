@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
-    <application android:label="Saat Köprüsü Hava" android:icon="@android:drawable/ic_menu_compass" android:allowBackup="false" android:usesCleartextTraffic="false">
+    <application android:label="@string/ad" android:icon="@android:drawable/ic_menu_compass" android:allowBackup="false" android:usesCleartextTraffic="false">
         <!-- İzni ana uygulama tanımlar; yalnız aynı anahtarla imzalanmış uygulama alabilir -->
         <provider android:name=".HavaSaglayici" android:authorities="com.brkyyrr.saatkoprusu.hava" android:exported="true"
             android:permission="com.brkyyrr.saatkoprusu.HAVA" />

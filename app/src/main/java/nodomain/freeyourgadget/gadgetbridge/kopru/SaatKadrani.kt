@@ -67,7 +67,7 @@ class SaatKadrani @JvmOverloads constructor(c: Context, a: AttributeSet? = null)
         yay(t, PIL_BAS, -PIL_BOY, 1f, iz)
         if (bagli && pil in 0..100) yay(t, PIL_BAS, -PIL_BOY, (pil / 100f).coerceAtLeast(0.02f), if (pil <= 20) adimRengi else pilRengi)
 
-        val sayi = NumberFormat.getIntegerInstance(Locale.forLanguageTag("tr"))
+        val sayi = NumberFormat.getIntegerInstance(Locale.forLanguageTag(resources.getString(R.string.kopru_dil)))
         buyuk.textSize = r * 0.44f
         t.drawText(if (adim > 0) sayi.format(adim) else "–", ox, oy + r * 0.08f, buyuk)
         kucuk.textSize = 13 * dp * yaziOlcegi

@@ -296,7 +296,7 @@ class DeviceReceiversManager {
                 filter.addAction("android.intent.action.TIME_SET");
                 filter.addAction("android.intent.action.TIMEZONE_CHANGED");
                 filter.addAction(TimeChangeReceiver.ACTION_DST_CHANGED_OR_PERIODIC_SYNC);
-                ContextCompat.registerReceiver(service, mTimeChangeReceiver, filter, ContextCompat.RECEIVER_EXPORTED);
+                ContextCompat.registerReceiver(service, mTimeChangeReceiver, filter, BuildConfig.KOPRU ? ContextCompat.RECEIVER_NOT_EXPORTED : ContextCompat.RECEIVER_EXPORTED);
                 // Ensure alarm is scheduled after registering broadcast receiver
                 // (this is important in case receiver was unregistered when the previous alarm arrived).
                 TimeChangeReceiver.ifEnabledScheduleNextDstChangeOrPeriodicSync(service);

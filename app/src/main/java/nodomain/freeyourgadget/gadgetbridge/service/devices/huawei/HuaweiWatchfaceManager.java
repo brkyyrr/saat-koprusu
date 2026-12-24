@@ -117,6 +117,8 @@ public class HuaweiWatchfaceManager {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder;
             try {
+                // Kadran dosyaları yabancı kaynaktan gelebilir; dış varlık tanımlayan dosya okunmaz
+                if (xmlStr.contains("<!DOCTYPE")) throw new IllegalArgumentException("DOCTYPE");
                 builder = factory.newDocumentBuilder();
                 Document doc = builder.parse(new InputSource(new StringReader(
                         xmlStr)));

@@ -345,7 +345,7 @@ class KopruActivity : AppCompatActivity() {
             getString(R.string.kopru_hava_sehir, h.location.orEmpty(), HavaDurumu.celsius(h.todayMaxTemp), HavaDurumu.celsius(h.todayMinTemp))
         b.kopruHavaNot.text = getString(R.string.kopru_hava_not, saatYaz(h.timestamp * 1000L))
         b.kopruHavaGunler.removeAllViews()
-        val gunAdi = DateTimeFormatter.ofPattern("EEE", Locale.forLanguageTag("tr"))
+        val gunAdi = DateTimeFormatter.ofPattern("EEE", Locale.forLanguageTag(getString(R.string.kopru_dil)))
         h.forecasts.filterNotNull().take(4).forEachIndexed { i, g ->
             val satir = ItemKopruGunBinding.inflate(layoutInflater, b.kopruHavaGunler, true)
             satir.gunAdi.text = LocalDate.now().plusDays(i + 1L).format(gunAdi)

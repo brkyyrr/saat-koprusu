@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_activity_controlcenter">Diğer özellikler</string>
+    <string name="about_activity_title">Hakkında</string>
+    <string name="about_description">@string/about_description_generic</string>
+    <string name="gadgetbridge_running">Saat Köprüsü çalışıyor</string>
+    <string name="permission_autostart">Açılan listede %1$s uygulamasını bulup anahtarını aç, sonra geri dön.\n\nKapalı kalırsa telefon uygulamayı durdurabilir ve saate mesaj gitmez.</string>
+</resources>

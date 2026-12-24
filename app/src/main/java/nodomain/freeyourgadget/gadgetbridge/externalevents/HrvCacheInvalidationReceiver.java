@@ -82,7 +82,7 @@ public class HrvCacheInvalidationReceiver {
 
         this.hrvCacheInvalidationBroadcastReceiver = new HrvCacheInvalidationBroadcastReceiver(hrvCapableDeviceAddresses);
         IntentFilter intentFilter = new IntentFilter(ACTION_NEW_DATA);
-        ContextCompat.registerReceiver(this.context, this.hrvCacheInvalidationBroadcastReceiver, intentFilter, ContextCompat.RECEIVER_EXPORTED);
+        ContextCompat.registerReceiver(this.context, this.hrvCacheInvalidationBroadcastReceiver, intentFilter, nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU ? ContextCompat.RECEIVER_NOT_EXPORTED : ContextCompat.RECEIVER_EXPORTED);
         this.registered = true;
         LOG.debug("HRV cache invalidation receiver registered for {} HRV-capable devices", hrvCapableDeviceAddresses.size());
     }

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string translatable="false" name="app_name">Saat Köprüsü</string>
-    <string translatable="false" name="title_activity_controlcenter">Diğer özellikler</string>
-    <string translatable="false" name="about_activity_title">Hakkında</string>
-    <string translatable="false" name="about_description">@string/about_description_generic</string>
-    <string translatable="false" name="gadgetbridge_running">Saat Köprüsü çalışıyor</string>
+    <string name="title_activity_controlcenter">More features</string>
+    <string name="about_activity_title">About</string>
+    <string name="about_description">@string/about_description_generic</string>
+    <string name="gadgetbridge_running">Saat Köprüsü is running</string>
     <string translatable="false" name="pebble_content_provider">com.brkyyrr.saatkoprusu.kullanilmiyor</string>
-    <string translatable="false" name="permission_autostart">Açılan listede %1$s uygulamasını bulup anahtarını aç, sonra geri dön.\n\nKapalı kalırsa telefon uygulamayı durdurabilir ve saate mesaj gitmez.</string>
+    <string name="permission_autostart">In the list that opens, find %1$s and turn its switch on, then come back.\n\nIf it stays off, your phone may stop the app and messages will not reach the watch.</string>
 </resources>

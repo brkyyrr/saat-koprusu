@@ -17,7 +17,7 @@ class KadranlarTest {
 
     @Test
     fun kendiKadranlarimizinResmiAdindanBulunur() {
-        for (ad in listOf("Amber Dijital", "Girdap", "Kâşif", "Kobalt Blok", "Kokpit", "Kokpit Gece", "Meridyen", "Nabız", "Pilot", "Poyraz", "Şafak", "Saha", "Yörünge")) {
+        for (ad in listOf("Amber Dijital", "Girdap", "Kâşif", "Kobalt Blok", "Kokpit", "Kokpit Gece", "Meridyen", "Nabız", "Pilot", "Poyraz", "Şafak", "Saha", "Yörünge", "Cobalt Block", "Cockpit", "Cockpit Night", "Dawn", "Explorer", "Field", "Meridian", "Northeaster", "Orbit", "Pulse", "Vortex")) {
             val yol = "src/kopru/assets/kadranlar/${Kadranlar.dosyaAdi(ad)}.webp"
             assertTrue(yol, File(yol).exists() || File("app/$yol").exists())
         }
