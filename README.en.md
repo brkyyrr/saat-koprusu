@@ -3,19 +3,19 @@
 <p align="center">
 <a href="https://github.com/brkyyrr/saat-koprusu/releases/latest"><b>⬇ Download the app</b></a> ·
 <a href="#installation"><b>Installation</b></a> ·
-<a href="SECURITY.md"><b>Is it safe?</b></a> ·
+<a href="SECURITY.md"><b>Security report</b></a> ·
 <a href="#questions"><b>Questions</b></a> ·
 <a href="https://github.com/brkyyrr/watch-gt5-kadranlari/blob/main/README.en.md"><b>12 free watch faces</b></a> ·
 <a href="README.md"><b>Türkçe</b></a>
 </p>
 
-Saat Köprüsü ("Watch Bridge") is an Android app for using a Huawei Watch GT 5 without Huawei Health. WhatsApp messages, texts and calls reach your watch, and you manage watch faces, weather and alarms from your phone. **The app has no internet permission**, so your data stays on your phone. It follows your phone's language: Turkish or English.
+Saat Köprüsü ("Watch Bridge") is a free Android app for using the Huawei Watch GT 5 without Huawei Health. It sends WhatsApp, SMS and call notifications to your watch and lets you manage watch faces, weather and alarms from your phone. **The app has no internet permission**, so your data stays on your phone. The interface follows your phone's language: English or Turkish.
 
 ![Five screens of the app](onizleme/ekranlar_en.png)
 
 <sub>Step, heart rate and sleep values in the pictures are sample data.</sub>
 
-## What it does
+## Features
 
 - **Notifications:** WhatsApp, texts and calls go to the watch. Other apps' notifications are skipped without being read.
 - **Quick replies:** answer messages from the watch with replies you wrote yourself.
@@ -26,13 +26,13 @@ Saat Köprüsü ("Watch Bridge") is an Android app for using a Huawei Watch GT 5
 - **Health:** steps, heart rate and sleep from the watch, shown as charts.
 - **More:** ring the watch, watch alarms, contacts to call from the watch, music control, low battery alert.
 
-## Before you start
+## Requirements
 
-| | You need | Good to know |
+| | Requirement | Details |
 |:---:|---|---|
 | ⌚ | **Huawei Watch GT 5** | Tested on the 46 mm model with HarmonyOS 6.0. No other watch is supported |
-| 📱 | **Android 12 or newer** | It does not work on iPhone |
-| 🔗 | **One connection** | The watch talks to one app at a time. Huawei Health will not work with the watch while you use this |
+| 📱 | **Android 12 or newer** | iPhone is not supported |
+| 🔗 | **One connection** | The watch connects to one app at a time. Huawei Health does not work with the watch while Saat Köprüsü is in use |
 
 ## Installation
 
@@ -44,11 +44,11 @@ Saat Köprüsü ("Watch Bridge") is an Android app for using a Huawei Watch GT 5
    - **With a reset:** factory reset the watch and add it as a new one. Data on the watch is erased.
 5. **Choose your city.** If you installed the weather add-on, tap **Choose city** on the **Today** tab.
 
-## Is it safe?
+## Security
 
 <a href="https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml"><img src="https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml/badge.svg" alt="Status of the automatic security checks"></a>
 
-The app cannot go online, so it cannot send your notifications anywhere. I attacked it on a phone, scanned the code and its libraries, fixed what I found, and wrote down what I cannot promise: **[security report](SECURITY.md)**. The checks run again on every change.
+The app cannot go online, so it cannot send your notifications to a server. It was tested against attacks on a phone, its code and libraries were scanned, and the issues found were fixed. The **[security report](SECURITY.md)** covers the tests, the findings and what cannot be guaranteed. Automatic checks run on every change.
 
 ## Permissions
 
@@ -62,19 +62,19 @@ It does **not** ask for internet, location, contacts, SMS or call log access. We
 
 ## Questions
 
-**Why do some faces have no picture?** The watch only sends the name of a face. Pictures of my [twelve faces](https://github.com/brkyyrr/watch-gt5-kadranlari/blob/main/README.en.md) are built in, and faces you install with this app get theirs automatically. For the rest, tap the face and pick your own picture with **Choose a picture**.
+**Why do some faces have no picture?** The watch only sends the name of a face. Pictures of this project's [twelve faces](https://github.com/brkyyrr/watch-gt5-kadranlari/blob/main/README.en.md) are built in, and faces you install with this app get theirs automatically. For the rest, tap the face and pick your own picture with **Choose a picture**.
 
-**Messages stop arriving after a while.** Your phone may be putting the app to sleep. Finish the background steps under **Finish setup**. Xiaomi phones may turn this permission off after an update.
+**Why do messages stop arriving after a while?** Your phone may be putting the app to sleep. Finish the background steps under **Finish setup**. Xiaomi phones may turn this permission off after an update.
 
-**The notification access switch is greyed out.** Open the app's info screen, tap ⋮ at the top right and choose **Allow restricted settings**.
+**Why is the notification access switch greyed out?** Open the app's info screen, tap ⋮ at the top right and choose **Allow restricted settings**.
 
-**Play Protect blocks the installation.** This happens with apps from outside the store that read notifications. I do not recommend turning Play Protect off; you can read the code and build the app yourself.
+**Why does Play Protect block the installation?** This can happen with apps from outside the store that read notifications. Turning Play Protect off is not recommended; you can review the code and build the app yourself.
 
-**Should I update my watch?** Only 6.0 was tested. From 6.1 on, the watch may reject faces from outside the store.
+**Should I update my watch?** The app was tested only with HarmonyOS 6.0. From 6.1 on, the watch may reject faces from outside the store.
 
 ## For developers
 
-The source is based on Gadgetbridge [`0a56a2c2`](https://codeberg.org/Freeyourgadget/Gadgetbridge/commit/0a56a2c2a2e9c1ceb0b80703bd35b5cb28e5647f). The first commit is that version unchanged; my changes follow. The app is a separate product flavor named `kopru`, and the weather add-on is the `hava` module. You need the Android SDK; I build with JDK 21.
+The source is based on Gadgetbridge [`0a56a2c2`](https://codeberg.org/Freeyourgadget/Gadgetbridge/commit/0a56a2c2a2e9c1ceb0b80703bd35b5cb28e5647f). The first commit is that version unchanged; later commits contain the changes made in this project. The app is a separate product flavor named `kopru`, and the weather add-on is the `hava` module. The Android SDK is required; builds use JDK 21.
 
 ```sh
 ./gradlew :app:assembleKopruDebug                       # app
