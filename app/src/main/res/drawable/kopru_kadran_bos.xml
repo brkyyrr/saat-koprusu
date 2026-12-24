@@ -1,0 +1,5 @@
+<!-- Resmi bilinmeyen kadran -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="@color/kopru_kadran" android:pathData="M0,0h96v96h-96z" />
+    <path android:strokeColor="@color/kopru_kadran_soluk" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M48,12v6M48,78v6M12,48h6M78,48h6M48,48V28M48,48l14,8" />
+</vector>

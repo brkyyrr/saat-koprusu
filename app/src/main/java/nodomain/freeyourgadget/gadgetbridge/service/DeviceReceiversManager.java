@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.Stack;
 
+import nodomain.freeyourgadget.gadgetbridge.BuildConfig;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.util.Prefs;
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCoordinator;
@@ -185,7 +186,7 @@ class DeviceReceiversManager {
     }
 
     void registerReceivers() {
-        if (GBApplication.getPrefs().getBoolean("intent_api_allow_global_settings", false)) {
+        if (!BuildConfig.KOPRU && GBApplication.getPrefs().getBoolean("intent_api_allow_global_settings", false)) {
             final GlobalSettingsReceiver globalSettingsReceiver = new GlobalSettingsReceiver();
             final IntentFilter globalSettingsIntentFilter = new IntentFilter();
             globalSettingsIntentFilter.addAction(GlobalSettingsReceiver.COMMAND);
@@ -193,6 +194,19 @@ class DeviceReceiversManager {
             globalReceivers.add(globalSettingsReceiver);
         }
 
+        // Saat Köprüsü: başka uygulamaların komut gönderebildiği alıcılar hiç açılmaz
+        if (!BuildConfig.KOPRU) {
+            registerCommandReceivers();
+        }
+
+        mKeyMissingReceiver = new KeyMissingReceiver();
+        ContextCompat.registerReceiver(service, mKeyMissingReceiver, new IntentFilter(KeyMissingReceiver.ACTION_KEY_MISSING), ContextCompat.RECEIVER_EXPORTED);
+
+        mHrvCacheInvalidationReceiver = new HrvCacheInvalidationReceiver();
+        mHrvCacheInvalidationReceiver.registerReceiver(service);
+    }
+
+    private void registerCommandReceivers() {
         final DeviceSettingsReceiver deviceSettingsReceiver = new DeviceSettingsReceiver();
         final IntentFilter deviceSettingsIntentFilter = new IntentFilter();
         deviceSettingsIntentFilter.addAction(DeviceSettingsReceiver.COMMAND);
@@ -206,12 +220,6 @@ class DeviceReceiversManager {
         final IntentApiReceiver intentApiReceiver = new IntentApiReceiver();
         ContextCompat.registerReceiver(service, intentApiReceiver, intentApiReceiver.buildFilter(), ContextCompat.RECEIVER_EXPORTED);
         globalReceivers.add(intentApiReceiver);
-
-        mKeyMissingReceiver = new KeyMissingReceiver();
-        ContextCompat.registerReceiver(service, mKeyMissingReceiver, new IntentFilter(KeyMissingReceiver.ACTION_KEY_MISSING), ContextCompat.RECEIVER_EXPORTED);
-
-        mHrvCacheInvalidationReceiver = new HrvCacheInvalidationReceiver();
-        mHrvCacheInvalidationReceiver.registerReceiver(service);
     }
 
     private boolean deviceHasCalendarReceiverRegistered(final GBDevice device) {
@@ -253,7 +261,7 @@ class DeviceReceiversManager {
         }
 
         if (enable) {
-            if (mPhoneCallReceiver == null && features.supports(Feature.PHONE_CALLS)) {
+            if (!BuildConfig.KOPRU && mPhoneCallReceiver == null && features.supports(Feature.PHONE_CALLS)) {
                 mPhoneCallReceiver = new PhoneCallReceiver();
                 IntentFilter filter = new IntentFilter();
                 filter.addAction("android.intent.action.PHONE_STATE");
@@ -262,11 +270,11 @@ class DeviceReceiversManager {
                 ContextCompat.registerReceiver(service, mPhoneCallReceiver, filter, ContextCompat.RECEIVER_EXPORTED);
             }
             updateSmsReceiver();
-            if (mPebbleReceiver == null) {
+            if (!BuildConfig.KOPRU && mPebbleReceiver == null) {
                 mPebbleReceiver = new PebbleReceiver();
                 ContextCompat.registerReceiver(service, mPebbleReceiver, new IntentFilter("com.getpebble.action.SEND_NOTIFICATION"), ContextCompat.RECEIVER_EXPORTED);
             }
-            if (mMusicPlaybackReceiver == null && features.supports(Feature.MUSIC_INFO)) {
+            if (!BuildConfig.KOPRU && mMusicPlaybackReceiver == null && features.supports(Feature.MUSIC_INFO)) {
                 mMusicPlaybackReceiver = new MusicPlaybackReceiver();
                 IntentFilter filter = new IntentFilter();
                 for (String action : mMusicActions) {
@@ -297,7 +305,7 @@ class DeviceReceiversManager {
                 mBlueToothPairingRequestReceiver = new BluetoothPairingRequestReceiver(service);
                 ContextCompat.registerReceiver(service, mBlueToothPairingRequestReceiver, new IntentFilter(BluetoothDevice.ACTION_PAIRING_REQUEST), ContextCompat.RECEIVER_EXPORTED);
             }
-            if (mAlarmClockReceiver == null) {
+            if (!BuildConfig.KOPRU && mAlarmClockReceiver == null) {
                 mAlarmClockReceiver = new AlarmClockReceiver();
                 IntentFilter filter = new IntentFilter();
                 filter.addAction(AlarmClockReceiver.ALARM_ALERT_ACTION);
@@ -314,13 +322,13 @@ class DeviceReceiversManager {
                 ContextCompat.registerReceiver(service, mSilentModeReceiver, filter, ContextCompat.RECEIVER_EXPORTED);
             }
 
-            if (locationService == null) {
+            if (!BuildConfig.KOPRU && locationService == null) {
                 locationService = new GBLocationService(service);
                 //noinspection deprecation
                 LocalBroadcastManager.getInstance(service).registerReceiver(locationService, locationService.buildFilter());
             }
 
-            if (mOsmandAidlHelper == null && features.supports(Feature.NAVIGATION)) {
+            if (!BuildConfig.KOPRU && mOsmandAidlHelper == null && features.supports(Feature.NAVIGATION)) {
                 mOsmandAidlHelper = new OsmandEventReceiver(service.getApplication());
             }
 
@@ -329,7 +337,7 @@ class DeviceReceiversManager {
             }
 
             // Weather receivers
-            if (features.supports(Feature.WEATHER)) {
+            if (!BuildConfig.KOPRU && features.supports(Feature.WEATHER)) {
                 if (GBApplication.isRunningOreoOrLater()) {
                     if (mLineageOsWeatherReceiver == null) {
                         mLineageOsWeatherReceiver = new LineageOsWeatherReceiver();
@@ -458,7 +466,7 @@ class DeviceReceiversManager {
     }
 
     private void updateSmsReceiver() {
-        final boolean wanted = mReceiversEnabled && GBApplication.getPrefs().getBoolean(GBPrefs.DEPRECATED_SMS_RECEIVER, false);
+        final boolean wanted = !BuildConfig.KOPRU && mReceiversEnabled && GBApplication.getPrefs().getBoolean(GBPrefs.DEPRECATED_SMS_RECEIVER, false);
 
         if (wanted && mSMSReceiver == null) {
             mSMSReceiver = new SMSReceiver();

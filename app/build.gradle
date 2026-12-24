@@ -149,9 +149,23 @@ android {
         buildConfigField "String", "GIT_HASH_SHORT", "\"${getGitHashShort()}\""
         buildConfigField "String", "GIT_DIRTY_STATUS", "\"${getGitDirtyFlag()}\""
         buildConfigField "boolean", "INTERNET_ACCESS", "false"
+        buildConfigField "boolean", "KOPRU", "false"
     }
 
+    // Saat Koprusu imzasi: anahtar ve parola repo disinda, ../imza klasorunde durur
+    def kopruImza = new Properties()
+    def kopruImzaDosyasi = file("${rootDir}/../imza/imza.properties")
+    if (kopruImzaDosyasi.exists()) kopruImzaDosyasi.withInputStream { kopruImza.load(it) }
+
     signingConfigs {
+        kopru {
+            if (kopruImza.dosya) {
+                storeFile file("${rootDir}/../imza/${kopruImza.dosya}")
+                storePassword kopruImza.parola
+                keyAlias kopruImza.ad
+                keyPassword kopruImza.parola
+            }
+        }
         nightly {
             if (System.getProperty("nightly_store_file") != null) {
                 storeFile file(System.getProperty("nightly_store_file"))
@@ -180,6 +194,20 @@ android {
             versionNameSuffix "-banglejs"
             buildConfigField "boolean", "INTERNET_ACCESS", "true"
             // Note: app/src/banglejs/AndroidManifest.xml contains some extra permissions
+        }
+    }
+
+    productFlavors {
+        // Saat Koprusu: yalniz Watch GT 5, yalniz WhatsApp + SMS + arama, en az izin
+        kopru {
+            dimension "device_type"
+            applicationId "com.brkyyrr.saatkoprusu"
+            versionCode 5
+            versionName "1.4"
+            // Hazir testler Android 6 benzetiminde kosar; -PkopruTest yalniz test icindir, bununla APK uretilmez
+            minSdk = project.hasProperty("kopruTest") ? 23 : 31
+            buildConfigField "boolean", "KOPRU", "true"
+            if (kopruImza.dosya) signingConfig = signingConfigs.kopru
         }
     }
 

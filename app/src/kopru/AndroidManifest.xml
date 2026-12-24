@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saat Köprüsü: ana bildirimdeki fazla izinleri ve parçaları çıkarır. Sonuç ../../../../denetle.py ile sınanır. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- INTERNET burada yazılmaz: ana dosyadaki "remove" kuralını ezip kütüphanelerin iznini geri getiriyor -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" tools:node="remove" />
+    <uses-permission android:name="android.permission.CALL_PHONE" tools:node="remove" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" tools:node="remove" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove" />
+    <uses-permission android:name="android.permission.SEND_SMS" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" tools:node="remove" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+    <uses-permission android:name="me.hackerchick.catima.READ_CARDS" tools:node="remove" />
+    <uses-permission android:name="me.hackerchick.catima.debug.READ_CARDS" tools:node="remove" />
+    <uses-permission android:name="nz.eloque.foss_wallet.READ_CARDS" tools:node="remove" />
+    <uses-permission android:name="nz.eloque.foss_wallet.dev.READ_CARDS" tools:node="remove" />
+    <uses-permission android:name="nodomain.freeyourgadget.internethelper.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" tools:node="remove" />
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" tools:node="remove" />
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" tools:node="remove" />
+    <uses-permission android:name="cyanogenmod.permission.ACCESS_WEATHER_MANAGER" tools:node="remove" />
+    <uses-permission android:name="cyanogenmod.permission.READ_WEATHER" tools:node="remove" />
+    <uses-permission android:name="lineageos.permission.ACCESS_WEATHER_MANAGER" tools:node="remove" />
+    <uses-permission android:name="lineageos.permission.READ_WEATHER" tools:node="remove" />
+    <uses-permission android:name="org.omnirom.omnijaws.READ_WEATHER" tools:node="remove" />
+    <uses-permission android:name="app.comaps.permission.READ_NAVIGATION_DATA" tools:node="remove" />
+    <uses-permission android:name="app.comaps.fdroid.permission.READ_NAVIGATION_DATA" tools:node="remove" />
+    <uses-permission android:name="app.comaps.google.permission.READ_NAVIGATION_DATA" tools:node="remove" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove" />
+    <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_ACTIVE_CALORIES_BURNED" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_HEART_RATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_STEPS" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_SLEEP" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_TOTAL_CALORIES_BURNED" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_DISTANCE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_VO2_MAX" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_HEART_RATE_VARIABILITY" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_WEIGHT" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_OXYGEN_SATURATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_BODY_TEMPERATURE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_SKIN_TEMPERATURE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_ELEVATION_GAINED" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_SPEED" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_POWER" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE_ROUTE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_RESPIRATORY_RATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_RESTING_HEART_RATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_BLOOD_GLUCOSE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_BLOOD_PRESSURE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_HYDRATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_STEPS_CADENCE" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_CYCLING_PEDALING_CADENCE" tools:node="remove" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:node="replace" />
+
+    <!-- Hava eklentisiyle konuşma izni: yalnız aynı anahtarla imzalanan uygulama alabilir -->
+    <permission android:name="com.brkyyrr.saatkoprusu.HAVA" android:protectionLevel="signature" />
+    <uses-permission android:name="com.brkyyrr.saatkoprusu.HAVA" />
+
+    <!-- Bütün uygulamaları görme izni yerine yalnız gereken paketler -->
+    <queries>
+        <package android:name="com.brkyyrr.saatkoprusu.hava" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="com.google.android.apps.messaging" />
+        <package android:name="com.android.mms" />
+        <package android:name="com.android.messaging" />
+        <package android:name="com.samsung.android.messaging" />
+        <package android:name="com.google.android.dialer" />
+        <package android:name="com.android.dialer" />
+        <package android:name="com.android.incallui" />
+        <package android:name="com.samsung.android.incallui" />
+        <package android:name="com.miui.securitycenter" />
+    </queries>
+
+    <application android:usesCleartextTraffic="false" tools:replace="android:networkSecurityConfig" android:networkSecurityConfig="@xml/kopru_ag">
+        <receiver android:name=".kopru.SabahOzeti$Alici" android:exported="false" />
+        <activity android:name=".kopru.KadranlarActivity" android:exported="false" android:label="@string/kopru_kadranlar" android:theme="@style/KopruTema" />
+        <activity android:name=".kopru.KopruActivity" android:exported="true" android:launchMode="singleTop"
+            android:label="@string/app_name" android:theme="@style/KopruTema">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".activities.ControlCenterv2" android:exported="false" tools:node="merge" tools:replace="android:exported">
+            <intent-filter tools:node="removeAll" />
+        </activity>
+        <activity android:name=".activities.install.FileInstallerActivity" android:exported="false" tools:node="merge" tools:replace="android:exported">
+            <intent-filter tools:node="removeAll" />
+        </activity>
+
+        <activity android:name=".activities.fit.FitViewerActivity" tools:node="remove" />
+        <activity android:name=".activities.UsbAccessoryConnectActivity" tools:node="remove" />
+        <service android:name=".service.NotificationCollectorMonitorService" tools:node="remove" />
+        <service android:name=".devices.pinetime.PineTimeDFUService" tools:node="remove" />
+        <service android:name=".service.devices.pebble.webview.PebbleJsService" tools:node="remove" />
+        <receiver android:name=".externalevents.UsbAttachReceiver" tools:node="remove" />
+        <provider android:name=".contentprovider.PebbleContentProvider" tools:node="remove" />
+        <receiver android:name=".SleepAlarmWidget" tools:node="remove" />
+        <receiver android:name=".Widget" tools:node="remove" />
+        <receiver android:name=".widgets.launcher.LauncherWidgetProvider" tools:node="remove" />
+        <activity android:name=".activities.dashboard.LauncherWidgetConfigureActivity" tools:node="remove" />
+        <activity android:name=".activities.ExternalPebbleJSActivity" tools:node="remove" />
+        <activity android:name=".devices.qhybrid.QHybridNotificationsConfigActivity" tools:node="remove" />
+        <activity android:name=".devices.qhybrid.QHybridAppChooserActivity" tools:node="remove" />
+        <activity android:name=".devices.qhybrid.HRConfigActivity" tools:node="remove" />
+        <activity android:name=".devices.qhybrid.ImageEditActivity" tools:node="remove" />
+        <activity android:name=".devices.qhybrid.FileManagementActivity" tools:node="remove" />
+        <activity android:name=".devices.qhybrid.AppsManagementActivity" tools:node="remove" />
+        <activity android:name=".devices.um25.Activity.DataActivity" tools:node="remove" />
+        <activity android:name=".devices.supercars.ControlActivity" tools:node="remove" />
+        <activity android:name=".devices.SolarEquipmentStatusActivity" tools:node="remove" />
+        <activity android:name=".devices.binary_sensor.activity.DataActivity" tools:node="remove" />
+        <activity android:name=".activities.GpxReceiverActivity" tools:node="remove" />
+        <activity android:name=".activities.TextReceiverActivity" tools:node="remove" />
+        <activity android:name=".externalevents.opentracks.OpenTracksController" tools:node="remove" />
+        <activity android:name=".activities.CameraActivity" tools:node="remove" />
+        <activity android:name=".devices.cycling_sensor.activity.CyclingLiveDataActivity" tools:node="remove" />
+        <activity android:name=".devices.garmin.actions.GarminSendWaypointActivity" tools:node="remove" />
+        <activity android:name=".externalservices.ExternalServiceOAuthCallbackActivity" tools:node="remove" />
+        <activity android:name=".activities.PermissionsRationaleActivity" tools:node="remove" />
+        <activity-alias android:name="ViewPermissionUsageActivity" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService0" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService1" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService2" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService3" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService4" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService5" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService6" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService7" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService8" tools:node="remove" />
+        <service android:name=".activities.quicksettings.DeviceTileService9" tools:node="remove" />
+        <activity android:name=".activities.quicksettings.QuickSettingsPreferencesActivity" tools:node="remove" />
+        <!-- Health Connect kütüphanesinin dışarı açık servisi: bu sürüm oraya veri göndermiyor -->
+        <service android:name="androidx.health.platform.client.impl.sdkservice.HealthDataSdkService" tools:node="remove" />
+    </application>
+</manifest>

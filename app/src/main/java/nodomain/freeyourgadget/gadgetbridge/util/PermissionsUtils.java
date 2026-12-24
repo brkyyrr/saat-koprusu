@@ -211,6 +211,13 @@ public class PermissionsUtils {
                     activity.getString(R.string.permission_query_all_packages_title),
                     activity.getString(R.string.permission_query_all_packages_summary)));
         }
+        if (BuildConfig.KOPRU) {
+            // Bildirilmeyen izinler listelenmez
+            permissionsList.removeIf(details -> CUSTOM_PERM_NOTIFICATION_SERVICE.equals(details.permission())
+                    || CUSTOM_PERM_DISPLAY_OVER.equals(details.permission())
+                    || CUSTOM_PERM_INTERNET_HELPER.equals(details.permission())
+                    || (details.permission().startsWith("android.permission.") && !isPermissionDeclared(activity, details.permission())));
+        }
         return permissionsList;
     }
 

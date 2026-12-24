@@ -132,6 +132,11 @@ public class DeviceHelper {
     private DeviceType[] getOrderedDeviceTypes() {
         if (orderedDeviceTypes == null) {
             ArrayList<DeviceType> orderedDevices = new ArrayList<>(Arrays.asList(DeviceType.values()));
+            if (nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU) {
+                // Saat Köprüsü yalnız Watch GT 5 ile konuşur
+                orderedDevices.removeIf(type -> type != DeviceType.HUAWEIWATCHGT5 && type != DeviceType.UNKNOWN
+                        && !(nodomain.freeyourgadget.gadgetbridge.BuildConfig.DEBUG && type == DeviceType.TEST));
+            }
             Collections.sort(orderedDevices, Comparator.comparingInt(dc -> dc.getDeviceCoordinator().getOrderPriority()));
             orderedDeviceTypes = orderedDevices.toArray(new DeviceType[0]);
         }

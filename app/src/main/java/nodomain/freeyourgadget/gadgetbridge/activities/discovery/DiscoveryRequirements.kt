@@ -9,6 +9,7 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.core.location.LocationManagerCompat
+import nodomain.freeyourgadget.gadgetbridge.BuildConfig
 
 object DiscoveryRequirements {
     enum class Requirement {
@@ -19,8 +20,11 @@ object DiscoveryRequirements {
     }
 
     val permissions: List<String> = buildList {
-        add(Manifest.permission.ACCESS_COARSE_LOCATION)
-        add(Manifest.permission.ACCESS_FINE_LOCATION)
+        // Saat Köprüsü'nde tarama izni "konum için kullanılmaz" diye bildirilir, konum istenmez
+        if (!BuildConfig.KOPRU) {
+            add(Manifest.permission.ACCESS_COARSE_LOCATION)
+            add(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             add(Manifest.permission.BLUETOOTH_SCAN)
             add(Manifest.permission.BLUETOOTH_CONNECT)
@@ -42,7 +46,7 @@ object DiscoveryRequirements {
             return Requirement.PERMISSIONS_GRANTED
         }
         val locationManager = context.getSystemService<LocationManager>()
-        if (locationManager == null || !LocationManagerCompat.isLocationEnabled(locationManager)) {
+        if (!BuildConfig.KOPRU && (locationManager == null || !LocationManagerCompat.isLocationEnabled(locationManager))) {
             return Requirement.LOCATION_ENABLED
         }
         if (!adapter.isEnabled) {

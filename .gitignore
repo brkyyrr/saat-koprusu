@@ -83,3 +83,5 @@ __pycache__/
 
 # Kotlin LSP
 kls_database.db
+CLAUDE.md
+.claude/

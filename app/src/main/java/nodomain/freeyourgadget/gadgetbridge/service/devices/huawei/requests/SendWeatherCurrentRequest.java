@@ -65,7 +65,7 @@ public class SendWeatherCurrentRequest extends Request {
                     aqi,
                     weatherSpec.getTimestamp(),
                     weatherSpec.getUvIndex(),
-                    "Gadgetbridge",
+                    nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU ? "Saat Köprüsü" : "Gadgetbridge",
                     (byte) weatherSpec.getCurrentHumidity(),
                     Math.round(weatherSpec.getWindSpeed()),
                     (weatherSpec.getFeelsLikeTemp() - 273)

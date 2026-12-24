@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
+    <TextView android:id="@+id/gunAdi" style="@style/KopruOlcuAdi" />
+    <ImageView android:id="@+id/gunSimge" android:layout_width="26dp" android:layout_height="26dp" android:layout_marginVertical="4dp" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/gunDerece" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/kopru_yazi" android:textSize="13sp" />
+</LinearLayout>

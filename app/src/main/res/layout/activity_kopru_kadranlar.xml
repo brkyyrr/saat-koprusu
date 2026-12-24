@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <ImageButton android:id="@+id/kadranGeri" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/kopru_geri" android:src="@drawable/ic_arrow_back" app:tint="@color/kopru_yazi" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" android:paddingHorizontal="20dp" android:text="@string/kopru_kadranlar" android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium" android:textColor="@color/kopru_yazi" />
+    <TextView android:id="@+id/kadranBilgi" style="@style/KopruMetin" android:paddingHorizontal="20dp" android:paddingBottom="4dp" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/kadranIzgara" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingHorizontal="14dp" android:paddingTop="8dp" />
+</LinearLayout>

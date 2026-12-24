@@ -66,6 +66,7 @@ public class FileUtils {
 
     public static final List<String> KNOWN_PACKAGES = Arrays.asList(
             "nodomain.freeyourgadget.gadgetbridge",
+            "com.brkyyrr.saatkoprusu",
             "nodomain.freeyourgadget.gadgetbridge.nightly",
             "nodomain.freeyourgadget.gadgetbridge.nightly_nopebble",
             "com.espruino.gadgetbridge.banglejs",

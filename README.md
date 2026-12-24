@@ -1,126 +1,85 @@
-Gadgetbridge is hosted on [codeberg.org](https://codeberg.org/Freeyourgadget/Gadgetbridge/).
+<p align="center"><img src="onizleme/kapak.png" alt="Saat Köprüsü uygulamasının üç ekranı: kadranlar, bugünün özeti ve kadran ayrıntısı"></p>
 
+<p align="center">
+<a href="https://github.com/brkyyrr/saat-koprusu/releases/latest"><b>⬇ Uygulamayı indir</b></a> ·
+<a href="#kurulum"><b>Kurulum</b></a> ·
+<a href="#sık-sorulanlar"><b>Sık sorulanlar</b></a> ·
+<a href="https://github.com/brkyyrr/watch-gt5-kadranlari"><b>12 ücretsiz kadran</b></a> ·
+<a href="README.en.md"><b>English</b></a>
+</p>
 
-Gadgetbridge
-============
+Saat Köprüsü, Huawei Watch GT 5'i Huawei Health olmadan kullanmanı sağlayan Türkçe bir Android uygulaması. WhatsApp mesajların, SMS'lerin ve aramaların saate gelir; kadranlarını, hava durumunu ve alarmlarını telefondan yönetirsin. **Uygulamanın internet izni yoktur**, verilerin telefonunda kalır.
 
-Gadgetbridge is an Android application which will allow you to use your
-Bluetooth gadgets (mostly wearables like smart watches, but many more) without the vendor's closed source application
-and without the need to create an account and transmit any of your data to the
-vendor's servers.
+![Uygulamanın beş ekranı](onizleme/ekranlar.png)
 
-[Homepage](https://gadgetbridge.org) - [Blog](https://blog.freeyourgadget.org) - <a rel="me" href="https://social.anoxinon.de/@gadgetbridge">Mastodon</a>
+<sub>Ekranlardaki adım, nabız ve uyku değerleri örnektir.</sub>
 
-[![Donate](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/Gadgetbridge/donate)
+## Neler yapar
 
+- **Bildirimler:** WhatsApp, SMS ve aramalar saate gider. Diğer uygulamaların bildirimleri okunmadan atlanır.
+- **Hazır cevaplar:** Mesaja saatten "Yoldayım" gibi kendi yazdığın cevaplarla karşılık verirsin.
+- **Doğrulama kodları gizli:** Banka ya da şifre kodu içeren SMS'in geldiğini görürsün, içeriği saatte görünmez.
+- **Kadranlar:** Saatindeki kadranları resimleriyle görür, birini seçer, siler ya da yenisini yüklersin.
+- **Hava durumu:** Seçtiğin şehrin havası saatinde ve uygulamada görünür. Konumuna bakılmaz.
+- **Sabah özeti:** Her sabah ne kadar uyuduğunu, havayı ve saatin pilini tek bildirimde söyler.
+- **Sağlık:** Adım, nabız ve uyku kayıtlarını saatten alır, grafik olarak gösterir.
+- **Diğerleri:** Saati çaldırma, saat alarmları, saatten aranacak kişiler, müzik kumandası, pil uyarısı.
 
-[![Translate](https://hosted.weblate.org/widgets/freeyourgadget/-/gadgetbridge/svg-badge.svg)](https://hosted.weblate.org/projects/freeyourgadget/gadgetbridge)
+## Kurmadan önce
 
-## Download
+| | Ne lazım | Bilmen gereken |
+|:---:|---|---|
+| ⌚ | **Huawei Watch GT 5** | 46 mm modelde, HarmonyOS 6.0 ile denendi. Başka saatler desteklenmez |
+| 📱 | **Android 12 ya da üstü** | iPhone'da çalışmaz |
+| 🔗 | **Tek bağlantı** | Saat aynı anda tek uygulamaya bağlanır. Bunu kullanırken Huawei Health saatle çalışmaz |
 
-<a href="https://f-droid.org/app/nodomain.freeyourgadget.gadgetbridge">
-    <img alt="Get it on F-Droid" src="https://gadgetbridge.org/assets/static/get-it-on-fdroid.png" height="60">
-</a>
+## Kurulum
 
-<a href="https://apt.izzysoft.de/fdroid/index/apk/nodomain.freeyourgadget.gadgetbridge">
-    <img alt="Get it on IzzyOnDroid" src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png" height="60">
-</a>
+1. **İndir.** [Son sürüm](https://github.com/brkyyrr/saat-koprusu/releases/latest) sayfasından `SaatKoprusu` ile başlayan dosyayı telefonuna indir. Saatinde hava durumu da istiyorsan `SaatKoprusuHava` dosyasını da al.
+2. **Kur.** Dosyaya dokun. Telefon "bilinmeyen kaynak" izni isterse ver, kurulumdan sonra kapatabilirsin.
+3. **Adımları tamamla.** Uygulamadaki **Kurulumu tamamla** bölümü gereken izinleri sırayla açar ve her birinin nedenini yazar.
+4. **Saati ekle.** Saatin daha önce Huawei Health'e bağlandıysa iki yolun var:
+   - **Sıfırlamadan:** Huawei hesabının 17 haneli numarasını eşleşme anahtarı ("Auth key") olarak girersin. Nasıl bulunacağı [Gadgetbridge'in Huawei sayfasında](https://gadgetbridge.org/basics/pairing/huawei-honor-pairing/) anlatılır. Bu numarayı kimseyle paylaşma.
+   - **Sıfırlayarak:** Saati fabrika ayarlarına döndürüp yeni saat gibi eklersin. Saatteki veriler silinir.
+5. **Şehrini seç.** Hava eklentisini kurduysan **Bugün** sekmesindeki **Şehir seç**'e dokun.
 
-<a href="https://codeberg.org/Freeyourgadget/Gadgetbridge/releases/">
-    <img alt="Get it on Codeberg" src="https://get-it-on.codeberg.org/get-it-on-white-on-black.png" height="60">
-</a>
-<br><br>
+## Hangi izni neden istiyor
 
-[<img src="https://shields.rbtlog.dev/simple/nodomain.freeyourgadget.gadgetbridge" alt="RB Status">](https://shields.rbtlog.dev/nodomain.freeyourgadget.gadgetbridge)
+| İzin | Neden |
+|---|---|
+| Yakındaki cihazlar | Saatle Bluetooth üzerinden konuşmak için |
+| Bildirim erişimi | WhatsApp, SMS ve aramaları saate iletmek için. İstemediğini uygulamada kapatırsın |
+| Arka planda çalışma | Telefon uykudayken de mesaj gelsin diye |
 
-- [Nightly releases](https://freeyourgadget.codeberg.page/fdroid/repo?fingerprint=CD381ECCC465AB324E21BCC335895615E07E70EE11E9FD1DF3C020C5194F00B2)
-    - Nightly releases are updated more frequently and may be less stable than standard releases, and they are distributed by our F-Droid repository unlike standard releases.
-- [List of changes](https://codeberg.org/Freeyourgadget/Gadgetbridge/src/master/CHANGELOG.md)
+İnternet, konum, rehber, SMS okuma ve arama kaydı izni **istemez**. Hava durumu ayrı bir eklentidir: internete yalnız o çıkar, [Open-Meteo](https://open-meteo.com)'ya yalnız seçtiğin şehri sorar ve bildirimlerini göremez.
 
-## Supported Devices
+## Sık sorulanlar
 
-Please see the [Gadgets](https://gadgetbridge.org/gadgets/) page on the website for a complete list of supported devices.
+**Bazı kadranların resmi neden yok?** Saat telefona kadranın yalnız adını gönderir. Benim [on iki kadranımın](https://github.com/brkyyrr/watch-gt5-kadranlari) resmi uygulamanın içindedir, bu uygulamadan yüklediklerinin resmi kendiliğinden eklenir. Kalanlara dokunup **Resim seç** ile kendi resmini koyabilirsin.
 
-## Features
+**Mesajlar bir süre sonra gelmiyor.** Telefon uygulamayı uyutuyor olabilir. **Kurulumu tamamla** bölümünde **Arka planda çalışma** ve **Otomatik başlatma** adımları kaldıysa tamamla. Xiaomi telefonlar güncellemeden sonra bu izni kapatabilir.
 
-Please see the [Features](https://gadgetbridge.org/basics/features/) page on the website.
+**Bildirim erişimi düğmesi gri, basılmıyor.** Uygulama bilgisi ekranını aç, sağ üstte ⋮ simgesine dokun ve **Kısıtlanmış ayarlara izin ver**'i seç.
 
-## Authors
+**Play Protect kurdurmuyor.** Bildirim okuyan ve mağaza dışından gelen uygulamalarda olur. Play Protect'i kapatmanı önermem; kodu inceleyip uygulamayı kendin de derleyebilirsin.
 
-### Core Team (in order of first code contribution)
+**Saatimin yazılımını güncelleyeyim mi?** Yalnız 6.0 denendi. 6.1 ve sonrasında saat, mağaza dışından kadranları reddedebilir.
 
-* Andreas Shimokawa
-* Daniele Gobbetti
-* José Rebelo
-* Arjan Schrijver
+## Geliştirici için
 
-### Former Core Contributors (currently inactive)
+Kaynak, Gadgetbridge deposunun [`0a56a2c2`](https://codeberg.org/Freeyourgadget/Gadgetbridge/commit/0a56a2c2a2e9c1ceb0b80703bd35b5cb28e5647f) sürümüdür. İlk commit onun değiştirilmemiş halidir, sonrakiler benim değişikliklerimdir. Uygulama `kopru` adlı ayrı bir ürün sürümüdür (`app/src/kopru`, `.../gadgetbridge/kopru`), hava eklentisi `hava` modülündedir. Android SDK gerekir; JDK 21 ile derlendi.
 
-* Carsten Pfeiffer
-* Petr Vaněk
+```sh
+./gradlew :app:assembleKopruDebug                       # uygulama
+./gradlew :hava:assembleRelease                         # hava eklentisi
+./gradlew -PkopruTest :app:testKopruDebugUnitTest --tests "*kopru*"
+python -X utf8 araclar/denetle.py uygulama.apk          # izin ve dışa açık parça denetimi (Windows)
+```
 
-### Additional contributors
-* João Paulo Barraca (HPlus)
-* Vitaly Svyastyn (NO.1 F1)
-* Sami Alaoui (Teclast H30)
-* "ladbsoft" (XWatch)
-* Sebastian Kranz (ZeTime)
-* Vadim Kaushan (ID115)
-* "maxirnilian" (Lenovo Watch 9)
-* "ksiwczynski", "mkusnierz", "mamutcho" (Lenovo Watch X Plus)
-* Andreas Böhler (Casio)
-* Jean-François Greffier (Mi Scale 2)
-* Johannes Schmitt (BFH-16)
-* Lukas Schwichtenberg (Makibes HR3)
-* Daniel Dakhno (Fossil Q Hybrid, Fossil Hybrid HR)
-* Gordon Williams (Bangle.js)
-* Pavel Elagin (JYou Y5)
-* Taavi Eomäe (iTag)
-* Erik Bloß (TLW64)
-* Yukai Li (Lefun)
+Uygulama ile eklenti aynı anahtarla imzalanmalıdır, yoksa hava durumu gelmez.
 
-## Contribute
+## Lisans ve teşekkür
 
-See CONTRIBUTING.md for the contribution policy of Gadgetbridge.
+[AGPL-3.0](LICENSE). Saatle konuşan bölüm [Gadgetbridge](https://gadgetbridge.org) gönüllülerinin emeğidir; özgün tanıtımı [burada](README.gadgetbridge.md). Değişiklikler Aralık 2026'da yapıldı. Hava verisi: [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Yazı tipi: Roboto Flex (SIL OFL).
 
-Contributions are welcome, be it feedback, bug reports, documentation, translation, research or code. Feel free to work
-on any of the open [issues](https://codeberg.org/Freeyourgadget/Gadgetbridge/issues);
-just leave a comment that you're working on one to avoid duplicated work.
-
-[Developer documentation](https://gadgetbridge.org/internals/development/project-overview/) - [Support for a new Device](https://gadgetbridge.org/internals/topics/support/) - [New Device Tutorial](https://gadgetbridge.org/internals/development/new-gadget/)
-
-Translations can be contributed via https://hosted.weblate.org/projects/freeyourgadget/gadgetbridge/
-
-## Community
-
-If you would like to get in touch with other Gadgetbridge users and developers outside of Codeberg, you can do so via:
-* Matrix: [`#gadgetbridge:matrix.org`](https://matrix.to/#/#gadgetbridge:matrix.org)
-
-## Do you have further questions or feedback?
-
-Feel free to open an issue on our issue tracker, but please:
-- do not use the issue tracker as a forum, do not ask for ETAs and read the issue conversation before posting
-- use the search functionality to ensure that your question wasn't already answered. Don't forget to check the **closed** issues as well!
-- remember that this is a community project, people are contributing in their free time because they like doing so: don't take the fun away! Be kind and constructive.
-- Do not ask for help regarding your own projects, unless they are Gadgetbridge related
-
-## Having problems?
-
-1. Open Gadgetbridge's settings and check the option to write log files
-2. Reproduce the problem you encountered
-3. Check the logfile at /sdcard/Android/data/nodomain.freeyourgadget.gadgetbridge/files/gadgetbridge.log
-4. File an issue at https://codeberg.org/Freeyourgadget/Gadgetbridge/issues/new/choose and possibly provide the logfile
-
-Alternatively you may use the standard logcat functionality to access the log.
-
-## Code Licenses
-
-* Gadgetbridge is licensed under the [AGPLv3](LICENSE)
-* Files in app/src/main/java/net/osmand/ and app/src/main/aidl/net/osmand/ are taken from the [OsmAnd](https://osmand.net/) project, licensed under the GPLv3 by OsmAnd BV
-* Files in app/src/main/java/net/e175/klaus/solarpositioning are taken from the [klausbrunner/solarpositioning](https://github.com/klausbrunner/solarpositioning) project, licensed under the MIT license by Klaus A. Brunner
-* Files in app/src/main/java/org/bouncycastle are taken from the [Bouncy Castle](https://www.bouncycastle.org/java.html) project, licensed under the MIT license by The Legion of the Bouncy Castle Inc.
-* Files in app/src/main/java/com/android/nQuant are taken from the [nQuant.android](https://github.com/mcychan/nQuant.android/) project, licensed under the Apache license by Miller Cy Chan
-* Files in app/src/main/java/lineageos/ are taken from the [LineageOS](https://lineageos.org/) platform (formerly CyanogenMod), licensed under the Apache license by The CyanogenMod Project and LineageOS contributors
-* Files in app/src/main/java/org/concentus are taken from the [Concentus](https://github.com/lostromb/concentus) project, licensed under the BSD-3 license by various holding parties
-* Files in GBDaoGenerator/src/de/greenrobot are taken from the [greenDAO](https://codeberg.org/Freeyourgadget/greenDAO) project (Gadgetbridge's fork), licensed under the GPLv3 by Markus Junginger, greenrobot
-* File app/src/main/java/nodomain/freeyourgadget/gadgetbridge/util/SearchPreferenceHighlighter.java is taken from [SearchPreference](https://github.com/ByteHamster/SearchPreference), licensed under the MIT license by ByteHamster
+Bu proje Huawei'nin ya da Gadgetbridge'in resmî ürünü değildir; sorunları lütfen onlara değil, [buraya](https://github.com/brkyyrr/saat-koprusu/issues) yaz.

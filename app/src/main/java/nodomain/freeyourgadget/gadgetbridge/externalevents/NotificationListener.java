@@ -84,6 +84,7 @@ import nodomain.freeyourgadget.gadgetbridge.externalevents.notifications.apps.No
 import nodomain.freeyourgadget.gadgetbridge.externalevents.notifications.apps.NotificationSettings;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.notifications.apps.NotificationText;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.kopru.Kopru;
 import nodomain.freeyourgadget.gadgetbridge.model.AppNotificationType;
 import nodomain.freeyourgadget.gadgetbridge.model.CallSpec;
 import nodomain.freeyourgadget.gadgetbridge.model.MusicSpec;
@@ -222,6 +223,7 @@ public class NotificationListener extends NotificationListenerService {
                     }
 
                     for (StatusBarNotification sbn : sbns) {
+                        if (Kopru.getAcik() && !Kopru.izinli(sbn.getPackageName())) continue;
                         if (sbn.getPostTime() == ts) {
                             try {
                                 PendingIntent pi = sbn.getNotification().contentIntent;
@@ -252,6 +254,7 @@ public class NotificationListener extends NotificationListenerService {
                         break;
                     }
                     for (StatusBarNotification sbn : sbns) {
+                        if (Kopru.getAcik() && !Kopru.izinli(sbn.getPackageName())) continue;
                         if (sbn.getPostTime() == ts) {
                             String key = sbn.getKey();
                             NotificationListener.this.cancelNotification(key);
@@ -260,7 +263,16 @@ public class NotificationListener extends NotificationListenerService {
                     break;
                 }
                 case ACTION_DISMISS_ALL:
-                    NotificationListener.this.cancelAllNotifications();
+                    if (Kopru.getAcik()) {
+                        // Yalnız saate gidebilen bildirimler temizlenir, diğerlerine dokunulmaz
+                        for (final StatusBarNotification sbn : NotificationListener.this.getActiveNotifications()) {
+                            if (Kopru.izinli(sbn.getPackageName())) {
+                                NotificationListener.this.cancelNotification(sbn.getKey());
+                            }
+                        }
+                    } else {
+                        NotificationListener.this.cancelAllNotifications();
+                    }
                     break;
                 case ACTION_REPLY:
                     NotificationAction wearableAction = mActionLookup.lookup(handle);
@@ -365,6 +377,12 @@ public class NotificationListener extends NotificationListenerService {
 
     @Override
     public void onNotificationPosted(StatusBarNotification sbn, RankingMap rankingMap) {
+        // Saat Köprüsü: izinli olmayan uygulamanın bildirimi hiçbir alanı okunmadan bırakılır
+        if (Kopru.getAcik()) {
+            if (!Kopru.kapi(sbn.getPackageName())) return;
+            if (isServiceNotRunningAndShouldIgnoreNotifications()) Kopru.servisiUyandir();
+        }
+
         logNotification(sbn, true);
 
         notificationStack.remove(sbn.getPackageName());
@@ -426,13 +444,22 @@ public class NotificationListener extends NotificationListenerService {
             }
         }
 
-        if (prefs.getBoolean("notification_filter", false) && dndSuppressed == 1) {
+        if (!Kopru.getAcik() && prefs.getBoolean("notification_filter", false) && dndSuppressed == 1) {
             LOG.debug("Ignoring notification because of do not disturb");
+            return;
+        }
+
+        if (Kopru.getAcik() && Kopru.arama(sbn, dndSuppressed == 1)) {
             return;
         }
 
         if (isVoipCallNotification(sbn, prefs)) {
             handleCallNotification(sbn);
+            return;
+        }
+
+        if (Kopru.getAcik() && prefs.getBoolean("notification_filter", false) && dndSuppressed == 1) {
+            LOG.debug("Ignoring notification because of do not disturb");
             return;
         }
 
@@ -627,6 +654,10 @@ public class NotificationListener extends NotificationListenerService {
         muteAction.setTitle(getString(R.string._pebble_watch_mute));
         muteAction.setType(NotificationSpec.Action.TYPE_SYNTHETIC_MUTE);
         notificationSpec.getAttachedActions().add(muteAction);
+
+        if (Kopru.getAcik() && !Kopru.icerik(notificationSpec)) {
+            return;
+        }
 
         mNotificationHandleLookup.add(notificationSpec.getId(), sbn.getPostTime()); // for both DISMISS and OPEN
         mPackageLookup.add(notificationSpec.getId(), sbn.getPackageName()); // for MUTE
@@ -992,6 +1023,12 @@ public class NotificationListener extends NotificationListenerService {
 
     @Override
     public void onNotificationRemoved(StatusBarNotification sbn) {
+        if (Kopru.getAcik()) {
+            // Arama ayarı konuşma sırasında kapatılsa bile saatteki çağrı ekranı kapanmalı
+            Kopru.kalkti(sbn);
+            if (!Kopru.izinli(sbn.getPackageName())) return;
+        }
+
         logNotification(sbn, false);
 
         notificationStack.remove(sbn.getPackageName());
@@ -1152,6 +1189,9 @@ public class NotificationListener extends NotificationListenerService {
     }
 
     private boolean shouldIgnoreSource(StatusBarNotification sbn, @Nullable final CompiledNotificationAppConfig appConfig) {
+        // Saat Köprüsü: karar girişteki kapıda verildi, uygulama listesi kullanılmaz
+        if (Kopru.getAcik()) return false;
+
         String source = sbn.getPackageName();
 
         Prefs prefs = GBApplication.getPrefs();

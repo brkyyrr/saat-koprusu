@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/kopruSekmeBugun" android:icon="@drawable/ic_calendar_today" android:title="@string/kopru_sekme_bugun" />
+    <item android:id="@+id/kopruSekmeBildirim" android:icon="@drawable/ic_notifications" android:title="@string/kopru_sekme_bildirim" />
+    <item android:id="@+id/kopruSekmeSaat" android:icon="@drawable/ic_watch" android:title="@string/kopru_sekme_saat" />
+</menu>

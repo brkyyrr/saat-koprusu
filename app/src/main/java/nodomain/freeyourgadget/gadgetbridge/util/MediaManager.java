@@ -87,6 +87,12 @@ public class MediaManager {
     }
 
     public void refresh() {
+        if (!nodomain.freeyourgadget.gadgetbridge.kopru.Kopru.muzikAcik()) {
+            bufferMusicSpec = null;
+            bufferMusicStateSpec = null;
+            return;
+        }
+
         LOG.info("Refreshing media state");
 
         final MediaSessionManager mediaSessionManager =

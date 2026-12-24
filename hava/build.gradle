@@ -1,0 +1,36 @@
+// Saat Köprüsü Hava: ana uygulamaya internet izni vermemek için ayrı duran, ekranı olmayan küçük eklenti
+plugins { alias(libs.plugins.android.application) }
+
+def imza = new Properties()
+def imzaDosyasi = file("${rootDir}/../imza/imza.properties")
+if (imzaDosyasi.exists()) imzaDosyasi.withInputStream { imza.load(it) }
+
+android {
+    namespace = 'com.brkyyrr.saatkoprusu.hava'
+    compileSdk { version = release(37) { it.minorApiLevel = 0 } }
+    defaultConfig {
+        applicationId "com.brkyyrr.saatkoprusu.hava"
+        minSdk = 31
+        //noinspection OldTargetApi
+        targetSdk = 35
+        versionCode 1
+        versionName "1.0"
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        kopru {
+            if (imza.dosya) {
+                storeFile file("${rootDir}/../imza/${imza.dosya}")
+                storePassword imza.parola
+                keyAlias imza.ad
+                keyPassword imza.parola
+            }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled true; if (imza.dosya) signingConfig = signingConfigs.kopru }
+    }
+}

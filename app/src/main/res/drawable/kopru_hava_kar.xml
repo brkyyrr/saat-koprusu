@@ -1,0 +1,4 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="@color/kopru_soluk" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M7,14.5h9.5a3.5,3.5 0,0 0,0.4 -7A5.5,5.5 0,0 0,6.4 6.7A4,4 0,0 0,7 14.5z" />
+    <path android:strokeColor="@color/kopru_ana" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M8,18v0.1M12,18v0.1M16,18v0.1M10,21v0.1M14,21v0.1" />
+</vector>

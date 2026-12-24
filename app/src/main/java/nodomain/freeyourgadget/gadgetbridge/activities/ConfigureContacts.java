@@ -18,7 +18,9 @@ package nodomain.freeyourgadget.gadgetbridge.activities;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.database.Cursor;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.view.MenuItem;
 import android.view.View;
 
@@ -41,6 +43,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
+import nodomain.freeyourgadget.gadgetbridge.BuildConfig;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.adapter.GBContactListAdapter;
@@ -61,6 +64,7 @@ public class ConfigureContacts extends AbstractGBActivity {
     private GBDevice gbDevice;
 
     private ActivityResultLauncher<Intent> configureContactLauncher;
+    private final ActivityResultLauncher<Intent> kisiSec = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::secilenKisi);
     private final ActivityResultCallback<ActivityResult> configureContactCallback = result -> {
         if (result.getResultCode() == Activity.RESULT_OK) {
             updateContactsFromDB();
@@ -119,6 +123,10 @@ public class ConfigureContacts extends AbstractGBActivity {
             if (itemId == R.id.configure_contacts_add_manually) {
                 addContactManually();
                 return true;
+            } else if (itemId == R.id.configure_contacts_select_from_contacts && BuildConfig.KOPRU) {
+                // Rehber izni istenmez: sistemin kendi seçicisi yalnız seçilen numarayı verir
+                kisiSec.launch(new Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI));
+                return true;
             } else if (itemId == R.id.configure_contacts_select_from_contacts) {
                 final Intent startIntent = new Intent(getApplicationContext(), ContactPickerActivity.class);
                 startIntent.putExtra(GBDevice.EXTRA_DEVICE, gbDevice);
@@ -130,13 +138,29 @@ public class ConfigureContacts extends AbstractGBActivity {
         popupMenu.show();
     }
 
+    private void secilenKisi(final ActivityResult sonuc) {
+        if (sonuc.getResultCode() != Activity.RESULT_OK || sonuc.getData() == null || sonuc.getData().getData() == null) return;
+        final String[] sutunlar = {ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER};
+        try (Cursor c = getContentResolver().query(sonuc.getData().getData(), sutunlar, null, null, null)) {
+            if (c != null && c.moveToFirst()) addContact(c.getString(0), c.getString(1));
+        } catch (final RuntimeException e) {
+            LOG.error("Seçilen kişi okunamadı", e);
+        }
+    }
+
     private void addContactManually() {
+        addContact("", "");
+    }
+
+    private void addContact(final String name, final String number) {
         final Contact contact;
         try (DBHandler db = GBApplication.acquireDB()) {
             final DaoSession daoSession = db.getDaoSession();
             final Device device = DBHelper.getDevice(gbDevice, daoSession);
             final User user = DBHelper.getUser(daoSession);
             contact = createDefaultContact(device, user);
+            contact.setName(name == null ? "" : name);
+            contact.setNumber(number == null ? "" : number);
         } catch (final Exception e) {
             LOG.error("Error accessing database", e);
             return;

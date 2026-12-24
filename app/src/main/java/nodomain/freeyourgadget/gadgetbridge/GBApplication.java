@@ -69,7 +69,6 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.Locale;
 
-import nodomain.freeyourgadget.gadgetbridge.activities.ControlCenterv2;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHandler;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHelper;
 import nodomain.freeyourgadget.gadgetbridge.database.PeriodicDbExporter;
@@ -156,7 +155,7 @@ public class GBApplication extends Application {
 
         GBDatabaseManager.closeDatabase();
 
-        final Intent startActivity = new Intent(context, ControlCenterv2.class);
+        final Intent startActivity = new Intent(context, GB.getMainActivity());
         final PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
                 1337,
@@ -258,6 +257,7 @@ public class GBApplication extends Application {
         }
 
         migratePrefsIfNeeded();
+        nodomain.freeyourgadget.gadgetbridge.kopru.Kopru.ilkAyarlar(sharedPrefs);
         updateApplicationNightMode();
         sharedPrefs.registerOnSharedPreferenceChangeListener(themePreferenceListener);
 
@@ -274,6 +274,7 @@ public class GBApplication extends Application {
         deviceService = createDeviceService();
 
         if (!GBEnvironment.env().isTest()) {
+            nodomain.freeyourgadget.gadgetbridge.kopru.Kopru.baslat(this);
             PeriodicDbExporter.INSTANCE.scheduleNextExecution(context);
             PeriodicZipExporter.INSTANCE.scheduleNextExecution(context);
             NotificationAppRepository.INSTANCE.loadInBackground();

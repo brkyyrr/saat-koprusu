@@ -30,6 +30,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.huawei.HuaweiTLV;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.huawei.HuaweiP2PManager;
 
 public class HuaweiP2PCannedRepliesService extends HuaweiBaseP2PService {
+    private boolean turkceGonderildi = false;
     private final Logger LOG = LoggerFactory.getLogger(HuaweiP2PCannedRepliesService.class);
     private final AtomicBoolean isRegistered = new AtomicBoolean(false);
 
@@ -138,12 +139,23 @@ public class HuaweiP2PCannedRepliesService extends HuaweiBaseP2PService {
                 int code = tlv.getInteger(0x01);
                 if (code == CMD_CANNED_REPLY_CONNECT) {
                     // send default replies, replies cannot be empty
-                    String[] replies = {"OK", "Yes", "No"};
+                    // Saat Köprüsü: saat her bağlantıda sorar, kullanıcının cevapları varsayılanla ezilmesin
+                    String[] replies = nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU
+                            ? nodomain.freeyourgadget.gadgetbridge.kopru.Kopru.hazirCevaplar(manager.getSupportProvider().getDevice()).toArray(new String[0])
+                            : new String[]{"OK", "Yes", "No"};
                     sendReplies(replies);
                 }
                 if (code == CMD_CANNED_REPLY_QUERY) {
                     if (tlv.contains(0x82)) {
                         parseDeviceReplies(tlv.getObject(0x82));
+                        // Saat Köprüsü: önceki sürümün saate yazdığı İngilizce cevaplar bir kez Türkçeleriyle değiştirilir
+                        if (nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU && !turkceGonderildi) {
+                            final nodomain.freeyourgadget.gadgetbridge.impl.GBDevice saat = manager.getSupportProvider().getDevice();
+                            if (nodomain.freeyourgadget.gadgetbridge.kopru.Kopru.eskiCevaplarDuruyor(saat)) {
+                                turkceGonderildi = true;
+                                sendReplies(nodomain.freeyourgadget.gadgetbridge.kopru.Kopru.hazirCevaplar(saat).toArray(new String[0]));
+                            }
+                        }
                     }
                 }
             }

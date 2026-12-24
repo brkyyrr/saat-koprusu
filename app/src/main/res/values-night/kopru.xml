@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kopru_zemin">#0E0C0A</color>
+    <color name="kopru_kart">#1B1815</color>
+    <color name="kopru_yazi">#E4D8C3</color>
+    <color name="kopru_soluk">#A1968A</color>
+    <color name="kopru_ana">#8FAE97</color>
+    <color name="kopru_ana_ustu">#12200F</color>
+    <color name="kopru_vurgu">#D9874A</color>
+    <color name="kopru_cizgi">#332D26</color>
+</resources>

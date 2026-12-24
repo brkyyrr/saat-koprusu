@@ -201,8 +201,13 @@ public class GB {
         notificationChannelsCreated = true;
     }
 
+    /** Uygulama simgesine ve kalıcı bildirime dokununca açılan ekran */
+    public static Class<?> getMainActivity() {
+        return BuildConfig.KOPRU ? nodomain.freeyourgadget.gadgetbridge.kopru.KopruActivity.class : ControlCenterv2.class;
+    }
+
     private static PendingIntent getContentIntent(Context context) {
-        Intent notificationIntent = new Intent(context, ControlCenterv2.class);
+        Intent notificationIntent = new Intent(context, getMainActivity());
         notificationIntent.setPackage(BuildConfig.APPLICATION_ID);
         notificationIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -637,7 +642,7 @@ public class GB {
 
     private static Notification createTransferNotification(CharSequence title, CharSequence text, boolean ongoing,
                                                            int percentage, Context context) {
-        Intent notificationIntent = new Intent(context, ControlCenterv2.class);
+        Intent notificationIntent = new Intent(context, getMainActivity());
         notificationIntent.setPackage(BuildConfig.APPLICATION_ID);
         notificationIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -679,7 +684,7 @@ public class GB {
 
     private static Notification createInstallNotification(CharSequence text, boolean ongoing,
                                                           int percentage, Context context) {
-        Intent notificationIntent = new Intent(context, ControlCenterv2.class);
+        Intent notificationIntent = new Intent(context, getMainActivity());
         notificationIntent.setPackage(BuildConfig.APPLICATION_ID);
         notificationIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TASK);

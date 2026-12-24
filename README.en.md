@@ -1,0 +1,86 @@
+<p align="center"><img src="onizleme/kapak_en.png" alt="Three screens of the Saat Köprüsü app: watch faces, today's summary and face details"></p>
+
+<p align="center">
+<a href="https://github.com/brkyyrr/saat-koprusu/releases/latest"><b>⬇ Download the app</b></a> ·
+<a href="#installation"><b>Installation</b></a> ·
+<a href="#questions"><b>Questions</b></a> ·
+<a href="https://github.com/brkyyrr/watch-gt5-kadranlari/blob/main/README.en.md"><b>12 free watch faces</b></a> ·
+<a href="README.md"><b>Türkçe</b></a>
+</p>
+
+Saat Köprüsü ("Watch Bridge") is an Android app for using a Huawei Watch GT 5 without Huawei Health. WhatsApp messages, texts and calls reach your watch, and you manage watch faces, weather and alarms from your phone. **The app has no internet permission**, so your data stays on your phone.
+
+> The app's own screens are in **Turkish only** for now.
+
+![Five screens of the app](onizleme/ekranlar_en.png)
+
+<sub>Step, heart rate and sleep values in the pictures are sample data.</sub>
+
+## What it does
+
+- **Notifications:** WhatsApp, texts and calls go to the watch. Other apps' notifications are skipped without being read.
+- **Quick replies:** answer messages from the watch with replies you wrote yourself.
+- **Hidden codes:** you see that a text with a verification code arrived, but the code is not shown on the watch.
+- **Watch faces:** see the faces on your watch as pictures, then switch, delete or install one.
+- **Weather:** shows the city you choose, on the watch and in the app. Your location is never read.
+- **Morning summary:** one notification with your sleep, the weather and the watch battery.
+- **Health:** steps, heart rate and sleep from the watch, shown as charts.
+- **More:** ring the watch, watch alarms, contacts to call from the watch, music control, low battery alert.
+
+## Before you start
+
+| | You need | Good to know |
+|:---:|---|---|
+| ⌚ | **Huawei Watch GT 5** | Tested on the 46 mm model with HarmonyOS 6.0. No other watch is supported |
+| 📱 | **Android 12 or newer** | It does not work on iPhone |
+| 🔗 | **One connection** | The watch talks to one app at a time. Huawei Health will not work with the watch while you use this |
+
+## Installation
+
+1. **Download.** From the [latest release](https://github.com/brkyyrr/saat-koprusu/releases/latest), get the file starting with `SaatKoprusu`. If you want weather on the watch, get `SaatKoprusuHava` too.
+2. **Install.** Tap the file. If your phone asks to allow unknown sources, allow it; you can turn that off again afterwards.
+3. **Finish the setup.** The **Kurulumu tamamla** section opens the needed permissions one by one and says why each is needed.
+4. **Add the watch.** If it was paired with Huawei Health before, you have two options:
+   - **Without a reset:** enter your 17-digit Huawei account number as the "Auth key". [Gadgetbridge's Huawei page](https://gadgetbridge.org/basics/pairing/huawei-honor-pairing/) explains how to find it. Do not share this number.
+   - **With a reset:** factory reset the watch and add it as a new one. Data on the watch is erased.
+5. **Choose your city.** If you installed the weather add-on, tap **Şehir seç** on the **Bugün** tab.
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| Nearby devices | To talk to the watch over Bluetooth |
+| Notification access | To pass WhatsApp, texts and calls to the watch. You can turn each one off |
+| Background use | So messages arrive while the phone sleeps |
+
+It does **not** ask for internet, location, contacts, SMS or call log access. Weather is a separate add-on: only that part goes online, it asks [Open-Meteo](https://open-meteo.com) only about the city you chose, and it cannot see your notifications.
+
+## Questions
+
+**Why do some faces have no picture?** The watch only sends the name of a face. Pictures of my [twelve faces](https://github.com/brkyyrr/watch-gt5-kadranlari/blob/main/README.en.md) are built in when they carry their Turkish names, and faces you install with this app get theirs automatically. For the rest, tap the face and pick your own picture with **Resim seç**.
+
+**Messages stop arriving after a while.** Your phone may be putting the app to sleep. Finish the background steps under **Kurulumu tamamla**. Xiaomi phones may turn this permission off after an update.
+
+**The notification access switch is greyed out.** Open the app's info screen, tap ⋮ at the top right and choose **Allow restricted settings**.
+
+**Play Protect blocks the installation.** This happens with apps from outside the store that read notifications. I do not recommend turning Play Protect off; you can read the code and build the app yourself.
+
+**Should I update my watch?** Only 6.0 was tested. From 6.1 on, the watch may reject faces from outside the store.
+
+## For developers
+
+The source is based on Gadgetbridge [`0a56a2c2`](https://codeberg.org/Freeyourgadget/Gadgetbridge/commit/0a56a2c2a2e9c1ceb0b80703bd35b5cb28e5647f). The first commit is that version unchanged; my changes follow. The app is a separate product flavor named `kopru`, and the weather add-on is the `hava` module. You need the Android SDK; I build with JDK 21.
+
+```sh
+./gradlew :app:assembleKopruDebug                       # app
+./gradlew :hava:assembleRelease                         # weather add-on
+./gradlew -PkopruTest :app:testKopruDebugUnitTest --tests "*kopru*"
+```
+
+The app and the add-on must be signed with the same key, otherwise weather does not work.
+
+## License and thanks
+
+[AGPL-3.0](LICENSE). The part that talks to the watch is the work of the [Gadgetbridge](https://gadgetbridge.org) volunteers; their original README is [here](README.gadgetbridge.md). Changes were made in December 2026. Weather data: [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Font: Roboto Flex (SIL OFL).
+
+This is not an official Huawei or Gadgetbridge product. Please report problems [here](https://github.com/brkyyrr/saat-koprusu/issues), not to them.

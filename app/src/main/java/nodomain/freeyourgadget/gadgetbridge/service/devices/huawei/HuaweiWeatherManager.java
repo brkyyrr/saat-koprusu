@@ -28,6 +28,7 @@ import java.math.RoundingMode;
 import java.util.Calendar;
 import java.util.Date;
 
+import nodomain.freeyourgadget.gadgetbridge.BuildConfig;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.HuaweiPacket;
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.packets.Weather;
@@ -226,7 +227,9 @@ public class HuaweiWeatherManager {
         fixupWeather(weatherSpec);
 
         Weather.Settings weatherSettings = new Weather.Settings();
-        weatherSettings.uvIndexSupported = supportProvider.getDeviceState().supportsWeatherUvIndex();
+        // Kaynak UV vermiyorsa saatte "UV 0" diye yanlış bir değer görünmesin
+        weatherSettings.uvIndexSupported = supportProvider.getDeviceState().supportsWeatherUvIndex()
+                && !(BuildConfig.KOPRU && weatherSpec.getUvIndex() == 0 && weatherSpec.getHourly().stream().allMatch(h -> h.getUvIndex() == 0));
         weatherSettings.extendedHourlyForecast = supportProvider.getDeviceState().supportsWeatherExtendedHourForecast();
 
         SendWeatherStartRequest weatherStartRequest = new SendWeatherStartRequest(supportProvider, weatherSettings);
@@ -306,11 +309,14 @@ public class HuaweiWeatherManager {
     public void handleAsyncMessage(HuaweiPacket response) {
         if (response.getTlv().getInteger(0x7f, -1) == 0x000186AA) {
             // Send weather
-            final WeatherSpec weatherSpec = nodomain.freeyourgadget.gadgetbridge.model.weather.Weather.getWeatherSpec();
+            // Saat Köprüsü: eldeki veri eskiyse hava eklentisinden tazesi istenir
+            final WeatherSpec weatherSpec = BuildConfig.KOPRU
+                    ? nodomain.freeyourgadget.gadgetbridge.kopru.HavaDurumu.saatIcin()
+                    : nodomain.freeyourgadget.gadgetbridge.model.weather.Weather.getWeatherSpec();
             if (weatherSpec == null) {
                 LOG.debug("Weather specs empty, returning that weather is disabled.");
                 try {
-                    new SendWeatherErrorRequest(supportProvider, Weather.ErrorCode.WEATHER_DISABLED).doPerform();
+                    new SendWeatherErrorRequest(supportProvider, BuildConfig.KOPRU ? Weather.ErrorCode.NETWORK_ERROR : Weather.ErrorCode.WEATHER_DISABLED).doPerform();
                 } catch (IOException e) {
                     LOG.error("Could not send weather error request.", e);
                 }

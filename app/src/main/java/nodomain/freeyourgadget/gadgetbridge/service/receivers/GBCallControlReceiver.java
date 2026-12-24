@@ -35,6 +35,7 @@ import java.lang.reflect.Method;
 
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventCallControl;
+import nodomain.freeyourgadget.gadgetbridge.kopru.Kopru;
 
 public class GBCallControlReceiver extends BroadcastReceiver {
     public static final String ACTION_CALLCONTROL = "nodomain.freeyourgadget.gadgetbridge.callcontrol";
@@ -46,6 +47,15 @@ public class GBCallControlReceiver extends BroadcastReceiver {
         GBDeviceEventCallControl.Event callCmd = GBDeviceEventCallControl.Event.values()[intent.getIntExtra("event", 0)];
 
         LOG.debug("Got call control event: {}", callCmd);
+
+        if (Kopru.getAcik()) {
+            switch (callCmd) {
+                case START, ACCEPT -> Kopru.aramaDugmesi(true);
+                case END, REJECT -> Kopru.aramaDugmesi(false);
+                default -> LOG.debug("Ignoring call control event {}", callCmd);
+            }
+            return;
+        }
 
         if (GBApplication.isRunningPieOrLater()) {
             handleCallCmdTelecomManager(callCmd);

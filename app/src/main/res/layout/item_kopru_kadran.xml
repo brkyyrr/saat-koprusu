@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="6dp">
+    <nodomain.freeyourgadget.gadgetbridge.kopru.KareResim android:id="@+id/kadranResim" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="no" android:padding="2dp" android:scaleType="centerCrop" app:shapeAppearanceOverlay="@style/KopruYuvarlak" app:strokeWidth="4dp" />
+    <TextView android:id="@+id/kadranAd" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:ellipsize="end" android:gravity="center_horizontal" android:maxLines="2" android:textColor="@color/kopru_yazi" android:textSize="14sp" />
+    <TextView android:id="@+id/kadranDurum" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:text="@string/kopru_kadran_secili" android:textColor="@color/kopru_ana" android:textSize="12sp" android:textStyle="bold" />
+</LinearLayout>

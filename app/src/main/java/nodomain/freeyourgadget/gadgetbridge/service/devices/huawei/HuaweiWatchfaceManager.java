@@ -209,6 +209,9 @@ public class HuaweiWatchfaceManager {
             gbDeviceApps.add(gbDeviceApp);
         }
         support.setGbWatchFaces(gbDeviceApps);
+        if (nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU) {
+            nodomain.freeyourgadget.gadgetbridge.kopru.Kadranlar.geldi(installedWatchfaceInfoList, watchfacesNames);
+        }
     }
 
     public void updateWatchfaceNames() {

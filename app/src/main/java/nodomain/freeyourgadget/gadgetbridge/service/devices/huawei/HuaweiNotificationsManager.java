@@ -121,7 +121,7 @@ public class HuaweiNotificationsManager {
     }
 
     void onReplyResponse(Notifications.NotificationReply.ReplyResponse response) {
-        LOG.info(" KEY: {}, Text: {}", response.key, response.text);
+        LOG.info("Reply received, type {}", response.type);
         if(!this.support.getDeviceState().supportsNotificationsReplyActions()) {
             LOG.info("Reply is not supported");
             return;
@@ -134,7 +134,7 @@ public class HuaweiNotificationsManager {
         NotificationSpec notificationSpec = null;
         if(response.type == 1) { // generic SMS notification reply. Find by phone number
             for (NotificationSpec spec : notificationSpecCache) {
-                if (spec.getPhoneNumber().equals(response.key)) {
+                if (response.key.equals(spec.getPhoneNumber())) {
                     notificationSpec = spec;
                     break;
                 }

@@ -108,6 +108,7 @@ import nodomain.freeyourgadget.gadgetbridge.export.AutoGpxExporter;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.gps.GBLocationProviderType;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.gps.GBLocationService;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.kopru.Kopru;
 import nodomain.freeyourgadget.gadgetbridge.entities.Alarm;
 import nodomain.freeyourgadget.gadgetbridge.entities.DaoSession;
 import nodomain.freeyourgadget.gadgetbridge.entities.Device;
@@ -1081,6 +1082,7 @@ public class HuaweiSupportProvider {
             initRequestQueue.add(new SendGetDefaultSwitch(this));
             initRequestQueue.add(new GetMusicInfoParams(this));
             initRequestQueue.add(new GetExtendedMusicInfoParams(this));
+            Kopru.saatVarsayilanlari(GBApplication.getDeviceSpecificSharedPrefs(getDevice().getAddress()));
             initRequestQueue.add(new SetActivateOnLiftRequest(this));
             initRequestQueue.add(new SetWearLocationRequest(this));
             initRequestQueue.add(new SetNavigateOnRotateRequest(this));
@@ -2628,6 +2630,9 @@ public class HuaweiSupportProvider {
         fileInfo.setFileType(huaweiFwHelper.getFileType());
         if (huaweiFwHelper.isWatchface()) {
             fileInfo.setFileName(huaweiWatchfaceManager.getRandomName());
+            if (nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU) {
+                nodomain.freeyourgadget.gadgetbridge.kopru.Kadranlar.yukleniyor(fileInfo.getFileName(), huaweiFwHelper.getPreviewBitmap());
+            }
         } else {
             fileInfo.setFileName(huaweiFwHelper.getFileName());
         }
@@ -2654,6 +2659,9 @@ public class HuaweiSupportProvider {
             public void onUploadComplete() {
                 HuaweiSupportProvider.this.huaweiUploadManager.unsetDeviceBusy();
                 HuaweiSupportProvider.this.onUploadProgress(R.string.updatefirmwareoperation_update_complete, 100, false);
+                if (nodomain.freeyourgadget.gadgetbridge.BuildConfig.KOPRU && huaweiFwHelper.isWatchface()) {
+                    nodomain.freeyourgadget.gadgetbridge.kopru.Kadranlar.yuklendi();
+                }
             }
 
             @Override

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingTop="28dp" android:paddingBottom="16dp">
+        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/sayfaResim" android:layout_width="240dp" android:layout_height="240dp" android:importantForAccessibility="no" android:scaleType="centerCrop" app:shapeAppearanceOverlay="@style/KopruYuvarlak" />
+        <TextView android:id="@+id/sayfaAd" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:accessibilityHeading="true" android:gravity="center_horizontal" android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall" android:textColor="@color/kopru_yazi" />
+        <TextView android:id="@+id/sayfaAciklama" style="@style/KopruMetin" android:layout_marginTop="4dp" android:gravity="center_horizontal" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/sayfaGoster" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:minHeight="56dp" android:text="@string/kopru_kadran_goster" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/sayfaResimSec" style="@style/KopruSatir" android:layout_marginTop="8dp" android:text="@string/kopru_kadran_resim_sec" app:icon="@drawable/ic_photo_library" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/sayfaSil" style="@style/KopruSatir" android:text="@string/kopru_kadran_sil" app:icon="@drawable/ic_delete" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

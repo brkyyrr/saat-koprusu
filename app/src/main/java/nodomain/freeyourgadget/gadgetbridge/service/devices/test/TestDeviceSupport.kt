@@ -116,6 +116,19 @@ open class TestDeviceSupport : AbstractBluetoothDeviceSupport() {
         return false
     }
 
+    // Deneme cihazı yalnız hata ayıklama sürümünde eklenebilir; gerçek saatte bu sınıf çalışmaz
+    override fun onNotification(notificationSpec: nodomain.freeyourgadget.gadgetbridge.model.NotificationSpec) {
+        LOG.info("SAATE BILDIRIM tur={} gonderen={} baslik={} metin={} dugme={}", notificationSpec.type, notificationSpec.sender, notificationSpec.title, notificationSpec.body, notificationSpec.attachedActions?.map { it?.title })
+    }
+
+    override fun onDeleteNotification(id: Int) {
+        LOG.info("SAATTEN SILINDI")
+    }
+
+    override fun onSetCallState(callSpec: nodomain.freeyourgadget.gadgetbridge.model.CallSpec) {
+        LOG.info("SAATE ARAMA {}", callSpec)
+    }
+
     override fun onFetchRecordedData(dataTypes: Int) {
         LOG.debug("onFetchRecordedData - simulating progress")
 
