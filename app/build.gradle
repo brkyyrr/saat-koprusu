@@ -48,9 +48,8 @@ tasks.register("buildGitChangelog"){
     doLast {
         def allCommits
         try {
-            allCommits = providers.exec {
-                commandLine('git', 'log', '--pretty=format:%H %s')
-            }.standardOutput.asText.get()
+            // Bos birakilir: git gecmisi pakete girerse ayni koddan herkes ayni dosyayi elde edemez
+            allCommits = ""
         } catch (ignored) {
             logger.warn("Skipping git changelog: git is not available")
             changelogFile.getParentFile().mkdirs()
@@ -63,7 +62,7 @@ tasks.register("buildGitChangelog"){
         def includedTranslations = 0
         final def changelogNode = new Node(null, 'changelog')
 
-        allCommits.trim().eachLine { final line ->
+        if (allCommits) allCommits.trim().eachLine { final line ->
             if (includedCommits > 100) {
                 return true
             }
@@ -89,25 +88,9 @@ tasks.register("buildGitChangelog"){
     }
 }
 
-final def getGitHashShort = { ->
-    try {
-        return providers.exec {
-            commandLine('git', 'rev-parse', 'HEAD')
-        }.standardOutput.asText.get().trim().take(10)
-    } catch (ignored) {
-        return null
-    }
-}
+final def getGitHashShort = { -> "-" } // git bilgisi pakete girmez, bkz. GUVENLIK.md
 
-final def getGitDirtyFlag = { ->
-    try {
-        return providers.exec {
-            commandLine('git', 'status', '--porcelain')
-        }.standardOutput.asText.get().trim().isBlank() ? "" : " (dirty)"
-    } catch (ignored) {
-        return " (unknown status)"
-    }
-}
+final def getGitDirtyFlag = { -> "" } // git bilgisi pakete girmez, bkz. GUVENLIK.md
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -202,8 +185,8 @@ android {
         kopru {
             dimension "device_type"
             applicationId "com.brkyyrr.saatkoprusu"
-            versionCode 6
-            versionName "1.5"
+            versionCode 7
+            versionName "1.5.1"
             // Hazir testler Android 6 benzetiminde kosar; -PkopruTest yalniz test icindir, bununla APK uretilmez
             minSdk = project.hasProperty("kopruTest") ? 23 : 31
             buildConfigField "boolean", "KOPRU", "true"
@@ -237,6 +220,7 @@ android {
 
         release {
             minifyEnabled true
+            vcsInfo.include = false
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
 

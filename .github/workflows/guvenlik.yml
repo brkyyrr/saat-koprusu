@@ -2,12 +2,13 @@ name: Güvenlik ve testler
 on:
   push: { branches: [main] }
   pull_request:
+  release: { types: [published] }
   schedule: [{ cron: "17 5 * * 1" }]   # her pazartesi: yeni bulunan açıklar için
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
   derle:
-    name: Derle, izinleri denetle, yayımlananla karşılaştır
+    name: Derle ve izinleri denetle
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,11 +21,8 @@ jobs:
           python3 araclar/denetle.py app/build/outputs/apk/kopru/release/*.apk --imzasiz | tee -a "$GITHUB_STEP_SUMMARY"
           python3 araclar/denetle.py hava/build/outputs/apk/release/*.apk --imzasiz | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash -eo pipefail {0}
-      - name: Yayımlanan dosyalar bu koddan mı çıkmış?
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          gh release download -R "$GITHUB_REPOSITORY" -p '*.apk' -D yayin
-          python3 araclar/karsilastir.py yayin app/build/outputs/apk/kopru/release/*.apk hava/build/outputs/apk/release/*.apk | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: derlenen, path: "*/build/outputs/apk/**/release/*.apk", retention-days: 14 }
   testler:
     name: Birim testleri
     runs-on: ubuntu-latest
@@ -55,3 +53,21 @@ jobs:
           curl -sSfLo g.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  g.tgz" | sha256sum -c
           tar xzf g.tgz gitleaks && ./gitleaks git --no-banner --redact .
+  yayin:
+    name: Yayımlanan dosya bu koddan mı çıkmış?
+    if: github.event_name != 'push' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - id: son
+        run: echo "surum=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ steps.son.outputs.surum }}", persist-credentials: false }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: { distribution: temurin, java-version: 21 }
+      - run: ./gradlew :app:assembleKopruRelease :hava:assembleRelease --console=plain -q
+      - name: Son sürümün dosyalarını indir ve karşılaştır
+        shell: bash -eo pipefail {0}
+        run: |
+          gh release download -R "$GITHUB_REPOSITORY" -p '*.apk' -D yayin
+          python3 araclar/karsilastir.py yayin app/build/outputs/apk/kopru/release/*.apk hava/build/outputs/apk/release/*.apk | tee -a "$GITHUB_STEP_SUMMARY"

@@ -8,5 +8,5 @@ for d in sys.argv[2:]:
     ad = "SaatKoprusuHava-*.apk" if "hava" in os.path.basename(d) else "SaatKoprusu-*.apk"
     y = glob.glob(os.path.join(sys.argv[1], ad)); a, b = oku(y[0]), oku(d)
     f = sorted(n for n in a.keys() | b.keys() if a.get(n) != b.get(n)); fark += len(f)
-    print(f"{os.path.basename(y[0])}: {len(a)} dosya,", "hepsi aynı" if not f else f"{len(f)} farklı: " + ", ".join(f[:12]))
-print("AYNI" if not fark else "FARKLI (son sürümden sonra kod değiştiyse beklenir)")
+    print(f"{os.path.basename(y[0])}: {len(a)} dosya,", "hepsi aynı" if not f else f"{len(f)} farklı: " + ", ".join(f[:40]))
+print("AYNI" if not fark else "FARKLI"); sys.exit(bool(fark))
