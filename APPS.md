@@ -155,6 +155,7 @@ The music is not a recording. Your phone creates it as you listen:
 | Text and buttons on the music card | Tested on a Watch GT 5, works |
 | Workout timer and music creation | Tested on a phone, works |
 | Selecting the reminder and pressing its button | Tested on a phone and with a locked screen, works |
+| Directions, Medicine and water: sample notification on the watch | Tested on a Watch GT 5, works |
 | Directions rules | Tested with sample notifications in Turkish and English. Not yet tested on a real trip |
 | Medicine and water: alarm, phone notification, buttons and history | Tested on a phone, works |
 | Energy score | The calculation was tested with sample values. How well it fits a person was not measured |

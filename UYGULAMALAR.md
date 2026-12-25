@@ -155,6 +155,7 @@ Müzik, hazır bir kayıt çalmak yerine telefonunuzda anlık olarak üretilir:
 | Müzik kartındaki yazı ve tuşlar | Watch GT 5 üzerinde denendi, çalışıyor |
 | Antrenman sayacı ve müzik üretimi | Telefonda denendi, çalışıyor |
 | Hatırlatmanın seçilmesi ve bildirimdeki düğmeye basılması | Telefonda ve kilitli ekranda denendi, çalışıyor |
+| Yol tarifi ve İlaç ve su: örnek bildirimin saatte görünmesi | Watch GT 5 üzerinde denendi, çalışıyor |
 | Yol tarifi kuralları | Türkçe ve İngilizce örnek bildirimlerle denendi. Gerçek bir yolculukta henüz denenmedi |
 | İlaç ve su: alarm, telefon bildirimi, düğmeler ve kayıt | Telefonda denendi, çalışıyor |
 | Enerji puanı | Hesap, örnek değerlerle denendi. Sonucun kişiye uygunluğu ölçülmedi |
