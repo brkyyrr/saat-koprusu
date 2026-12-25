@@ -3,6 +3,9 @@ package nodomain.freeyourgadget.gadgetbridge.kopru
 import androidx.core.content.edit
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
+import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind
+import nodomain.freeyourgadget.gadgetbridge.model.ActivitySample
+import nodomain.freeyourgadget.gadgetbridge.model.DailyTotals
 import nodomain.freeyourgadget.gadgetbridge.model.NotificationSpec
 import nodomain.freeyourgadget.gadgetbridge.test.TestBase
 import org.junit.Assert.assertEquals
@@ -37,6 +40,60 @@ class KopruTest : TestBase() {
         assertTrue(Kopru.kapi(mms))
         ayarlar.edit(commit = true) { putBoolean(Kopru.AYAR_WHATSAPP, true) }
         assertTrue(Kopru.kapi("com.whatsapp"))
+    }
+
+    @Test
+    fun haritalarAcilmadanGecmezVeOlduguGibiHicAktarilmaz() {
+        val h = "com.google.android.apps.maps"
+        ayarlar.edit(commit = true) { remove(Kopru.AYAR_YOL) }
+        assertFalse(Kopru.kapi(h))
+        ayarlar.edit(commit = true) { putBoolean(Kopru.AYAR_YOL, true) }
+        assertTrue(Kopru.kapi(h))
+        assertFalse(Kopru.icerik(bildirim(h, "Ayşe konumunu paylaştı", "Gör")))
+        ayarlar.edit(commit = true) { remove(Kopru.AYAR_YOL) }
+    }
+
+    @Test
+    fun hatirlatmaKaydiYazilipOkunurBozukKayitCokertmez() {
+        val c = GBApplication.getContext()
+        Hatirlatma.ilacYaz(c, null, "Hap \"A\"", listOf(java.time.LocalTime.of(21, 0), java.time.LocalTime.of(9, 0)))
+        Hatirlatma.suYaz(c, Hatirlatma.plan().su.copy(acik = true))
+        val i = Hatirlatma.plan().ilaclar.single()
+        val doz = HatirlatmaKurallari.Doz(i.no, Hatirlatma.simdi().withNano(0))
+        Hatirlatma.yanitla(c, listOf(doz), HatirlatmaKurallari.Yanit.ALDI)
+        val p = Hatirlatma.plan()
+        assertEquals(p, Hatirlatma.coz(Hatirlatma.yaz(p)))
+        assertEquals(java.time.LocalTime.of(9, 0), i.saatler[0])
+        assertTrue(p.durumlar[doz]?.alindi != null)
+        assertEquals(3, Hatirlatma.cevaplar().size)
+        assertFalse(Hatirlatma.yanit(123456, "Aldım"))
+        Hatirlatma.ilacSil(c, i.no)
+        Hatirlatma.suYaz(c, Hatirlatma.plan().su.copy(acik = false))
+        assertTrue(Hatirlatma.cevaplar().isEmpty())
+        assertFalse(Hatirlatma.coz("bozuk").acik)
+    }
+
+    /** Saat kaydı: yalnız vakti, türü ve nabzı olan örnek */
+    private fun kayit(an: Int, tur: ActivityKind, nabiz: Int): ActivitySample = java.lang.reflect.Proxy.newProxyInstance(
+        javaClass.classLoader, arrayOf(ActivitySample::class.java)
+    ) { _, m, _ -> when (m.name) { "getTimestamp" -> an; "getKind" -> tur; "getHeartRate" -> nabiz; else -> 0 } } as ActivitySample
+
+    @Test
+    fun enerjiSaatKayitlarindanHesaplanir() {
+        val simdi = (System.currentTimeMillis() / 1000).toInt()
+        val uyanma = simdi - 3 * 3600
+        fun gece(son: Int, nabiz: Int) = (0 until 480).map { kayit(son - (479 - it) * 60, if (it % 3 == 0) ActivityKind.DEEP_SLEEP else ActivityKind.LIGHT_SLEEP, nabiz) }
+        // Uyandıktan sonra 20 dakika yüksek nabız
+        val gun = gece(uyanma, 56) + (1..60).map { kayit(uyanma + it * 60, ActivityKind.ACTIVITY, if (it <= 20) 170 else 80) }
+        val toplam = DailyTotals(2000, 0, longArrayOf(280, 160, 40, 0), 0, 0)
+        val gecmis = (1..5).flatMap { gece(uyanma - it * 86_400, 52) }
+        val e = Saglik.enerji(toplam, gun, simdi) { gecmis }!!
+        assertEquals(480, e.girdi.uykuDk); assertEquals(200, e.girdi.derinRemDk)
+        assertEquals(56, e.girdi.geceNabzi); assertEquals(52, e.girdi.olaganNabiz)
+        assertEquals(20, e.girdi.yogunDk); assertEquals(180, e.girdi.uyanikDk)
+        assertEquals(90, e.baslangic); assertEquals(74, e.puan)
+        assertEquals(null, Saglik.enerji(DailyTotals(), gun, simdi) { gecmis })
+        assertEquals(null, Saglik.enerji(toplam, emptyList(), simdi) { gecmis })
     }
 
     @Test

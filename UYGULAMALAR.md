@@ -2,13 +2,17 @@
 
 *English: [APPS.md](APPS.md)*
 
-Saat Köprüsü'nün **Uygulamalar** sekmesinde, Huawei Watch GT 5 ile birlikte kullanılan üç küçük uygulama bulunur. Uygulamalar telefonunuzda çalışır. Saatinize hiçbir şey kurulmaz ve Huawei geliştirici hesabı gerekmez.
+Saat Köprüsü'nün **Uygulamalar** sekmesinde, Huawei Watch GT 5 ile birlikte kullanılan beş küçük uygulama bulunur. Uygulamalar telefonunuzda çalışır. Saatinize hiçbir şey kurulmaz ve Huawei geliştirici hesabı gerekmez.
 
 | Uygulama | Ne yapar |
 |---|---|
+| [Yol tarifi](#yol-tarifi) | Google Haritalar'daki dönüşleri saate iletir |
+| [İlaç ve su](#ilaç-ve-su) | Vakti geldiğinde saate bildirim gönderir, yanıtınızı telefonda kaydeder |
 | [Site hatırlatmaları](#site-hatırlatmaları) | Defter gibi bir web uygulamasının görev hatırlatmalarını saate iletir; görevi saatten tamamlamanızı veya ertelemenizi sağlar |
 | [Antrenman sayacı](#antrenman-sayacı) | Set ve dinlenme sürelerini sayar, süre bitince saatinize bildirim gönderir |
 | [Bilekten müzik](#bilekten-müzik) | Nabzınızla ve telefonun hareketiyle değişen müzik üretir |
+
+**Bugün** sekmesindeki [enerji puanı](#enerji-puanı) da bu sayfada açıklanır.
 
 ## Saatin müzik kartı nasıl kullanılır
 
@@ -24,6 +28,62 @@ Antrenman sayacı ve Bilekten müzik, saatin **müzik kartını** kumanda olarak
 Uygulama açıkken bu üç tuş, telefonunuzda çalan müziği değil uygulamayı yönetir. Ses tuşları değişmez. Uygulamayı kapattığınızda tuşlar eski görevine döner. Saatiniz bağlı değilse telefondaki düğmeleri kullanabilirsiniz.
 
 > Aşağıdaki görsellerde telefon ekranları gerçektir. Saat ekranları temsilî çizimdir; saatinizdeki görünüm farklı olabilir.
+
+## Yol tarifi
+
+![Yol tarifi: Google Haritalar'daki dönüşler saate gelir](onizleme/uygulama_yol.png)
+
+Google Haritalar'da başlattığınız yol tarifinin dönüşleri saatinize bildirim olarak gelir.
+
+1. **Uygulamalar** sekmesinde **Yol tarifi** seçeneğini açın. **Saatte dene** düğmesi saate örnek bir dönüş gönderir.
+2. Google Haritalar'da yol tarifini başlatın.
+3. Her dönüş saatinize en çok iki kez gelir: dönüş belli olduğunda ve dönüşe az kaldığında.
+
+Bildirimde dönüşe kalan mesafe, yolun adı, varış saati ve kalan yol yazar. Yön, Haritalar'ın simgesinden tanınabildiğinde eklenir.
+
+**Bilmeniz gerekenler**
+
+- Özellik kapalı olarak gelir. Açıldığında yalnız süren yol tarifi iletilir; konum paylaşımı ve öneri gibi diğer Haritalar bildirimleri iletilmez.
+- Uygulama konumunuza erişmez. Bilgiyi, Haritalar'ın telefonda gösterdiği bildirimden alır.
+- Saatte harita görüntülenmez.
+- Google, bildirimin biçimini değiştirirse özellik güncelleme gerektirebilir.
+- Araç kullanırken saate bakmayın; titreşimi uyarı olarak, sesli yönlendirmeyi asıl kaynak olarak kullanın.
+
+## İlaç ve su
+
+![İlaç ve su: saat titrer, Aldım veya Ertele yanıtı verilir](onizleme/uygulama_ilac.png)
+
+1. **Uygulamalar** sekmesinde **İlaç ve su** seçeneğine dokunun.
+2. **İlaç ekle** ile ilacın adını ve saatlerini yazın. Su için **Su hatırlatması** seçeneğini açıp başlangıç, bitiş ve sıklığı belirleyin.
+3. Vakti geldiğinde saatinizden yanıt verin:
+   - **Aldım** (su için **İçtim**) kaydı işaretler.
+   - **Ertele**, 10 dakika sonra yeniden hatırlatır.
+
+**Bilmeniz gerekenler**
+
+- Hatırlatma telefonda da aynı düğmelerle görünür. Saat bağlı değilse telefondan yanıtlayabilirsiniz.
+- Yanıtlanmayan ilaç 10 dakika arayla en çok 3 kez, su bir kez hatırlatılır.
+- Aynı saatteki ilaçlar tek bildirimde gelir ve tek yanıtla işaretlenir.
+- Yanıt anlaşılamazsa kayıt değiştirilmez.
+- Dakikasında hatırlatma için **Kurulumu tamamla** bölümündeki **Arka planda çalışma** adımını tamamlayın. Aksi hâlde hatırlatma gecikebilir. Xiaomi telefonlar, ekran kapalıyken hatırlatmayı 5 dakikaya kadar erteleyebilir.
+- İlaç listesi ve 90 günlük kayıt yalnız telefonunuzda durur. Uygulamayı kaldırdığınızda silinir.
+
+> **Önemli:** Bu özellik tıbbi bir ürün değildir. Aksatılmaması gereken bir ilaç için yalnız bu hatırlatmaya güvenmeyin.
+
+## Enerji puanı
+
+**Bugün** sekmesinde ve sabah özetinde 0 ile 100 arasında bir puan gösterilir. Puan, bu projeye özgü kaba bir tahmindir; Garmin veya Huawei'nin puanlarıyla aynı değildir ve tıbbi bir ölçüm sayılmaz.
+
+| Ne | Puana etkisi |
+|---|---|
+| Uyku süresi | Güne başlarken en çok 80 puan; 8 saat tam puandır |
+| Derin ve REM uykusu | En çok 20 puan; uykunun %40'ı tam puandır |
+| Gece nabzı | Son 14 gecenin ortancasından yüksekse en çok 20 puan düşer |
+| Uyanık geçen süre | Saatte 3 puan düşer |
+| Adım | Her 1.000 adımda 0,8 puan düşer |
+| Yüksek nabız | Her 4 dakikada 1 puan düşer |
+
+Gece saatle uyumadıysanız puan gösterilmez. Gece nabzının karşılaştırılması için önceki 14 günde en az üç gecelik kayıt gerekir.
 
 ## Site hatırlatmaları
 
@@ -95,12 +155,15 @@ Müzik, hazır bir kayıt çalmak yerine telefonunuzda anlık olarak üretilir:
 | Müzik kartındaki yazı ve tuşlar | Watch GT 5 üzerinde denendi, çalışıyor |
 | Antrenman sayacı ve müzik üretimi | Telefonda denendi, çalışıyor |
 | Hatırlatmanın seçilmesi ve bildirimdeki düğmeye basılması | Telefonda ve kilitli ekranda denendi, çalışıyor |
-| Saatten **Bitti** veya **Ertele** yanıtı | Watch GT 5 üzerinde henüz denenmedi |
+| Yol tarifi kuralları | Türkçe ve İngilizce örnek bildirimlerle denendi. Gerçek bir yolculukta henüz denenmedi |
+| İlaç ve su: alarm, telefon bildirimi, düğmeler ve kayıt | Telefonda denendi, çalışıyor |
+| Enerji puanı | Hesap, örnek değerlerle denendi. Sonucun kişiye uygunluğu ölçülmedi |
+| Saatten **Aldım**, **İçtim**, **Bitti** veya **Ertele** yanıtı | Watch GT 5 üzerinde henüz denenmedi |
 | Tempoyu nabızdan alma | Watch GT 5 üzerinde henüz denenmedi |
 
 ## İzinler ve gizlilik
 
-Bu üç uygulama için yeni bir izin eklenmemiştir. Saat Köprüsü'nün internet izni yoktur. Ayrıntılar [güvenlik raporundadır](GUVENLIK.md).
+Bu uygulamalar için yeni bir izin eklenmemiştir. Yol tarifi, var olan bildirim erişimini kullanır. Saat Köprüsü'nün internet izni yoktur. Ayrıntılar [güvenlik raporundadır](GUVENLIK.md).
 
 ## Sorun yaşarsanız
 
@@ -109,7 +172,9 @@ Bu üç uygulama için yeni bir izin eklenmemiştir. Saat Köprüsü'nün intern
 | Saatte yalnız "Müzik" ve "Şarkılar" yazıyor | Saatin kendi müzik uygulaması açılmıştır. Ana ekrana dönüp sağa kaydırın ve müzik kartına dokunun |
 | Müzik kartı görünmüyor | Saatin bağlı ve uygulamanın telefonda açık olduğunu denetleyin, ardından kartların bulunduğu sayfayı yeniden açın |
 | Tuşlar çalışmıyor | Bilekten müzik, telefonda ekranı açıkken çalışır. Uygulamayı yeniden açın |
-| Hatırlatma saate gelmiyor | Yazdığınız adresi ve telefonun o siteden bildirim gösterdiğini denetleyin |
+| Yol tarifi saate gelmiyor | **Yol tarifi** seçeneğinin açık olduğunu ve Haritalar'ın yol tarifi sırasında telefonda bildirim gösterdiğini denetleyin |
+| İlaç hatırlatması geç geliyor | **Kurulumu tamamla** bölümündeki **Arka planda çalışma** ve **Otomatik başlatma** adımlarını tamamlayın |
+| Site hatırlatması saate gelmiyor | Yazdığınız adresi ve telefonun o siteden bildirim gösterdiğini denetleyin |
 | Telefon kilitliyken **Bitti** yanıtı görevi tamamlamıyor | Android bu yetkiyi yalnız telefonla eşlenmiş saatlerin uygulamasına verir. Saati Saat Köprüsü içinden yeniden ekleyin |
 | **Bitti** ve **Ertele** yanıtları listede yok | Saat bağlıyken adresi yeniden kaydedin |
 | Nabız yayını bulunamıyor | Saatteki yayın ekranının açık olduğunu denetleyin ve yeniden deneyin |

@@ -9,24 +9,24 @@ It is reasonable to question the security of an app that reads notifications and
 ## Summary
 
 - **The app cannot go online.** It has no internet permission, and Android refused a connection attempt made during testing. It cannot send your notifications to a server.
-- **Only what you choose goes to the watch:** WhatsApp, SMS and calls. You can also add the browser notifications of one site by entering its address; this is off by default. Everything else is skipped without looking at its content.
+- **Only what you choose goes to the watch:** WhatsApp, SMS and calls. You can also add the browser notifications of one site by entering its address; this is off by default. If you turn on **Directions**, which is also off by default, active Google Maps navigation is sent too. Everything else is skipped without looking at its content.
 - **Verification codes do not go to the watch.** For an SMS with a code, the watch only says that it contains one. This filter looks for words, so an unusual message may get through. Add your bank to **Blocked SMS senders** and its messages are never sent.
 - **The code is open.** GitHub's own computers build the code from scratch and compare the contents with the published file.
 
 ## Tests
 
-Results are for version 1.6, 24 December 2026.
+Results are for version 1.7, 25 December 2026.
 
 | Test | Result | How to repeat |
 |---|---|---|
 | **Going online.** A connection to a server was attempted using the app's identity; another program on the same phone could connect | Android refused: `Operation not permitted` | The permission check below |
 | **Permissions.** Every permission and every part of the package open to other apps | No internet, location, contacts, SMS reading, call log, camera or microphone. 6 parts are open: one is the app's icon, and only Android itself can reach the other five | `python araclar/denetle.py app.apk` |
-| **Attacking it on a phone.** Acting as an unauthorized app, the test tried to open internal screens, send commands to the watch, use the weather add-on and crash the app with bad data | All 24 checks passed | `python araclar/telefon_testi.py` |
+| **Attacking it on a phone.** Acting as an unauthorized app, the test tried to open internal screens, send commands to the watch, use the weather add-on and crash the app with bad data | All 25 checks passed | `python araclar/telefon_testi.py` |
 | **Known vulnerabilities in libraries.** 186 components against Google's OSV database | None left | [Automatic checks](https://github.com/brkyyrr/saat-koprusu/actions/workflows/guvenlik.yml) |
 | **Leaked passwords and keys.** Gitleaks over the whole history | None in the code added by this project. The 39 warnings inherited from Gadgetbridge were reviewed by type: setting names and public protocol constants | Automatic checks |
 | **Code scan.** Semgrep, 130 rules, on the parts that talk to the watch and the parts written for this project | 9 warnings: 6 fixed below, 3 harmless | `semgrep scan --config p/java --config p/kotlin` |
 | **Does the published file come from this code?** GitHub builds the code from scratch and compares every file except the signature | All identical | `python araclar/karsilastir.py` |
-| **Unit tests.** Code hiding, notification filtering, site matching, weather, the watch apps and the watch protocol | 300 tests, no failures (3 skipped) | Automatic checks |
+| **Unit tests.** Code hiding, notification filtering, site matching, directions, medicine reminders, energy score, weather, the watch apps and the watch protocol | 317 tests, no failures (3 skipped) | Automatic checks |
 
 The automatic checks run on every change and every Monday. The file comparison runs on every new release and every Monday.
 
@@ -53,12 +53,14 @@ Only download from [this repository's releases page](https://github.com/brkyyrr/
 SHA-256: 9b461af55d555b17f7c6b0ee33fdc2061b048803edf09266341f9bd59ad1689c
 ```
 
-To check on a computer: `apksigner verify --print-certs SaatKoprusu-1.6.apk`. Once installed, Android will not let a file with a different signature update the app.
+To check on a computer: `apksigner verify --print-certs SaatKoprusu-1.7.apk`. Once installed, Android will not let a file with a different signature update the app.
 
 ## Limitations
 
 - **Notification access is a powerful permission.** Android cannot limit it to WhatsApp only. The app does the filtering; see [`Kopru.kt`](app/src/main/java/nodomain/freeyourgadget/gadgetbridge/kopru/Kopru.kt) and [`KopruKurallari.kt`](app/src/main/java/nodomain/freeyourgadget/gadgetbridge/kopru/KopruKurallari.kt).
 - **Site reminders rely on the address given by the browser.** Only notifications from Chrome, Edge and Brave are accepted, and the site address must match exactly. The **Done** and **Snooze** replies only press buttons on that site's notification.
+- **Google Maps notifications are read while Directions is on.** Only active navigation goes to the watch. Other Maps notifications, such as location sharing, are read and dropped; they are not sent or saved. Your destinations are not saved. The code is in [`YolKurallari.kt`](app/src/main/java/nodomain/freeyourgadget/gadgetbridge/kopru/YolKurallari.kt).
+- **Your medicine list is health information.** The list and history stay unencrypted in the app's private storage on the phone. Other apps cannot reach it, and it is not part of Android backups. The reminder shows the medicine name on your watch.
 - **You start the heart rate broadcast.** Wrist music reads the value the watch broadcasts. Other devices nearby may receive it too, so turn the broadcast off when you do not need it.
 - **The weather add-on does go online.** It only asks Open-Meteo about the city you chose and cannot see your notifications. Like any connection, it shows your IP address to the other side. The add-on is optional; everything else works without it.
 - **The app and the add-on share a signature.** Only weather data and your chosen city pass between them, as you can see in the code.

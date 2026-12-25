@@ -52,7 +52,6 @@ import nodomain.freeyourgadget.gadgetbridge.devices.DeviceManager
 import nodomain.freeyourgadget.gadgetbridge.externalevents.NotificationListener
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityUser
-import nodomain.freeyourgadget.gadgetbridge.model.CannedMessagesSpec
 import nodomain.freeyourgadget.gadgetbridge.model.NotificationSpec
 import nodomain.freeyourgadget.gadgetbridge.model.NotificationType
 import nodomain.freeyourgadget.gadgetbridge.model.weather.Weather
@@ -129,6 +128,8 @@ class KopruActivity : AppCompatActivity() {
         anahtar(b.kopruEkran, Kopru.AYAR_EKRAN_ACIKKEN, false)
         anahtar(b.kopruSessiz, Kopru.AYAR_RAHATSIZ_ETME, true)
         anahtar(b.kopruMuzik, Kopru.AYAR_MUZIK, false)
+        anahtar(b.kopruYol, Kopru.AYAR_YOL, false) { if (!b.kopruYol.isChecked) YolTarifi.bitti() }
+        b.kopruYolDene.setOnClickListener { bagliyken { YolTarifi.ornek(this); Toast.makeText(this, R.string.kopru_deneme_gitti, Toast.LENGTH_SHORT).show() } }
         anahtar(b.kopruHava, Kopru.AYAR_HAVA, true) { HavaDurumu.yenile(zorla = true) { runOnUiThread { havaYenile() } }; havaYenile() }
         anahtar(b.kopruSabah, Kopru.AYAR_SABAH, true) { SabahOzeti.kur(this) }
         b.kopruEsitle.setOnClickListener { bagliyken { Kopru.esitle(); yenile() } }
@@ -142,6 +143,7 @@ class KopruActivity : AppCompatActivity() {
         b.kopruEngelli.setOnClickListener { engelliDuzenle() }
         b.kopruSite.setOnClickListener { siteDuzenle() }
         b.kopruUygulamaSite.setOnClickListener { siteDuzenle() }
+        b.kopruUygulamaHatirlat.setOnClickListener { startActivity(Intent(this, HatirlatmaActivity::class.java)) }
         b.kopruUygulamaAntrenman.setOnClickListener { startActivity(Intent(this, AntrenmanActivity::class.java)) }
         b.kopruUygulamaMuzik.setOnClickListener { startActivity(Intent(this, BilekMuzikActivity::class.java)) }
 
@@ -274,7 +276,7 @@ class KopruActivity : AppCompatActivity() {
         for (d in listOf(b.kopruSaglik, b.kopruSaatAyar)) etkin(d, s != null)
         b.kopruSabahSaatAlt.text = SabahOzeti.saat().format(saatBicimi)
         etkin(b.kopruSabahSaat, b.kopruSabah.isChecked)
-        for (d in listOf(b.kopruDeneme, b.kopruKadran, b.kopruAlarm, b.kopruKisiler, b.kopruSabahDene, b.kopruCevaplar)) etkin(d, hazir)
+        for (d in listOf(b.kopruDeneme, b.kopruKadran, b.kopruAlarm, b.kopruKisiler, b.kopruSabahDene, b.kopruCevaplar, b.kopruYolDene)) etkin(d, hazir)
         pilUyarisi(s)
         b.kopruCevaplarAlt.text = s?.let { Kopru.hazirCevaplar(it).joinToString(" · ") }.orEmpty()
 
@@ -310,7 +312,34 @@ class KopruActivity : AppCompatActivity() {
         b.kopruNabizAlt.text = if (o.nabiz > 0) getString(R.string.kopru_nabiz_an, saatYaz(o.nabizAni)) else getString(R.string.kopru_nabiz)
         b.kopruUyku.text = if (o.uykuDk > 0) getString(R.string.kopru_uyku_deger, o.uykuDk / 60, o.uykuDk % 60) else YOK
         b.kopruKalori.text = if (o.kalori > 0) o.kalori.toString() else YOK
+        enerjiYaz(o.enerji)
         sonKayitYaz()
+    }
+
+    private fun enerjiYaz(e: Enerji.Sonuc?) {
+        b.kopruEnerjiPuan.text = e?.puan?.toString() ?: YOK
+        b.kopruEnerjiCubuk.isVisible = e != null
+        b.kopruEnerjiDuzey.isVisible = e != null
+        if (e == null) {
+            b.kopruEnerjiNeden.setText(R.string.kopru_enerji_yok)
+            return
+        }
+        b.kopruEnerjiCubuk.progress = e.puan
+        b.kopruEnerjiDuzey.setText(
+            when { e.puan >= 75 -> R.string.kopru_enerji_yuksek; e.puan >= 50 -> R.string.kopru_enerji_iyi; e.puan >= 25 -> R.string.kopru_enerji_azaliyor; else -> R.string.kopru_enerji_dusuk }
+        )
+        val g = e.girdi
+        b.kopruEnerjiNeden.text = listOfNotNull(
+            getString(R.string.kopru_enerji_sabah, e.baslangic),
+            getString(R.string.kopru_enerji_uyku, g.uykuDk / 60, g.uykuDk % 60),
+            when {
+                g.geceNabzi <= 0 -> null
+                g.olaganNabiz > 0 -> getString(R.string.kopru_enerji_nabiz, g.geceNabzi, g.olaganNabiz)
+                else -> getString(R.string.kopru_enerji_nabiz_ilk, g.geceNabzi)
+            },
+            getString(R.string.kopru_enerji_adim, g.adim),
+            g.yogunDk.takeIf { it > 0 }?.let { getString(R.string.kopru_enerji_yogun, it) }
+        ).joinToString("\n")
     }
 
     private fun sonKayitYaz() {
@@ -424,7 +453,7 @@ class KopruActivity : AppCompatActivity() {
                 return@yaziSor
             }
             saatAyari(s).edit { for (i in 1..Kopru.EN_COK_CEVAP) putString("canned_reply_$i", yeni.getOrNull(i - 1)) }
-            GBApplication.deviceService(s).onSetCannedMessages(CannedMessagesSpec(CannedMessagesSpec.TYPE_GENERIC, yeni.toTypedArray()))
+            Kopru.cevaplariGonder()
             Toast.makeText(this, R.string.kopru_cevaplar_gitti, Toast.LENGTH_SHORT).show()
             yenile()
         }
@@ -518,9 +547,7 @@ class KopruActivity : AppCompatActivity() {
             }
             ayarlar.edit { putString(Kopru.AYAR_SITE, adres) }
             // "Bitti" ve "Ertele" yanıtları saatin listesine eklensin ya da listeden çıksın
-            saat()?.takeIf { it.isInitialized }?.let {
-                GBApplication.deviceService(it).onSetCannedMessages(CannedMessagesSpec(CannedMessagesSpec.TYPE_GENERIC, Kopru.hazirCevaplar(it).toTypedArray()))
-            }
+            Kopru.cevaplariGonder()
             yenile()
         }
 

@@ -2,13 +2,17 @@
 
 *Türkçe: [UYGULAMALAR.md](UYGULAMALAR.md)*
 
-The **Apps** tab in Saat Köprüsü has three small apps made for the Huawei Watch GT 5. They run on your phone. Nothing is installed on the watch, and no Huawei developer account is needed.
+The **Apps** tab in Saat Köprüsü has five small apps made for the Huawei Watch GT 5. They run on your phone. Nothing is installed on the watch, and no Huawei developer account is needed.
 
 | App | What it does |
 |---|---|
+| [Directions](#directions) | Sends the turns from Google Maps to the watch |
+| [Medicine and water](#medicine-and-water) | Notifies the watch when it is time and records your reply on the phone |
 | [Site reminders](#site-reminders) | Sends task reminders from a web app to the watch, and lets you complete or snooze them there |
 | [Workout timer](#workout-timer) | Times your sets and rests, and notifies the watch when each one ends |
 | [Wrist music](#wrist-music) | Creates music that follows your heart rate and the movement of your phone |
+
+The [energy score](#energy-score) on the **Today** tab is also explained here.
 
 ## Using the watch's music card
 
@@ -24,6 +28,62 @@ Workout timer and Wrist music use the watch's **music card** as a remote control
 While the app is open, these three buttons control the app and not the music on your phone. The volume buttons do not change. When you close the app, the buttons go back to normal. If the watch is not connected, use the buttons on the phone.
 
 > The phone screens in the pictures are real. The watch screens are illustrations, so your watch may look different.
+
+## Directions
+
+![Directions: turns from Google Maps arrive on the watch](onizleme/uygulama_yol_en.png)
+
+When you start navigation in Google Maps, its turns reach your watch as notifications.
+
+1. On the **Apps** tab, turn on **Directions**. **Try on the watch** sends a sample turn.
+2. Start navigation in Google Maps.
+3. Each turn is sent at most twice: when it becomes the next turn, and shortly before you reach it.
+
+The notification shows the distance to the turn, the road, the arrival time and the distance left. The direction is added when it can be recognized from the Maps icon.
+
+**Good to know**
+
+- The feature is off by default. When on, only active navigation is sent; other Maps notifications, such as location sharing and suggestions, are not.
+- The app does not read your location. It uses the notification Maps shows on your phone.
+- No map is shown on the watch.
+- If Google changes the format of the notification, the feature may need an update.
+- Do not look at the watch while driving. Treat the vibration as a hint and rely on voice guidance.
+
+## Medicine and water
+
+![Medicine and water: the watch vibrates and you reply Taken or Snooze](onizleme/uygulama_ilac_en.png)
+
+1. On the **Apps** tab, tap **Medicine and water**.
+2. Use **Add medicine** to enter a name and its times. For water, turn on **Water reminder** and set the start, end and how often.
+3. When it is time, reply from the watch:
+   - **Taken** (**Drank** for water) records it.
+   - **Snooze** reminds you again in 10 minutes.
+
+**Good to know**
+
+- The reminder also appears on the phone with the same buttons, so you can answer there if the watch is not connected.
+- An unanswered medicine is repeated every 10 minutes, up to 3 times. Water is sent once.
+- Medicines due at the same time come as one notification and are recorded with one reply.
+- If a reply is not understood, nothing is changed.
+- For reminders on the minute, finish the background step under **Finish setup**. Otherwise they may be late. Xiaomi phones may delay a reminder by up to 5 minutes while the screen is off.
+- The list and 90 days of history stay on your phone only. They are deleted when you uninstall the app.
+
+> **Important:** This is not a medical product. Do not rely on it alone for a medicine you must not miss.
+
+## Energy score
+
+The **Today** tab and the morning summary show a score from 0 to 100. It is this project's own rough estimate. It is not the same as Garmin's or Huawei's scores, and it is not a medical measurement.
+
+| What | Effect on the score |
+|---|---|
+| Sleep length | Up to 80 points at the start of the day; 8 hours is full marks |
+| Deep and REM sleep | Up to 20 points; 40% of your sleep is full marks |
+| Night heart rate | Takes off up to 20 points when above the median of the last 14 nights |
+| Time awake | Takes off 3 points an hour |
+| Steps | Take off 0.8 points per 1,000 steps |
+| High heart rate | Takes off 1 point every 4 minutes |
+
+If you did not sleep with the watch on, no score is shown. Comparing your night heart rate needs at least three recorded nights in the previous 14 days.
 
 ## Site reminders
 
@@ -95,12 +155,15 @@ The music is not a recording. Your phone creates it as you listen:
 | Text and buttons on the music card | Tested on a Watch GT 5, works |
 | Workout timer and music creation | Tested on a phone, works |
 | Selecting the reminder and pressing its button | Tested on a phone and with a locked screen, works |
-| Replying **Done** or **Snooze** from the watch | Not yet tested on a Watch GT 5 |
+| Directions rules | Tested with sample notifications in Turkish and English. Not yet tested on a real trip |
+| Medicine and water: alarm, phone notification, buttons and history | Tested on a phone, works |
+| Energy score | The calculation was tested with sample values. How well it fits a person was not measured |
+| Replying **Taken**, **Drank**, **Done** or **Snooze** from the watch | Not yet tested on a Watch GT 5 |
 | Taking the tempo from your heart rate | Not yet tested on a Watch GT 5 |
 
 ## Permissions and privacy
 
-No new permission was added for these apps. Saat Köprüsü has no internet permission. See the [security report](SECURITY.md).
+No new permission was added for these apps. Directions uses the existing notification access. Saat Köprüsü has no internet permission. See the [security report](SECURITY.md).
 
 ## If something does not work
 
@@ -109,7 +172,9 @@ No new permission was added for these apps. Saat Köprüsü has no internet perm
 | The watch only shows "Music" and "Songs" | This is the watch's own music app. Go back to the home screen, swipe right and tap the music card |
 | There is no music card | Check that the watch is connected and the app is open on the phone, then open the card page again |
 | The buttons do nothing | Wrist music works while its screen is open on the phone. Open the app again |
-| Reminders do not reach the watch | Check the address you entered and that the phone shows notifications from that site |
+| Directions do not reach the watch | Check that **Directions** is on and that Maps shows a notification on the phone while navigating |
+| Medicine reminders come late | Finish the background steps under **Finish setup** |
+| Site reminders do not reach the watch | Check the address you entered and that the phone shows notifications from that site |
 | **Done** does not complete the task while the phone is locked | Android only allows this for the app of a watch paired as a companion. Add the watch again from inside Saat Köprüsü |
 | **Done** and **Snooze** are not in the reply list | Save the address again while the watch is connected |
 | The heart rate broadcast is not found | Check that the broadcast screen is open on the watch and try again |

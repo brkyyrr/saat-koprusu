@@ -84,6 +84,7 @@ import nodomain.freeyourgadget.gadgetbridge.externalevents.notifications.apps.No
 import nodomain.freeyourgadget.gadgetbridge.externalevents.notifications.apps.NotificationSettings;
 import nodomain.freeyourgadget.gadgetbridge.externalevents.notifications.apps.NotificationText;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.kopru.Hatirlatma;
 import nodomain.freeyourgadget.gadgetbridge.kopru.Kopru;
 import nodomain.freeyourgadget.gadgetbridge.model.AppNotificationType;
 import nodomain.freeyourgadget.gadgetbridge.model.CallSpec;
@@ -277,6 +278,7 @@ public class NotificationListener extends NotificationListenerService {
                 case ACTION_REPLY:
                     String reply = intent.getStringExtra("reply");
                     // Saat Köprüsü: site hatırlatmasında cevap, bildirimin kendi düğmesine çevrilir
+                    if (Kopru.getAcik() && Hatirlatma.yanit(handle, reply)) break;
                     if (Kopru.getAcik()) handle = Kopru.siteDugmesi(handle, reply);
                     NotificationAction wearableAction = mActionLookup.lookup(handle);
                     if (wearableAction != null) {
@@ -383,6 +385,7 @@ public class NotificationListener extends NotificationListenerService {
         if (Kopru.getAcik()) {
             if (!Kopru.kapi(sbn.getPackageName(), sbn.getTag())) return;
             if (isServiceNotRunningAndShouldIgnoreNotifications()) Kopru.servisiUyandir();
+            if (Kopru.yol(sbn)) return;
         }
 
         logNotification(sbn, true);

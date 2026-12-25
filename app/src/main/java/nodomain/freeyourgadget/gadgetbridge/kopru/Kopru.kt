@@ -25,6 +25,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.huawei.HuaweiConstants
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.kopru.KopruKurallari.Kaynak
 import nodomain.freeyourgadget.gadgetbridge.model.CallSpec
+import nodomain.freeyourgadget.gadgetbridge.model.CannedMessagesSpec
 import nodomain.freeyourgadget.gadgetbridge.model.NotificationSpec
 import nodomain.freeyourgadget.gadgetbridge.model.NotificationType
 import nodomain.freeyourgadget.gadgetbridge.model.RecordedDataTypes
@@ -45,6 +46,7 @@ object Kopru {
     const val AYAR_MUZIK = "kopru_muzik"
     const val AYAR_HAVA = "kopru_hava"
     const val AYAR_SITE = "kopru_site"
+    const val AYAR_YOL = "kopru_yol"
     const val AYAR_SABAH = "kopru_sabah"
     const val AYAR_SABAH_SAAT = "kopru_sabah_saat"
     const val AYAR_EKRAN_ACIKKEN = "notifications_generic_whenscreenon"
@@ -72,7 +74,8 @@ object Kopru {
             Kaynak.WHATSAPP -> AYAR_WHATSAPP
             Kaynak.SMS -> AYAR_SMS
             Kaynak.ARAMA -> AYAR_ARAMA
-        }, true
+            Kaynak.YOL -> AYAR_YOL
+        }, kaynak != Kaynak.YOL
     )
 
     /** Hatırlatmaları saate giden site; yazılmadıysa null ve tarayıcı bildirimleri hiç geçmez. */
@@ -101,6 +104,7 @@ object Kopru {
     fun icerik(spec: NotificationSpec): Boolean {
         if (SiteKurallari.paket(spec.sourceAppId)) return siteIcerigi(spec)
         val kaynak = KopruKurallari.kaynak(spec.sourceAppId) ?: return false
+        if (kaynak == Kaynak.YOL) return false
         if (kaynak == Kaynak.SMS) {
             // Sohbet türü seçilir: "SMS" türünde saat, cevabı telefon numarasıyla ister; bizde numara yok
             spec.type = NotificationType.GOOGLE_MESSENGER
@@ -123,6 +127,16 @@ object Kopru {
         // Saatte yalnız yanıtla ve kapat kalır; "telefonda aç" ve "uygulamayı sustur" burada yanlışlıkla basmaya açık
         spec.attachedActions?.removeAll { it == null || !(it.isReply || it.type in KAPAT_TURLERI) || it.title.isNullOrBlank() }
         say(giden)
+        return true
+    }
+
+    // ---- Yol tarifi ----
+
+    /** Haritalar'ın bildirimiyse işler ve true döner. Yol tarifi olmayan Haritalar bildirimi de burada biter, saate gitmez. */
+    @JvmStatic
+    fun yol(sbn: StatusBarNotification): Boolean {
+        if (KopruKurallari.kaynak(sbn.packageName) != Kaynak.YOL) return false
+        if (YolTarifi.geldi(sbn)) say(giden)
         return true
     }
 
@@ -233,6 +247,7 @@ object Kopru {
 
     @JvmStatic
     fun kalkti(sbn: StatusBarNotification) {
+        if (KopruKurallari.kaynak(sbn.packageName) == Kaynak.YOL && sbn.isOngoing) YolTarifi.bitti()
         if (izleyici.kalkti(sbn.key) == AramaIzleyici.Olay.BITTI) {
             cevapla = null
             kapat = null
@@ -348,6 +363,7 @@ object Kopru {
             }
         }, HAVA_ARALIGI_MS)
         SabahOzeti.kur(baglam)
+        Hatirlatma.kontrol(baglam)
     }
 
     private var sonBaglanma = -YENIDEN_BAGLAN_ARALIGI_MS
@@ -376,10 +392,16 @@ object Kopru {
     @JvmStatic
     fun hazirCevaplar(saat: GBDevice): List<String> {
         val yazili = yaziliCevaplar(saat).let { if (it.isEmpty() || it == ESKI_CEVAPLAR) GBApplication.getContext().getString(R.string.kopru_cevaplar_ornek).lines() else it }
-        if (site() == null) return yazili
-        // Hatırlatmayı saatten bitirmek ve ertelemek için gereken iki yanıt listede hep bulunur
-        val gerekli = GBApplication.getContext().getString(R.string.kopru_site_cevaplar).lines()
+        // Hatırlatmayı saatten bitirmek ve ertelemek için gereken yanıtlar listede hep bulunur
+        val gerekli = (Hatirlatma.cevaplar() + if (site() == null) emptyList() else GBApplication.getContext().getString(R.string.kopru_site_cevaplar).lines()).distinct()
+        if (gerekli.isEmpty()) return yazili
         return gerekli + yazili.filterNot { y -> gerekli.any { it.equals(y, ignoreCase = true) } }.take(EN_COK_CEVAP - gerekli.size)
+    }
+
+    /** Gerekli yanıtlar değişince saatteki liste de yenilenir; bağlı değilse sonraki bağlantıda gider. */
+    fun cevaplariGonder() {
+        val saat = bagliSaat() ?: return
+        GBApplication.deviceService(saat).onSetCannedMessages(CannedMessagesSpec(CannedMessagesSpec.TYPE_GENERIC, hazirCevaplar(saat).toTypedArray()))
     }
 
     @JvmStatic

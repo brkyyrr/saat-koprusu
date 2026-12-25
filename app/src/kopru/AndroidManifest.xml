@@ -85,6 +85,14 @@
 
     <application android:usesCleartextTraffic="false" tools:replace="android:networkSecurityConfig" android:networkSecurityConfig="@xml/kopru_ag">
         <receiver android:name=".kopru.SabahOzeti$Alici" android:exported="false" />
+        <receiver android:name=".kopru.Hatirlatma$Alici" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <activity android:name=".kopru.HatirlatmaActivity" android:exported="false" android:label="@string/kopru_hatirlat" android:theme="@style/KopruTema" />
         <activity android:name=".kopru.KadranlarActivity" android:exported="false" android:label="@string/kopru_kadranlar" android:theme="@style/KopruTema" />
         <activity android:name=".kopru.AntrenmanActivity" android:exported="false" android:label="@string/kopru_antrenman" android:theme="@style/KopruTema" />
         <activity android:name=".kopru.BilekMuzikActivity" android:exported="false" android:label="@string/kopru_bilek_muzik" android:theme="@style/KopruTema" android:screenOrientation="portrait" />

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingTop="8dp">
+    <EditText android:id="@+id/ilacAd" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="@string/kopru_hatirlat_ad" android:inputType="textCapSentences" android:maxLength="60" android:importantForAutofill="no" />
+    <TextView android:id="@+id/ilacSaatYok" style="@style/KopruMetin" android:layout_marginTop="12dp" android:text="@string/kopru_hatirlat_saat_gerek" />
+    <com.google.android.material.chip.ChipGroup android:id="@+id/ilacSaatler" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/ilacSaatEkle" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/kopru_hatirlat_saat_ekle" app:icon="@drawable/ic_add" />
+</LinearLayout>

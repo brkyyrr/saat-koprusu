@@ -27,7 +27,7 @@ sonuc("bilgisayara yedek alınamaz", "ALLOW_BACKUP" not in re.search(r"^\s+flags
 # 2. İç ekranları ve servisleri dışarıdan açma
 sh(f"am start -n {P}/{G}.kopru.KopruActivity"); time.sleep(4)
 for ad, c in (("veri ekranı", "activities.ControlCenterv2"), ("veri yönetimi", "activities.DataManagementActivity"), ("kadran yükleme", "activities.install.FileInstallerActivity"),
-              ("kadran listesi", "kopru.KadranlarActivity"), ("antrenman sayacı", "kopru.AntrenmanActivity"), ("bilekten müzik", "kopru.BilekMuzikActivity"), ("hata ayıklama ekranı", "activities.debug.DebugActivityV2")):
+              ("kadran listesi", "kopru.KadranlarActivity"), ("antrenman sayacı", "kopru.AntrenmanActivity"), ("ilaç ve su", "kopru.HatirlatmaActivity"), ("bilekten müzik", "kopru.BilekMuzikActivity"), ("hata ayıklama ekranı", "activities.debug.DebugActivityV2")):
     c_ = sh(f"am start -n {P}/{G}.{c}"); sonuc(f"dışarıdan açılamıyor: {ad}", "Permission Denial" in c_ or "does not exist" in c_)
 c_ = sh(f"am start-foreground-service -n {P}/{G}.service.DeviceCommunicationService -a {G}.devices.action.disconnect")
 sonuc("saatle konuşan servise komut verilemiyor", "Requires permission" in c_ or "Permission Denial" in c_ or "not exported" in c_)

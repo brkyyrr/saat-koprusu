@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp">
+        <ImageButton android:id="@+id/hatirlatGeri" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/kopru_geri" android:src="@drawable/ic_arrow_back" app:tint="@color/kopru_yazi" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" android:paddingHorizontal="8dp" android:text="@string/kopru_hatirlat" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:textColor="@color/kopru_yazi" />
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="24dp">
+            <com.google.android.material.card.MaterialCardView style="@style/KopruKart">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+                    <TextView style="@style/KopruBaslik" android:accessibilityHeading="true" android:text="@string/kopru_hatirlat_bugun" />
+                    <TextView android:id="@+id/hatirlatBugunBos" style="@style/KopruMetin" android:layout_marginTop="4dp" />
+                    <LinearLayout android:id="@+id/hatirlatBugun" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView style="@style/KopruKart">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+                    <TextView style="@style/KopruBaslik" android:accessibilityHeading="true" android:text="@string/kopru_hatirlat_ilaclar" />
+                    <LinearLayout android:id="@+id/hatirlatIlaclar" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/hatirlatIlacEkle" style="@style/KopruSatir" android:text="@string/kopru_hatirlat_ilac_ekle" app:icon="@drawable/kopru_ilac" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView style="@style/KopruKart">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/hatirlatSu" style="@style/KopruAnahtar" android:text="@string/kopru_hatirlat_su_ac" />
+                    <LinearLayout android:id="@+id/hatirlatSuAyar" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/hatirlatSuBas" style="@style/KopruSatir" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/hatirlatSuBit" style="@style/KopruSatir" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/hatirlatSuAralik" style="@style/KopruSatir" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@+id/hatirlatGecmisKart" style="@style/KopruKart">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+                    <TextView style="@style/KopruBaslik" android:accessibilityHeading="true" android:text="@string/kopru_hatirlat_gecmis" />
+                    <TextView android:id="@+id/hatirlatGecmis" style="@style/KopruMetin" android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.button.MaterialButton android:id="@+id/hatirlatDene" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:minHeight="52dp" android:text="@string/kopru_hatirlat_dene" />
+            <TextView style="@style/KopruMetin" android:layout_marginTop="8dp" android:paddingHorizontal="4dp" android:text="@string/kopru_hatirlat_not" android:textSize="13sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

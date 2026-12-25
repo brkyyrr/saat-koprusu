@@ -9,7 +9,7 @@ import java.util.Locale
  * Tek istisna, kullanıcının adresini yazdığı bir sitenin hatırlatmalarıdır: bkz. [SiteKurallari].
  */
 object KopruKurallari {
-    enum class Kaynak { WHATSAPP, SMS, ARAMA }
+    enum class Kaynak { WHATSAPP, SMS, ARAMA, YOL }
 
     private val PAKETLER: Map<String, Kaynak> = mapOf(
         "com.whatsapp" to Kaynak.WHATSAPP,
@@ -23,6 +23,8 @@ object KopruKurallari {
         "com.android.incallui" to Kaynak.ARAMA,
         "com.xiaomi.incallui" to Kaynak.ARAMA,
         "com.samsung.android.incallui" to Kaynak.ARAMA,
+        // Yalnız süren yol tarifi; baştan kapalıdır, kullanıcı açar
+        "com.google.android.apps.maps" to Kaynak.YOL,
     )
 
     /** Paket izinli değilse null. */

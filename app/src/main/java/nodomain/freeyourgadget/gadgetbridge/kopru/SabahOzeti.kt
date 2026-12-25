@@ -88,7 +88,7 @@ object SabahOzeti {
         val s = Kopru.bagliSaat() ?: return false
         val c = GBApplication.getContext()
         val ozet = Saglik.oku(s)
-        val satirlar = metin(ozet?.uykuDk ?: 0, HavaDurumu.guncel(), s.getBatteryLevel(0), { id, a -> c.getString(id, *a) })
+        val satirlar = metin(ozet?.uykuDk ?: 0, HavaDurumu.guncel(), s.getBatteryLevel(0), { id, a -> c.getString(id, *a) }, ozet?.enerji?.puan ?: 0)
         GBApplication.deviceService(s).onNotification(NotificationSpec().apply {
             type = NotificationType.GENERIC_SMS
             sourceAppId = c.packageName
@@ -99,7 +99,8 @@ object SabahOzeti {
         return true
     }
 
-    fun metin(uykuDk: Int, hava: WeatherSpec?, pil: Int, yazi: (Int, Array<Any>) -> String): String = buildList {
+    fun metin(uykuDk: Int, hava: WeatherSpec?, pil: Int, yazi: (Int, Array<Any>) -> String, enerji: Int = 0): String = buildList {
+        if (enerji > 0) add(yazi(R.string.kopru_sabah_enerji, arrayOf(enerji)))
         if (uykuDk > 0) add(yazi(R.string.kopru_sabah_uyku, arrayOf(uykuDk / 60, uykuDk % 60)))
         if (hava != null) {
             add(yazi(R.string.kopru_sabah_hava, arrayOf(hava.location.orEmpty(), HavaDurumu.celsius(hava.currentTemp), hava.currentCondition.orEmpty(),
