@@ -19,7 +19,7 @@ Saat Köprüsü, Huawei Watch GT 5'i Huawei Health olmadan kullanmanızı sağla
 ## Özellikler
 
 - **Bildirimler:** WhatsApp, SMS ve aramalar saate iletilir. Siz eklemedikçe diğer uygulamaların bildirimleri okunmadan atlanır.
-- **Yol tarifi:** Google Haritalar'daki dönüşler saate iletilir. Bu özellik kapalı olarak gelir.
+- **Yol tarifi:** Google Haritalar'daki dönüşler saatte ok, mesafe ve yol adıyla görünür. Bu özellik kapalı olarak gelir.
 - **İlaç ve su:** Vakti geldiğinde saatinize bildirim gelir, yanıtınız yalnız telefonda kaydedilir.
 - **Enerji puanı:** Uyku, nabız ve hareketten hesaplanan 0-100 arası kaba bir tahmin gösterilir. Tıbbi bir ölçüm değildir.
 - **Site hatırlatmaları:** Adresini yazdığınız bir web uygulamasının görev hatırlatmalarını saatten tamamlayabilir veya erteleyebilirsiniz. Bu özellik kapalı olarak gelir.
@@ -33,7 +33,7 @@ Saat Köprüsü, Huawei Watch GT 5'i Huawei Health olmadan kullanmanızı sağla
 
 ## Saatle kullanılan uygulamalar
 
-Beş küçük uygulama telefonunuzda çalışır; Yol tarifi ile İlaç ve su 1.7 sürümüyle eklenmiştir. Antrenman sayacı ve Bilekten müzik, saatin müzik kartındaki tuşlarla yönetilir. Saatinize bir şey kurulmaz. Kullanımı **[resimli anlatımda](UYGULAMALAR.md)** bulabilirsiniz.
+Beş küçük uygulama telefonunuzda çalışır; 1.8 sürümüyle Yol tarifi saatin yol ekranında okla gösterilir. Antrenman sayacı ve Bilekten müzik, saatin müzik kartındaki tuşlarla yönetilir. Saatinize bir şey kurulmaz. Kullanımı **[resimli anlatımda](UYGULAMALAR.md)** bulabilirsiniz.
 
 <table><tr>
 <td width="50%"><a href="UYGULAMALAR.md#yol-tarifi"><img src="onizleme/uygulama_yol.png" alt="Yol tarifi"></a></td>

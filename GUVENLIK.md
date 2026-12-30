@@ -15,7 +15,7 @@ Mağaza dışından yüklenen ve bildirimlere erişen bir uygulamanın güvenli�
 
 ## Yürütülen testler
 
-Sonuçlar 25 Aralık 2026 tarihli 1.7 sürümüne aittir.
+Sonuçlar 30 Aralık 2026 tarihli 1.8 sürümüne aittir.
 
 | Test | Sonuç | Tekrarlamak için |
 |---|---|---|
@@ -26,7 +26,7 @@ Sonuçlar 25 Aralık 2026 tarihli 1.7 sürümüne aittir.
 | **Sızmış parola ve anahtarlar.** Gitleaks ile bütün geçmiş | Bu projede eklenen kodda yok. Gadgetbridge'den gelen 39 uyarının türü incelendi: ayar adları ve herkese açık protokol sabitleri | Otomatik denetim |
 | **Kod taraması.** Semgrep, 130 kural; saatle iletişim kuran ve bu projede yazılan bölümler | 9 uyarı: 6'sı aşağıda giderildi, 3'ü zararsız | `semgrep scan --config p/java --config p/kotlin` |
 | **Yayımlanan dosyanın kaynağı.** GitHub kodu baştan derler ve imza dışındaki bütün dosyaları karşılaştırır | Tamamı aynı | `python araclar/karsilastir.py` |
-| **Birim testleri.** Kod gizleme, bildirim süzme, site eşleştirme, yol tarifi, ilaç hatırlatması, enerji puanı, hava durumu, saatle kullanılan uygulamalar ve saat protokolü | 317 test, hata yok (3'ü atlandı) | Otomatik denetim |
+| **Birim testleri.** Kod gizleme, bildirim süzme, site eşleştirme, yol tarifi, ilaç hatırlatması, enerji puanı, hava durumu, saatle kullanılan uygulamalar ve saat protokolü | 319 test, hata yok (3'ü atlandı) | Otomatik denetim |
 
 Otomatik denetim her değişiklikte ve her pazartesi, dosya karşılaştırması her yeni sürümde ve her pazartesi çalışır.
 
@@ -53,7 +53,7 @@ Dosyaları yalnız [bu deponun sürümler sayfasından](https://github.com/brkyy
 SHA-256: 9b461af55d555b17f7c6b0ee33fdc2061b048803edf09266341f9bd59ad1689c
 ```
 
-Bilgisayarda doğrulamak için: `apksigner verify --print-certs SaatKoprusu-1.7.apk`. Uygulama kurulduktan sonra Android, farklı imza taşıyan bir dosyayla güncellenmesine izin vermez.
+Bilgisayarda doğrulamak için: `apksigner verify --print-certs SaatKoprusu-1.8.apk`. Uygulama kurulduktan sonra Android, farklı imza taşıyan bir dosyayla güncellenmesine izin vermez.
 
 ## Sınırlar
 

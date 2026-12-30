@@ -35,6 +35,38 @@ class GunlukTest {
     }
 
     @Test
+    fun simgeTaninmazsaYonYazidanBulunur() {
+        val beklenen = mapOf("Sağa dönün\nGazi Cd." to NavigationInfoSpec.ACTION_TURN_RIGHT, "Turn left onto High St" to NavigationInfoSpec.ACTION_TURN_LEFT,
+            "Hafif sağa dönün" to NavigationInfoSpec.ACTION_TURN_RIGHT_SLIGHTLY, "Keskin sola dönün" to NavigationInfoSpec.ACTION_TURN_LEFT_SHARPLY,
+            "U dönüşü yapın" to NavigationInfoSpec.ACTION_UTURN_LEFT, "Düz devam edin" to NavigationInfoSpec.ACTION_CONTINUE, "Keep right" to NavigationInfoSpec.ACTION_KEEP_RIGHT,
+            "Sol Sokak" to -1, "Sağlık Cd." to -1, "Wright Turner Rd" to -1, "" to -1)
+        for ((y, e) in beklenen) assertEquals(y, e, YolKurallari.yazidanEylem(y))
+        val t = YolKurallari.Takip()
+        fun y(m: Int, s: String, e: Int) = YolKurallari.Yol(m, "$m m", s, e, null, null)
+        assertTrue(t.gonderilsin(y(400, "A", 5), 0)); assertFalse(t.yakin); assertEquals(5, t.eylem)
+        assertFalse(t.gonderilsin(y(300, "A", -1), 10_000)); assertEquals(5, t.eylem)
+        assertTrue(t.gonderilsin(y(50, "A", -1), 35_000)); assertTrue(t.yakin)
+        // Yeni yolda eski yön gösterilmez
+        assertTrue(t.gonderilsin(y(500, "B", -1), 40_000)); assertFalse(t.yakin); assertEquals(-1, t.eylem)
+    }
+
+    /** Haritalar 26.50'nin Android 16'daki bildirimi: metin alanı boş, bütün cümle başlıkta */
+    @Test
+    fun android16BildirimiCozulur() {
+        val b = YolKurallari.coz("Çınar Sk. yönünde ilerleyin", null, "Varış: ÖS 10:15", -1, "", 12400)!!
+        assertNull(b.mesafe); assertEquals("", b.mesafeYazi); assertEquals("Çınar Sk. yönünde ilerleyin", b.talimat); assertEquals("10:15", b.varis)
+        assertTrue(b.kalan!!.matches(Regex("12[.,]4 km")))
+        assertEquals(NavigationInfoSpec.ACTION_CONTINUE, YolKurallari.yazidanEylem(b.talimat))
+        val k = YolKurallari.coz("Gazi Cd. yönünde sağa dönün", null, "Varış: 11:42", -1, "250 m", 900)!!
+        assertEquals(250, k.mesafe); assertEquals("900 m", k.kalan); assertEquals(NavigationInfoSpec.ACTION_TURN_RIGHT, YolKurallari.yazidanEylem(k.talimat))
+        // Cümledeki mesafe değişince saat yeniden titremez
+        val t = YolKurallari.Takip()
+        fun c(s: String) = YolKurallari.coz(s, null, "Varış: 11:42", -1)!!
+        assertEquals("sağa dönün", c("250 m sonra sağa dönün").talimat); assertEquals("Turn left", c("Turn left in 500 ft").talimat)
+        assertTrue(t.gonderilsin(c("Gazi Cd. için 400 m sonra sağa dönün"), 0)); assertFalse(t.gonderilsin(c("Gazi Cd. için 390 m sonra sağa dönün"), 1000))
+    }
+
+    @Test
     fun yolTarifiOlmayanHaritalarBildirimiCozulmez() {
         assertNull(yol("Ayşe konumunu paylaştı", "Canlı konumu gör", null))
         assertNull(yol("Kafe nasıldı?", "Yorum yaz", "Haritalar"))

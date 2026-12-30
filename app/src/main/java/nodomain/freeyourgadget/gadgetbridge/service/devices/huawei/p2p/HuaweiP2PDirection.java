@@ -2,6 +2,7 @@ package nodomain.freeyourgadget.gadgetbridge.service.devices.huawei.p2p;
 
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -40,6 +41,47 @@ public class HuaweiP2PDirection extends HuaweiBaseP2PService {
     public final int SEND_COUNT_BEFORE_END = 10;
 
     private final AtomicInteger currCount = new AtomicInteger(0);
+
+    // The ping starts the app on the watch. It rejects commands (206) until it is ready, so the start is retried.
+    // If it never gets ready it is reported as unavailable and notifications are used instead.
+    private static final int MAX_START_ATTEMPTS = 8;
+    private static final int MAX_FAILED_STARTS = 3;
+    private static final long RETRY_DELAY = 1500;
+    private static final long START_TIMEOUT = 20000;
+    private final AtomicInteger startAttempts = new AtomicInteger(0);
+    private final AtomicInteger failedStarts = new AtomicInteger(0);
+    private volatile long startTime = 0;
+    private final Runnable startCallback = this::startNavigation;
+
+    private void retryStart() {
+        if (!isInProgress.get() || isStarted.get()) {
+            return;
+        }
+        if (startAttempts.incrementAndGet() < MAX_START_ATTEMPTS) {
+            handler.removeCallbacks(startCallback);
+            handler.postDelayed(startCallback, RETRY_DELAY);
+        } else {
+            startFailed();
+        }
+    }
+
+    private void startFailed() {
+        handler.removeCallbacks(startCallback);
+        isInProgress.set(false);
+        LOG.error("Navigation could not be started on the watch");
+        if (failedStarts.incrementAndGet() >= MAX_FAILED_STARTS) {
+            manager.getSupportProvider().getDeviceState().setNavigationAvailability(false);
+        }
+    }
+
+    public void finish() {
+        handler.removeCallbacks(startCallback);
+        handler.removeCallbacks(updateCallback);
+        if (isInProgress.get()) {
+            endNavigation();
+        }
+        clearNavigationState();
+    }
 
 
     public HuaweiP2PDirection(HuaweiP2PManager manager) {
@@ -114,6 +156,14 @@ public class HuaweiP2PDirection extends HuaweiBaseP2PService {
     }
 
     private void checkAvailability() {
+        failedStarts.set(0);
+        if (!manager.getSupportProvider().getDeviceState().supportsP2PGetAppVersion()) {
+            sendPing((code, data) -> {
+                LOG.info("HuaweiP2PDirection ping: {}", code);
+                manager.getSupportProvider().getDeviceState().setNavigationAvailability(code == 0xca || code == 0xc9);
+            });
+            return;
+        }
         // NOTE: Get version command may not be supported by some old devices.
         // app availability can be checked by querying app list from the watch (service 0x2a).
         sendGetVersion((version, data) -> {
@@ -124,18 +174,24 @@ public class HuaweiP2PDirection extends HuaweiBaseP2PService {
 
     public void startNavigation() {
         sendPing((code, data) -> {
+            LOG.info("Navigation ping: {}", code & 0xff);
             if (code != 0xca && code != 0xc9) {
-                LOG.error("Invalid ping response");
-                isInProgress.set(false);
+                retryStart();
                 return;
             }
             sendCommand("start navigation".getBytes(), (code3, data3) -> {
-                if (code3 != 0xcf) {
-                    LOG.error("Error start navigation");
-                    isInProgress.set(false);
+                LOG.info("Navigation start: {}", code3 & 0xff);
+                if ((code3 & 0xff) != 0xcf) {
+                    retryStart();
                     return;
                 }
-                isStarted.set(true);
+                if (!isInProgress.get() || isStarted.getAndSet(true)) {
+                    return;
+                }
+                failedStarts.set(0);
+                handler.removeCallbacks(startCallback);
+                handler.removeCallbacks(updateCallback);
+                handler.postDelayed(updateCallback, 300);
             });
         });
     }
@@ -150,7 +206,10 @@ public class HuaweiP2PDirection extends HuaweiBaseP2PService {
 
     public void sendInstruction(String dt) {
         sendCommand(dt.getBytes(), (code2, data2) -> {
-            if (code2 != (byte) 0xcf) {
+            if ((code2 & 0xff) != 0xcf) {
+                LOG.warn("Navigation instruction rejected: {}", code2 & 0xff);
+                // The app was closed or restarted; the next update starts it again
+                isStarted.set(false);
                 isInProgress.set(false);
             }
         });
@@ -193,10 +252,16 @@ public class HuaweiP2PDirection extends HuaweiBaseP2PService {
 
         lastInstruction.set(dt);
 
+        if (isInProgress.get() && !isStarted.get() && SystemClock.elapsedRealtime() - startTime > START_TIMEOUT) {
+            startFailed();
+        }
+
         if (!isInProgress.get()) {
             isInProgress.set(true);
+            isStarted.set(false);
+            startTime = SystemClock.elapsedRealtime();
+            startAttempts.set(0);
             startNavigation();
-            handler.postDelayed(updateCallback, 1000);
         } else {
             if (isStarted.get()) {
                 handler.postDelayed(updateCallback, 100);

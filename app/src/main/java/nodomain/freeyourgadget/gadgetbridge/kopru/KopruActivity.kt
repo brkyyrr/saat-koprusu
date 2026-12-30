@@ -128,7 +128,7 @@ class KopruActivity : AppCompatActivity() {
         anahtar(b.kopruEkran, Kopru.AYAR_EKRAN_ACIKKEN, false)
         anahtar(b.kopruSessiz, Kopru.AYAR_RAHATSIZ_ETME, true)
         anahtar(b.kopruMuzik, Kopru.AYAR_MUZIK, false)
-        anahtar(b.kopruYol, Kopru.AYAR_YOL, false) { if (!b.kopruYol.isChecked) YolTarifi.bitti() }
+        anahtar(b.kopruYol, Kopru.AYAR_YOL, false) { if (!b.kopruYol.isChecked) YolTarifi.bitti(); yenile() }
         b.kopruYolDene.setOnClickListener { bagliyken { YolTarifi.ornek(this); Toast.makeText(this, R.string.kopru_deneme_gitti, Toast.LENGTH_SHORT).show() } }
         anahtar(b.kopruHava, Kopru.AYAR_HAVA, true) { HavaDurumu.yenile(zorla = true) { runOnUiThread { havaYenile() } }; havaYenile() }
         anahtar(b.kopruSabah, Kopru.AYAR_SABAH, true) { SabahOzeti.kur(this) }
@@ -277,6 +277,8 @@ class KopruActivity : AppCompatActivity() {
         b.kopruSabahSaatAlt.text = SabahOzeti.saat().format(saatBicimi)
         etkin(b.kopruSabahSaat, b.kopruSabah.isChecked)
         for (d in listOf(b.kopruDeneme, b.kopruKadran, b.kopruAlarm, b.kopruKisiler, b.kopruSabahDene, b.kopruCevaplar, b.kopruYolDene)) etkin(d, hazir)
+        b.kopruYolEkran.isVisible = hazir && b.kopruYol.isChecked
+        if (s != null) b.kopruYolEkran.setText(if (YolTarifi.ekranVar(s)) R.string.kopru_yol_ekran_var else R.string.kopru_yol_ekran_yok)
         pilUyarisi(s)
         b.kopruCevaplarAlt.text = s?.let { Kopru.hazirCevaplar(it).joinToString(" · ") }.orEmpty()
 

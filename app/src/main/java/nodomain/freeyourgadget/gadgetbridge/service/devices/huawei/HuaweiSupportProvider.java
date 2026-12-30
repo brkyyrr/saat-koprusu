@@ -3311,6 +3311,10 @@ public class HuaweiSupportProvider {
         LOG.info("navigation: {}", navigationInfoSpec);
         HuaweiP2PDirection nav = HuaweiP2PDirection.getRegisteredInstance(huaweiP2PManager);
         if (nav != null) {
+            if (navigationInfoSpec.getNextAction() == NavigationInfoSpec.ACTION_FINISH) {
+                nav.finish();
+                return;
+            }
             nav.updateInstruction(navigationInfoSpec.getDistanceToTurn(), HuaweiP2PDirection.actionToIconId(navigationInfoSpec.getNextAction()), navigationInfoSpec.getInstruction());
         }
     }

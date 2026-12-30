@@ -19,7 +19,7 @@ Saat Köprüsü ("Watch Bridge") is a free Android app for using the Huawei Watc
 ## Features
 
 - **Notifications:** WhatsApp, texts and calls go to the watch. Unless you add them, other apps' notifications are skipped without being read.
-- **Directions:** turns from Google Maps go to the watch. Off by default.
+- **Directions:** turns from Google Maps appear on the watch with an arrow, the distance and the road name. Off by default.
 - **Medicine and water:** the watch is notified when it is time, and your reply is recorded on the phone only.
 - **Energy score:** a rough 0-100 estimate from sleep, heart rate and movement. Not a medical measurement.
 - **Site reminders:** complete or snooze task reminders from a web app whose address you enter. Off by default.
@@ -33,7 +33,7 @@ Saat Köprüsü ("Watch Bridge") is a free Android app for using the Huawei Watc
 
 ## Apps you use with the watch
 
-Five small apps run on your phone; Directions and Medicine and water are new in version 1.7. Workout timer and Wrist music are controlled with the buttons on the watch's music card. Nothing is installed on the watch. See the **[illustrated guide](APPS.md)**.
+Five small apps run on your phone; since version 1.8, Directions uses the watch's own navigation screen with arrows. Workout timer and Wrist music are controlled with the buttons on the watch's music card. Nothing is installed on the watch. See the **[illustrated guide](APPS.md)**.
 
 <table><tr>
 <td width="50%"><a href="APPS.md#directions"><img src="onizleme/uygulama_yol_en.png" alt="Directions"></a></td>

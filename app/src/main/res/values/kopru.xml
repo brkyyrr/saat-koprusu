@@ -305,7 +305,9 @@
     <string name="kopru_muzik_bt">Turn on Bluetooth on your phone first.</string>
     <string name="kopru_muzik_kullanim">⏮ ⏭ change the scene, ⏯ plays and stops. Tilt the phone for higher or lower notes, shake it for more notes.</string>
     <string name="kopru_yol">Directions</string>
-    <string name="kopru_yol_kart">When you start navigation in Google Maps, each turn is sent to the watch and it vibrates. No other Maps notification is sent.</string>
+    <string name="kopru_yol_kart">When you start navigation in Google Maps, turns appear on the watch with an arrow, and it vibrates near each turn. No other Maps notification is sent.</string>
+    <string name="kopru_yol_ekran_var">Petal Maps is on your watch: its navigation screen is used along the way.</string>
+    <string name="kopru_yol_ekran_yok">Petal Maps was not found on your watch: each turn arrives as a notification with an arrow.</string>
     <string name="kopru_yol_dene">Try on the watch</string>
     <string name="kopru_yol_ornek">Main Street</string>
     <string name="kopru_yol_varis">Arrival</string>

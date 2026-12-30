@@ -205,7 +205,9 @@
     <string name="kopru_muzik_bt">Önce telefonun Bluetooth\'unu aç.</string>
     <string name="kopru_muzik_kullanim">⏮ ⏭ sahneyi değiştirir, ⏯ çalar ve durdurur. Telefonu eğince notalar tizleşir ya da pesleşir, sallayınca sıklaşır.</string>
     <string name="kopru_yol">Yol tarifi</string>
-    <string name="kopru_yol_kart">Google Haritalar\'da yol tarifi başlatınca her dönüş saate gelir ve saat titrer. Haritalar\'ın diğer bildirimleri gitmez.</string>
+    <string name="kopru_yol_kart">Google Haritalar\'da yol tarifi başlatınca dönüşler saatte okla görünür, dönüşe yaklaşınca saat titrer. Haritalar\'ın diğer bildirimleri gitmez.</string>
+    <string name="kopru_yol_ekran_var">Saatinde Petal Haritalar var: yol boyunca onun yol ekranı kullanılır.</string>
+    <string name="kopru_yol_ekran_yok">Saatinde Petal Haritalar bulunamadı: her dönüş oklu bildirim olarak gelir.</string>
     <string name="kopru_yol_dene">Saatte dene</string>
     <string name="kopru_yol_ornek">Atatürk Bulvarı</string>
     <string name="kopru_yol_varis">Varış</string>

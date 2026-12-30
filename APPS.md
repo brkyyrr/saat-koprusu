@@ -6,7 +6,7 @@ The **Apps** tab in Saat Köprüsü has five small apps made for the Huawei Watc
 
 | App | What it does |
 |---|---|
-| [Directions](#directions) | Sends the turns from Google Maps to the watch |
+| [Directions](#directions) | Shows the turns from Google Maps on the watch with arrows |
 | [Medicine and water](#medicine-and-water) | Notifies the watch when it is time and records your reply on the phone |
 | [Site reminders](#site-reminders) | Sends task reminders from a web app to the watch, and lets you complete or snooze them there |
 | [Workout timer](#workout-timer) | Times your sets and rests, and notifies the watch when each one ends |
@@ -33,19 +33,21 @@ While the app is open, these three buttons control the app and not the music on 
 
 ![Directions: turns from Google Maps arrive on the watch](onizleme/uygulama_yol_en.png)
 
-When you start navigation in Google Maps, its turns reach your watch as notifications.
+When you start navigation in Google Maps, its turns appear on the navigation screen of the watch's Petal Maps app: a direction arrow, the distance to the turn and the road name.
 
-1. On the **Apps** tab, turn on **Directions**. **Try on the watch** sends a sample turn.
+1. On the **Apps** tab, turn on **Directions**. **Try on the watch** plays a sample trip of about 45 seconds.
 2. Start navigation in Google Maps.
-3. Each turn is sent at most twice: when it becomes the next turn, and shortly before you reach it.
+3. The navigation screen opens on the watch by itself and updates as you move. The watch vibrates shortly before each turn.
 
-The notification shows the distance to the turn, the road, the arrival time and the distance left. The direction is added when it can be recognized from the Maps icon.
+The direction is recognized from the Maps icon or text. If it cannot be recognized, a straight arrow is shown. Watches without a navigation screen receive the turns as notifications.
 
 **Good to know**
 
 - The feature is off by default. When on, only active navigation is sent; other Maps notifications, such as location sharing and suggestions, are not.
 - The app does not read your location. It uses the notification Maps shows on your phone.
-- No map is shown on the watch.
+- No map is shown on the watch. The Google Maps picture cannot be sent to it.
+- The watch does not speak the turns. It keeps its audio connection open only during phone calls. You can listen to voice guidance on your phone or earphones.
+- While the navigation screen opens, a message asking you to install Petal Maps or check the connection may appear briefly. You do not need Petal Maps on your phone.
 - If Google changes the format of the notification, the feature may need an update.
 - Do not look at the watch while driving. Treat the vibration as a hint and rely on voice guidance.
 
@@ -155,8 +157,9 @@ The music is not a recording. Your phone creates it as you listen:
 | Text and buttons on the music card | Tested on a Watch GT 5, works |
 | Workout timer and music creation | Tested on a phone, works |
 | Selecting the reminder and pressing its button | Tested on a phone and with a locked screen, works |
-| Directions, Medicine and water: sample notification on the watch | Tested on a Watch GT 5, works |
-| Directions rules | Tested with sample notifications in Turkish and English. Not yet tested on a real trip |
+| Directions: arrows and vibration on the sample trip | Tested on a Watch GT 5, works |
+| Directions rules | Tested with sample notifications in Turkish and English and one real Maps notification on Android 16. Not yet tested on a complete real trip |
+| Medicine and water: sample notification on the watch | Tested on a Watch GT 5, works |
 | Medicine and water: alarm, phone notification, buttons and history | Tested on a phone, works |
 | Energy score | The calculation was tested with sample values. How well it fits a person was not measured |
 | Replying **Taken**, **Drank**, **Done** or **Snooze** from the watch | Not yet tested on a Watch GT 5 |

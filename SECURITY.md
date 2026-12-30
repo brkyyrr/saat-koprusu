@@ -15,7 +15,7 @@ It is reasonable to question the security of an app that reads notifications and
 
 ## Tests
 
-Results are for version 1.7, 25 December 2026.
+Results are for version 1.8, 30 December 2026.
 
 | Test | Result | How to repeat |
 |---|---|---|
@@ -26,7 +26,7 @@ Results are for version 1.7, 25 December 2026.
 | **Leaked passwords and keys.** Gitleaks over the whole history | None in the code added by this project. The 39 warnings inherited from Gadgetbridge were reviewed by type: setting names and public protocol constants | Automatic checks |
 | **Code scan.** Semgrep, 130 rules, on the parts that talk to the watch and the parts written for this project | 9 warnings: 6 fixed below, 3 harmless | `semgrep scan --config p/java --config p/kotlin` |
 | **Does the published file come from this code?** GitHub builds the code from scratch and compares every file except the signature | All identical | `python araclar/karsilastir.py` |
-| **Unit tests.** Code hiding, notification filtering, site matching, directions, medicine reminders, energy score, weather, the watch apps and the watch protocol | 317 tests, no failures (3 skipped) | Automatic checks |
+| **Unit tests.** Code hiding, notification filtering, site matching, directions, medicine reminders, energy score, weather, the watch apps and the watch protocol | 319 tests, no failures (3 skipped) | Automatic checks |
 
 The automatic checks run on every change and every Monday. The file comparison runs on every new release and every Monday.
 
@@ -53,7 +53,7 @@ Only download from [this repository's releases page](https://github.com/brkyyrr/
 SHA-256: 9b461af55d555b17f7c6b0ee33fdc2061b048803edf09266341f9bd59ad1689c
 ```
 
-To check on a computer: `apksigner verify --print-certs SaatKoprusu-1.7.apk`. Once installed, Android will not let a file with a different signature update the app.
+To check on a computer: `apksigner verify --print-certs SaatKoprusu-1.8.apk`. Once installed, Android will not let a file with a different signature update the app.
 
 ## Limitations
 

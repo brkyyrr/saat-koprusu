@@ -6,7 +6,7 @@ Saat Köprüsü'nün **Uygulamalar** sekmesinde, Huawei Watch GT 5 ile birlikte 
 
 | Uygulama | Ne yapar |
 |---|---|
-| [Yol tarifi](#yol-tarifi) | Google Haritalar'daki dönüşleri saate iletir |
+| [Yol tarifi](#yol-tarifi) | Google Haritalar'daki dönüşleri saatte okla gösterir |
 | [İlaç ve su](#ilaç-ve-su) | Vakti geldiğinde saate bildirim gönderir, yanıtınızı telefonda kaydeder |
 | [Site hatırlatmaları](#site-hatırlatmaları) | Defter gibi bir web uygulamasının görev hatırlatmalarını saate iletir; görevi saatten tamamlamanızı veya ertelemenizi sağlar |
 | [Antrenman sayacı](#antrenman-sayacı) | Set ve dinlenme sürelerini sayar, süre bitince saatinize bildirim gönderir |
@@ -33,19 +33,21 @@ Uygulama açıkken bu üç tuş, telefonunuzda çalan müziği değil uygulamay�
 
 ![Yol tarifi: Google Haritalar'daki dönüşler saate gelir](onizleme/uygulama_yol.png)
 
-Google Haritalar'da başlattığınız yol tarifinin dönüşleri saatinize bildirim olarak gelir.
+Google Haritalar'da başlattığınız yol tarifinin dönüşleri, saatin Petal Haritalar uygulamasının yol ekranında görünür: yön oku, dönüşe kalan mesafe ve yolun adı.
 
-1. **Uygulamalar** sekmesinde **Yol tarifi** seçeneğini açın. **Saatte dene** düğmesi saate örnek bir dönüş gönderir.
+1. **Uygulamalar** sekmesinde **Yol tarifi** seçeneğini açın. **Saatte dene** düğmesi saatte yaklaşık 45 saniyelik örnek bir yolculuk oynatır.
 2. Google Haritalar'da yol tarifini başlatın.
-3. Her dönüş saatinize en çok iki kez gelir: dönüş belli olduğunda ve dönüşe az kaldığında.
+3. Saatte yol ekranı kendiliğinden açılır ve siz ilerledikçe yenilenir. Dönüşe az kalınca saat titrer.
 
-Bildirimde dönüşe kalan mesafe, yolun adı, varış saati ve kalan yol yazar. Yön, Haritalar'ın simgesinden tanınabildiğinde eklenir.
+Yön, Haritalar'ın simgesinden veya yazısından tanınır. Tanınamazsa düz ok gösterilir. Yol ekranını desteklemeyen saatlere dönüşler bildirim olarak gider.
 
 **Bilmeniz gerekenler**
 
 - Özellik kapalı olarak gelir. Açıldığında yalnız süren yol tarifi iletilir; konum paylaşımı ve öneri gibi diğer Haritalar bildirimleri iletilmez.
 - Uygulama konumunuza erişmez. Bilgiyi, Haritalar'ın telefonda gösterdiği bildirimden alır.
-- Saatte harita görüntülenmez.
+- Saatte harita görüntülenmez. Haritalar'ın harita görüntüsü saate aktarılamaz.
+- Saat dönüşleri sesli okumaz. Saat, ses bağlantısını yalnız telefon görüşmesi sırasında açık tutar. Sesli yönlendirmeyi telefonunuzdan veya kulaklığınızdan dinleyebilirsiniz.
+- Yol ekranı açılırken kısa süre Petal Haritalar'ı kurmanızı veya bağlantıyı denetlemenizi isteyen bir yazı görünebilir. Telefonunuza Petal Haritalar kurmanız gerekmez.
 - Google, bildirimin biçimini değiştirirse özellik güncelleme gerektirebilir.
 - Araç kullanırken saate bakmayın; titreşimi uyarı olarak, sesli yönlendirmeyi asıl kaynak olarak kullanın.
 
@@ -155,8 +157,9 @@ Müzik, hazır bir kayıt çalmak yerine telefonunuzda anlık olarak üretilir:
 | Müzik kartındaki yazı ve tuşlar | Watch GT 5 üzerinde denendi, çalışıyor |
 | Antrenman sayacı ve müzik üretimi | Telefonda denendi, çalışıyor |
 | Hatırlatmanın seçilmesi ve bildirimdeki düğmeye basılması | Telefonda ve kilitli ekranda denendi, çalışıyor |
-| Yol tarifi ve İlaç ve su: örnek bildirimin saatte görünmesi | Watch GT 5 üzerinde denendi, çalışıyor |
-| Yol tarifi kuralları | Türkçe ve İngilizce örnek bildirimlerle denendi. Gerçek bir yolculukta henüz denenmedi |
+| Yol tarifi: örnek yolculukta oklar ve titreşim | Watch GT 5 üzerinde denendi, çalışıyor |
+| Yol tarifi kuralları | Türkçe ve İngilizce örnek bildirimlerle ve Android 16'daki gerçek bir Haritalar bildirimiyle denendi. Baştan sona gerçek bir yolculukta henüz denenmedi |
+| İlaç ve su: örnek bildirimin saatte görünmesi | Watch GT 5 üzerinde denendi, çalışıyor |
 | İlaç ve su: alarm, telefon bildirimi, düğmeler ve kayıt | Telefonda denendi, çalışıyor |
 | Enerji puanı | Hesap, örnek değerlerle denendi. Sonucun kişiye uygunluğu ölçülmedi |
 | Saatten **Aldım**, **İçtim**, **Bitti** veya **Ertele** yanıtı | Watch GT 5 üzerinde henüz denenmedi |
