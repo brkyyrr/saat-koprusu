@@ -1,6 +1,9 @@
 package nodomain.freeyourgadget.gadgetbridge.service.devices.huawei.p2p;
 
+import android.content.Intent;
 import android.widget.Toast;
+
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,6 +64,7 @@ public class HuaweiP2PFitnessData extends HuaweiBaseP2PService {
             LOG.info("HuaweiP2PFitness send init data reply code: {}", code);
             if((byte) code != (byte) 0xcf) {
                 cleanupUpload();
+                manager.getSupportProvider().handleGBDeviceEvent(new GBDeviceEventDisplayMessage(manager.getSupportProvider().getContext().getString(R.string.kopru_rota_hata), Toast.LENGTH_LONG, GB.ERROR));
             }
         });
     }
@@ -110,6 +114,10 @@ public class HuaweiP2PFitnessData extends HuaweiBaseP2PService {
                 manager.getSupportProvider().getUploadManager().unsetDeviceBusy();
                 manager.getSupportProvider().onUploadProgress(R.string.updatefirmwareoperation_update_complete, 100, false);
                 cleanupUpload();
+                final android.content.Context baglam = manager.getSupportProvider().getContext();
+                final LocalBroadcastManager yayin = LocalBroadcastManager.getInstance(baglam);
+                yayin.sendBroadcast(new Intent(GB.ACTION_SET_FINISHED));
+                yayin.sendBroadcast(new Intent(GB.ACTION_SET_INFO_TEXT).putExtra(GB.DISPLAY_MESSAGE_MESSAGE, baglam.getString(R.string.kopru_rota_gitti)));
             }
 
             @Override

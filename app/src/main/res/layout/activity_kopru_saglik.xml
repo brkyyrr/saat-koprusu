@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp">
+        <ImageButton android:id="@+id/saglikGeri" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/kopru_geri" android:src="@drawable/ic_arrow_back" app:tint="@color/kopru_yazi" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" android:paddingHorizontal="8dp" android:text="@string/kopru_saglik_uyku" android:textAppearance="@style/TextAppearance.Material3.TitleLarge" android:textColor="@color/kopru_yazi" />
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:id="@+id/saglikKaydir" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="24dp">
+            <TextView android:id="@+id/saglikBagla" style="@style/KopruMetin" android:paddingHorizontal="4dp" android:text="@string/kopru_saglik_bagla" android:visibility="gone" />
+            <com.google.android.material.card.MaterialCardView style="@style/KopruKart">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+                    <TextView style="@style/KopruBaslik" android:accessibilityHeading="true" android:text="@string/kopru_hafta" />
+                    <TextView android:id="@+id/saglikHaftaMetin" style="@style/KopruMetin" android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
+                    <nodomain.freeyourgadget.gadgetbridge.kopru.GrafikGorunumu android:id="@+id/saglikHaftaGrafik" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:visibility="gone" />
+                    <TextView android:id="@+id/saglikHaftaAlt" style="@style/KopruMetin" android:layout_marginTop="4dp" android:text="@string/kopru_hafta_alt" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/saglikHafta" style="@style/KopruAnahtar" android:text="@string/kopru_hafta_gonder" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/saglikHaftaDene" style="@style/KopruSatir" android:text="@string/kopru_hafta_dene" app:icon="@drawable/ic_bar_chart" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView style="@style/KopruKart">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+                    <TextView style="@style/KopruBaslik" android:accessibilityHeading="true" android:text="@string/kopru_stres" />
+                    <TextView android:id="@+id/saglikStresMetin" style="@style/KopruMetin" android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
+                    <nodomain.freeyourgadget.gadgetbridge.kopru.GrafikGorunumu android:id="@+id/saglikStresGrafik" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:visibility="gone" />
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/saglikStres" style="@style/KopruAnahtar" android:text="@string/kopru_stres_ac" />
+                    <TextView style="@style/KopruMetin" android:layout_marginTop="4dp" android:text="@string/kopru_stres_alt" android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView style="@style/KopruKart">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+                    <TextView style="@style/KopruBaslik" android:accessibilityHeading="true" android:text="@string/kopru_oksijen" />
+                    <TextView android:id="@+id/saglikOksijenMetin" style="@style/KopruMetin" android:layout_marginTop="4dp" android:lineSpacingExtra="4dp" />
+                    <nodomain.freeyourgadget.gadgetbridge.kopru.GrafikGorunumu android:id="@+id/saglikOksijenGrafik" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:visibility="gone" />
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/saglikOksijen" style="@style/KopruAnahtar" android:text="@string/kopru_oksijen_ac" />
+                    <TextView style="@style/KopruMetin" android:layout_marginTop="4dp" android:text="@string/kopru_oksijen_alt" android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView style="@style/KopruKart">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+                    <TextView style="@style/KopruBaslik" android:accessibilityHeading="true" android:text="@string/kopru_uyari" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/saglikYuksek" style="@style/KopruSatir" app:icon="@drawable/ic_pulse_alert" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/saglikDusuk" style="@style/KopruSatir" app:icon="@drawable/ic_pulse_alert" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/saglikOksijenAz" style="@style/KopruSatir" app:icon="@drawable/ic_spo2" />
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/saglikOturma" style="@style/KopruAnahtar" android:text="@string/kopru_uyari_oturma" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/saglikOturmaSure" style="@style/KopruSatir" app:icon="@drawable/ic_chair" />
+                    <TextView style="@style/KopruMetin" android:layout_marginTop="4dp" android:text="@string/kopru_uyari_not" android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <TextView android:id="@+id/saglikYok" style="@style/KopruMetin" android:layout_marginTop="12dp" android:paddingHorizontal="4dp" android:textSize="13sp" android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

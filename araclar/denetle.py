@@ -9,7 +9,7 @@ A = "android.permission."
 IZINLI = {A + x for x in """BLUETOOTH BLUETOOTH_SCAN BLUETOOTH_CONNECT WAKE_LOCK REQUEST_IGNORE_BATTERY_OPTIMIZATIONS RECEIVE_BOOT_COMPLETED
 FOREGROUND_SERVICE FOREGROUND_SERVICE_CONNECTED_DEVICE FOREGROUND_SERVICE_DATA_SYNC FOREGROUND_SERVICE_SPECIAL_USE
 REQUEST_COMPANION_RUN_IN_BACKGROUND REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE VIBRATE POST_NOTIFICATIONS
-ACCESS_NETWORK_STATE""".split()}   # ACCESS_NETWORK_STATE: WorkManager; baglanti var mi diye bakar, internete cikamaz
+ACCESS_NETWORK_STATE READ_CALENDAR""".split()}   # ACCESS_NETWORK_STATE: WorkManager; baglanti var mi diye bakar, internete cikamaz. READ_CALENDAR: yalniz okur, kullanici acarsa sorulur
 P = "nodomain.freeyourgadget.gadgetbridge."
 # Disari acik olabilen parcalar ve neden sorun olmadiklari
 ACIK = {P + "kopru.KopruActivity": "simge", P + "service.GBCompanionDeviceService": "yalniz sistem baglanir",

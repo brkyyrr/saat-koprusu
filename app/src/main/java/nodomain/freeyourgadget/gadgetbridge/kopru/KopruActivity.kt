@@ -37,6 +37,7 @@ import com.google.android.material.timepicker.TimeFormat
 import nodomain.freeyourgadget.gadgetbridge.BuildConfig
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
+import nodomain.freeyourgadget.gadgetbridge.activities.BackupRestoreProgressActivity
 import nodomain.freeyourgadget.gadgetbridge.activities.ConfigureAlarms
 import nodomain.freeyourgadget.gadgetbridge.activities.ConfigureContacts
 import nodomain.freeyourgadget.gadgetbridge.activities.ControlCenterv2
@@ -49,6 +50,7 @@ import nodomain.freeyourgadget.gadgetbridge.databinding.ActivityKopruBinding
 import nodomain.freeyourgadget.gadgetbridge.databinding.ItemKopruAdimBinding
 import nodomain.freeyourgadget.gadgetbridge.databinding.ItemKopruGunBinding
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceManager
+import nodomain.freeyourgadget.gadgetbridge.devices.huawei.HuaweiDeviceStateManager
 import nodomain.freeyourgadget.gadgetbridge.externalevents.NotificationListener
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityUser
@@ -88,6 +90,22 @@ class KopruActivity : AppCompatActivity() {
                 Intent(this, FileInstallerActivity::class.java).setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             )
         }
+    }
+
+    private val takvimIzni = registerForActivityResult(ActivityResultContracts.RequestPermission()) { verildi ->
+        if (verildi) takvimYaz(true)
+        else if (!ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_CALENDAR)) uygulamaBilgisi()
+        yenile()
+    }
+
+    private val yedekAl = registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri: Uri? -> if (uri != null) yedekEkrani(uri, "export") }
+
+    private val yedekDon = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri != null) MaterialAlertDialogBuilder(this).setTitle(R.string.kopru_yedek_don).setMessage(R.string.kopru_yedek_uyari)
+            .setPositiveButton(R.string.kopru_yedek_devam) { _, _ ->
+                GBApplication.deviceService().disconnect()
+                yedekEkrani(uri, "import")
+            }.setNegativeButton(R.string.kopru_vazgec, null).show()
     }
 
     private val kadranSerit = KadranListesi(104) { startActivity(Intent(this, KadranlarActivity::class.java).putExtra(KadranlarActivity.ACILACAK, it.id)) }
@@ -146,6 +164,17 @@ class KopruActivity : AppCompatActivity() {
         b.kopruUygulamaHatirlat.setOnClickListener { startActivity(Intent(this, HatirlatmaActivity::class.java)) }
         b.kopruUygulamaAntrenman.setOnClickListener { startActivity(Intent(this, AntrenmanActivity::class.java)) }
         b.kopruUygulamaMuzik.setOnClickListener { startActivity(Intent(this, BilekMuzikActivity::class.java)) }
+
+        b.kopruSaglikUyku.setOnClickListener { startActivity(Intent(this, SaglikActivity::class.java)) }
+        // Rota da kadran gibi aynı kurulum ekranından gider
+        b.kopruRota.setOnClickListener {
+            bagliyken {
+                if (HuaweiDeviceStateManager.get(saat()!!).supportsRouteUpload()) kadranSec.launch(arrayOf("*/*"))
+                else Toast.makeText(this, R.string.kopru_rota_yok, Toast.LENGTH_LONG).show()
+            }
+        }
+        b.kopruYedekAl.setOnClickListener { yedekAl.launch("saat-koprusu-${LocalDate.now()}.zip") }
+        b.kopruYedekDon.setOnClickListener { yedekDon.launch(arrayOf("application/zip", "application/octet-stream")) }
 
         b.kopruDeneme.setOnClickListener { denemeGonder() }
         b.kopruKadran.setOnClickListener { bagliyken { kadranSec.launch(arrayOf("*/*")) } }
@@ -276,10 +305,11 @@ class KopruActivity : AppCompatActivity() {
         for (d in listOf(b.kopruSaglik, b.kopruSaatAyar)) etkin(d, s != null)
         b.kopruSabahSaatAlt.text = SabahOzeti.saat().format(saatBicimi)
         etkin(b.kopruSabahSaat, b.kopruSabah.isChecked)
-        for (d in listOf(b.kopruDeneme, b.kopruKadran, b.kopruAlarm, b.kopruKisiler, b.kopruSabahDene, b.kopruCevaplar, b.kopruYolDene)) etkin(d, hazir)
+        for (d in listOf(b.kopruDeneme, b.kopruKadran, b.kopruAlarm, b.kopruKisiler, b.kopruSabahDene, b.kopruCevaplar, b.kopruYolDene, b.kopruRota)) etkin(d, hazir)
         b.kopruYolEkran.isVisible = hazir && b.kopruYol.isChecked
         if (s != null) b.kopruYolEkran.setText(if (YolTarifi.ekranVar(s)) R.string.kopru_yol_ekran_var else R.string.kopru_yol_ekran_yok)
         pilUyarisi(s)
+        takvimYenile(s)
         b.kopruCevaplarAlt.text = s?.let { Kopru.hazirCevaplar(it).joinToString(" · ") }.orEmpty()
 
         etkin(b.kopruKodGizle, b.kopruSms.isChecked)
@@ -444,6 +474,32 @@ class KopruActivity : AppCompatActivity() {
         b.kopruPilUyari.isChecked = s == null || saatAyari(s).getBoolean(PIL_UYARI, true)
         b.kopruPilUyari.setOnCheckedChangeListener { _, acik -> s?.let { saatAyari(it).edit { putBoolean(PIL_UYARI, acik) } } }
     }
+
+    private fun takvimYenile(s: GBDevice?) {
+        val izin = PermissionsUtils.checkPermission(this, Manifest.permission.READ_CALENDAR)
+        etkin(b.kopruTakvim, s?.isInitialized == true)
+        b.kopruTakvim.isSaveEnabled = false
+        b.kopruTakvim.setOnCheckedChangeListener(null)
+        b.kopruTakvim.isChecked = s != null && izin && saatAyari(s).getBoolean(DeviceSettingsPreferenceConst.PREF_SYNC_CALENDAR, false)
+        b.kopruTakvim.setOnCheckedChangeListener { _, acik ->
+            if (acik && !HuaweiDeviceStateManager.get(s!!).supportsCalendarEvents()) Toast.makeText(this, R.string.kopru_takvim_desteksiz, Toast.LENGTH_LONG).show()
+            else if (acik && !izin) takvimIzni.launch(Manifest.permission.READ_CALENDAR)
+            else takvimYaz(acik)
+            yenile()
+        }
+    }
+
+    private fun takvimYaz(acik: Boolean) {
+        val s = saat()?.takeIf { it.isInitialized } ?: return
+        saatAyari(s).edit { putBoolean(DeviceSettingsPreferenceConst.PREF_SYNC_CALENDAR, acik) }
+        GBApplication.deviceService(s).onSendConfiguration(DeviceSettingsPreferenceConst.PREF_SYNC_CALENDAR)
+        // Servis, takvimdeki değişiklikleri izlemeye izin gelince başlasın
+        s.sendDeviceUpdateIntent(this)
+    }
+
+    private fun yedekEkrani(uri: Uri, is_: String) = startActivity(
+        Intent(this, BackupRestoreProgressActivity::class.java).putExtra(BackupRestoreProgressActivity.EXTRA_URI, uri).putExtra(BackupRestoreProgressActivity.EXTRA_ACTION, is_)
+    )
 
     private fun cevaplariDuzenle() {
         val s = saat() ?: return

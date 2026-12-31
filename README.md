@@ -28,7 +28,11 @@ Saat Köprüsü, Huawei Watch GT 5'i Huawei Health olmadan kullanmanızı sağla
 - **Kadranlar:** Saatinizdeki kadranları görselleriyle görüntüleyebilir, seçebilir, silebilir ve yenilerini yükleyebilirsiniz.
 - **Hava durumu:** Seçtiğiniz şehrin hava durumu saatte ve uygulamada gösterilir. Konumunuza erişilmez.
 - **Sabah özeti:** Enerji puanınız, uyku süreniz, hava durumu ve saatin pil düzeyi her sabah tek bildirimde sunulur.
-- **Sağlık:** Adım, nabız ve uyku kayıtları saatten alınır ve grafik olarak gösterilir.
+- **Sağlık ve uyku:** Haftanız önceki haftayla karşılaştırılır; stres ve kandaki oksijen gün boyu grafikte görünür. İsterseniz özet pazar akşamı saatinize gelir.
+- **Sağlık uyarıları:** Yüksek ve düşük nabız, düşük oksijen ve uzun oturma uyarılarını telefondan ayarlayabilirsiniz. Bunlar tıbbi ölçüm değildir.
+- **Rota:** GPX dosyasındaki bir yolu saate yükleyebilirsiniz.
+- **Takvim:** Önünüzdeki yedi günün randevuları saatin takvimine aktarılır. Bu özellik kapalı olarak gelir.
+- **Yedekleme:** Ayarlarınızı ve sağlık kayıtlarınızı tek dosyaya kaydedip geri yükleyebilirsiniz.
 - **Diğer:** Saati çaldırma, saat alarmları, saatten aranacak kişiler, müzik kumandası, pil uyarısı.
 
 ## Saatle kullanılan uygulamalar
@@ -78,6 +82,7 @@ Uygulama internete bağlanamaz, dolayısıyla bildirimlerinizi bir sunucuya gön
 |---|---|
 | Yakındaki cihazlar | Saatle Bluetooth üzerinden iletişim kurmak için |
 | Bildirim erişimi | WhatsApp, SMS, aramalar ve isterseniz belirlediğiniz bir sitenin hatırlatmaları ile Google Haritalar'ın yol tarifini saate iletmek için. İstemediğiniz bildirim türlerini uygulamadan kapatabilirsiniz |
+| Takvim (isteğe bağlı) | Yalnız **Takvim randevuları** seçeneğini açarsanız istenir. Randevuların adını, saatini ve yerini saate iletmek için |
 | Arka planda çalışma | Telefon uyku modundayken de bildirimleri iletebilmek için |
 
 Uygulama; internet, konum, rehber, SMS okuma ve arama kaydı izinlerini **istemez**. Hava durumu ayrı bir eklentidir. İnternete yalnız bu eklenti bağlanır, [Open-Meteo](https://open-meteo.com) hizmetine yalnız seçtiğiniz şehri sorar ve bildirimlerinize erişemez.

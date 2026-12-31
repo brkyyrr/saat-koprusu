@@ -28,7 +28,11 @@ Saat Köprüsü ("Watch Bridge") is a free Android app for using the Huawei Watc
 - **Watch faces:** see the faces on your watch as pictures, then switch, delete or install one.
 - **Weather:** shows the city you choose, on the watch and in the app. Your location is never read.
 - **Morning summary:** one notification with your energy score, your sleep, the weather and the watch battery.
-- **Health:** steps, heart rate and sleep from the watch, shown as charts.
+- **Health and sleep:** your week compared with the one before, and all-day charts of stress and blood oxygen. If you like, the summary goes to the watch on Sunday evenings.
+- **Health alerts:** set alerts for high and low heart rate, low oxygen and sitting too long from your phone. These are not medical measurements.
+- **Routes:** load the track in a GPX file onto the watch.
+- **Calendar:** appointments for the next seven days go to the watch calendar. Off by default.
+- **Backup:** save your settings and health records to one file and restore them.
 - **More:** ring the watch, watch alarms, contacts to call from the watch, music control, low battery alert.
 
 ## Apps you use with the watch
@@ -78,6 +82,7 @@ The app cannot go online, so it cannot send your notifications to a server. It w
 |---|---|
 | Nearby devices | To talk to the watch over Bluetooth |
 | Notification access | To pass WhatsApp, texts, calls and, if you choose, reminders from one site and Google Maps directions to the watch. You can turn each one off |
+| Calendar (optional) | Asked only if you turn on **Calendar appointments**. To pass the name, time and place of appointments to the watch |
 | Background use | So messages arrive while the phone sleeps |
 
 It does **not** ask for internet, location, contacts, SMS or call log access. Weather is a separate add-on: only that part goes online, it asks [Open-Meteo](https://open-meteo.com) only about the city you chose, and it cannot see your notifications.

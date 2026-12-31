@@ -10,6 +10,7 @@ import androidx.core.content.edit
 import androidx.core.content.getSystemService
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
+import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice
 import nodomain.freeyourgadget.gadgetbridge.model.NotificationSpec
 import nodomain.freeyourgadget.gadgetbridge.model.NotificationType
 import nodomain.freeyourgadget.gadgetbridge.model.RecordedDataTypes
@@ -66,18 +67,25 @@ object SabahOzeti {
         if (!acik() || hazirlaniyor || !vakti(LocalDateTime.now(), saat())) return
         if (ayarlar.getString(GITTI, null) == LocalDate.now().toString() || Kopru.bagliSaat() == null) return
         hazirlaniyor = true
+        esitleyip("sabah-ozeti", { hazirlaniyor = false }) {
+            HavaDurumu.saatIcin()
+            if (gonder()) ayarlar.edit { putString(GITTI, LocalDate.now().toString()) }
+        }
+    }
+
+    /** Saatteki kayıtları alır, bekler, sonra işi yapar. Bu sürede telefon uyumaz. Haftalık özet de kullanır. */
+    internal fun esitleyip(ad: String, bitince: () -> Unit, yap: () -> Unit) {
         val kilit = GBApplication.getContext().getSystemService<PowerManager>()
-            ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "saatkoprusu:sabah")?.apply { acquire(ESITLEME_MS + 30_000) }
-        thread(name = "sabah-ozeti", isDaemon = true) {
+            ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "saatkoprusu:$ad")?.apply { acquire(ESITLEME_MS + 30_000) }
+        thread(name = ad, isDaemon = true) {
             try {
                 Kopru.esitle()
                 Thread.sleep(ESITLEME_MS)
-                HavaDurumu.saatIcin()
-                if (gonder()) ayarlar.edit { putString(GITTI, LocalDate.now().toString()) }
+                yap()
             } catch (e: Exception) {
-                LOG.warn("Sabah özeti gönderilemedi", e)
+                LOG.warn("{} gönderilemedi", ad, e)
             } finally {
-                hazirlaniyor = false
+                bitince()
                 if (kilit?.isHeld == true) kilit.release()
             }
         }
@@ -89,14 +97,19 @@ object SabahOzeti {
         val c = GBApplication.getContext()
         val ozet = Saglik.oku(s)
         val satirlar = metin(ozet?.uykuDk ?: 0, HavaDurumu.guncel(), s.getBatteryLevel(0), { id, a -> c.getString(id, *a) }, ozet?.enerji?.puan ?: 0)
+        bildir(s, c.getString(R.string.kopru_sabah_baslik), satirlar)
+        return true
+    }
+
+    internal fun bildir(s: GBDevice, baslik: String, govde: String) {
+        val c = GBApplication.getContext()
         GBApplication.deviceService(s).onNotification(NotificationSpec().apply {
             type = NotificationType.GENERIC_SMS
             sourceAppId = c.packageName
             sourceName = c.getString(R.string.app_name)
-            title = c.getString(R.string.kopru_sabah_baslik)
-            body = satirlar
+            title = baslik
+            body = govde
         })
-        return true
     }
 
     fun metin(uykuDk: Int, hava: WeatherSpec?, pil: Int, yazi: (Int, Array<Any>) -> String, enerji: Int = 0): String = buildList {

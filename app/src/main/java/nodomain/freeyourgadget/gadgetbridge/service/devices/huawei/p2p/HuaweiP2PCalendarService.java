@@ -45,6 +45,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import nodomain.freeyourgadget.gadgetbridge.kopru.Kopru;
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.HuaweiPacket;
@@ -204,13 +205,13 @@ public class HuaweiP2PCalendarService extends HuaweiBaseP2PService {
             endDate = calendarEvent.getEnd();
         }
 
-        ret.addProperty("account_name", truncateToHexBytes(calendarEvent.getCalAccountName(), 64));
+        ret.addProperty("account_name", truncateToHexBytes(Kopru.takvimAdi(calendarEvent.getCalAccountName()), 64));
         ret.addProperty("account_type", truncateToHexBytes(calendarEvent.getCalAccountType(), 64));
         ret.addProperty("all_day", calendarEvent.isAllDay() ? 1 : 0);
         ret.addProperty("calendar_color", calendarEvent.getCalendarColor());
-        ret.addProperty("calendar_displayName", truncateToHexBytes(calendarEvent.getCalName(), 64));
+        ret.addProperty("calendar_displayName", truncateToHexBytes(Kopru.takvimAdi(calendarEvent.getCalName()), 64));
         ret.addProperty("calendar_id", valueOrEmpty(calendarEvent.getCalendarId(), "0"));
-        ret.addProperty("description", truncateToHexBytes(calendarEvent.getDescription(), 512));
+        ret.addProperty("description", Kopru.getAcik() ? "" : truncateToHexBytes(calendarEvent.getDescription(), 512));
         ret.addProperty("dtend", endDate);
         ret.addProperty("dtstart", startDate);
         ret.addProperty("event_id", String.valueOf(calendarEvent.getId()));

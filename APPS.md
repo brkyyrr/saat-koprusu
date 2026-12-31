@@ -12,7 +12,7 @@ The **Apps** tab in Saat Köprüsü has five small apps made for the Huawei Watc
 | [Workout timer](#workout-timer) | Times your sets and rests, and notifies the watch when each one ends |
 | [Wrist music](#wrist-music) | Creates music that follows your heart rate and the movement of your phone |
 
-The [energy score](#energy-score) on the **Today** tab is also explained here.
+The [energy score](#energy-score) on the **Today** tab, the [health and sleep](#health-and-sleep) screen and [loading a route](#loading-a-route) are also explained here.
 
 ## Using the watch's music card
 
@@ -86,6 +86,33 @@ The **Today** tab and the morning summary show a score from 0 to 100. It is this
 | High heart rate | Takes off 1 point every 4 minutes |
 
 If you did not sleep with the watch on, no score is shown. Comparing your night heart rate needs at least three recorded nights in the previous 14 days.
+
+## Health and sleep
+
+On the **Today** tab, tap the **Health and sleep** card.
+
+| Section | What it does |
+|---|---|
+| Your week | Compares your average steps, sleep, night heart rate and morning energy of the last 7 days with the week before. Turn on **Send to the watch on Sundays at 20:00** to get it on the watch too |
+| Stress | Shows the stress measurements of the last 24 hours. The first time, a one-minute starting measurement is needed |
+| Blood oxygen | Shows the oxygen measurements of the last 24 hours |
+| Watch alerts | Sets alerts for high heart rate, low heart rate, low oxygen and sitting too long. The watch raises the alerts itself |
+
+**Good to know**
+
+- The weekly comparison needs at least three recorded days in both weeks. Days without measurements are left out of the averages.
+- Sections your watch does not support are hidden and named at the end of the page.
+- Measuring stress and oxygen drains the watch battery faster. Both are off by default.
+
+> **Important:** The measurements and alerts are not for medical use. If you feel unwell, do not wait for an alert; see a doctor.
+
+## Loading a route
+
+1. Download the track you want to follow as a **GPX** file from a route site.
+2. With the watch connected, tap **Load a route** on the **Apps** tab and choose the file.
+3. Confirm the installation on the screen that opens.
+
+Google Maps does not export its directions as GPX; for turns from Google Maps, use [Directions](#directions).
 
 ## Site reminders
 
@@ -162,12 +189,16 @@ The music is not a recording. Your phone creates it as you listen:
 | Medicine and water: sample notification on the watch | Tested on a Watch GT 5, works |
 | Medicine and water: alarm, phone notification, buttons and history | Tested on a phone, works |
 | Energy score | The calculation was tested with sample values. How well it fits a person was not measured |
+| Sending the weekly summary to the watch | Tested on a Watch GT 5, works |
+| Backup and restore | Tested on a phone and an emulator, works |
+| Loading a route | A sample route was sent to the watch. Following it on the watch was not yet tested |
+| Stress, oxygen, health alerts and calendar | The Watch GT 5 reports that it supports these. Not yet tested on the watch |
 | Replying **Taken**, **Drank**, **Done** or **Snooze** from the watch | Not yet tested on a Watch GT 5 |
 | Taking the tempo from your heart rate | Not yet tested on a Watch GT 5 |
 
 ## Permissions and privacy
 
-No new permission was added for these apps. Directions uses the existing notification access. Saat Köprüsü has no internet permission. See the [security report](SECURITY.md).
+The five apps need no extra permission. Directions uses the existing notification access. The **Calendar appointments** option on the **Watch** tab asks for permission to read the calendar when you turn it on. Saat Köprüsü has no internet permission. See the [security report](SECURITY.md).
 
 ## If something does not work
 

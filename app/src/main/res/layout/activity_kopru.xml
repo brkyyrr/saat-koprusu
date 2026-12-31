@@ -50,6 +50,15 @@
                         <TextView style="@style/KopruMetin" android:layout_marginTop="6dp" android:text="@string/kopru_enerji_not" android:textSize="12sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/kopruSaglikUyku" style="@style/KopruKart" android:layout_marginTop="20dp" android:clickable="true" android:focusable="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="20dp" android:paddingVertical="18dp">
+                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:importantForAccessibility="no" android:src="@drawable/ic_heart" app:tint="@color/kopru_vurgu" />
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="18dp" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/KopruBaslik" android:text="@string/kopru_saglik_uyku" />
+                            <TextView style="@style/KopruMetin" android:layout_marginTop="2dp" android:text="@string/kopru_saglik_uyku_alt" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
                 <com.google.android.material.card.MaterialCardView android:id="@+id/kopruHavaKart" style="@style/KopruKart" android:layout_marginTop="20dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
                         <LinearLayout android:id="@+id/kopruHavaVar" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
@@ -136,6 +145,15 @@
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:id="@+id/kopruRota" style="@style/KopruKart" android:clickable="true" android:focusable="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="20dp" android:paddingVertical="18dp">
+                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:importantForAccessibility="no" android:src="@drawable/ic_map" app:tint="@color/kopru_vurgu" />
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="18dp" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/KopruBaslik" android:text="@string/kopru_rota" />
+                            <TextView style="@style/KopruMetin" android:layout_marginTop="2dp" android:text="@string/kopru_rota_kart" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
                 <com.google.android.material.card.MaterialCardView android:id="@+id/kopruUygulamaHatirlat" style="@style/KopruKart" android:clickable="true" android:focusable="true">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="20dp" android:paddingVertical="18dp">
                         <ImageView android:layout_width="32dp" android:layout_height="32dp" android:importantForAccessibility="no" android:src="@drawable/kopru_ilac" app:tint="@color/kopru_vurgu" />
@@ -197,6 +215,8 @@
                             <TextView android:id="@+id/kopruSabahSaatAlt" style="@style/KopruAltMetin" />
                         </LinearLayout>
                         <com.google.android.material.button.MaterialButton android:id="@+id/kopruSabahDene" style="@style/KopruSatir" android:text="@string/kopru_sabah_dene" app:icon="@drawable/ic_wb_twilight" />
+                        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/kopruTakvim" style="@style/KopruAnahtar" android:text="@string/kopru_takvim_ac" />
+                        <TextView style="@style/KopruAltMetin" android:text="@string/kopru_takvim_alt" />
                         <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/kopruPilUyari" style="@style/KopruAnahtar" android:text="@string/kopru_pil_uyari" />
                         <TextView style="@style/KopruAltMetin" android:text="@string/kopru_pil_uyari_alt" />
                         <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/kopruMuzik" style="@style/KopruAnahtar" android:text="@string/kopru_muzik" />
@@ -211,6 +231,14 @@
                         <com.google.android.material.button.MaterialButton android:id="@+id/kopruSaglik" style="@style/KopruSatir" android:text="@string/kopru_saglik" app:icon="@drawable/ic_heart" />
                         <com.google.android.material.button.MaterialButton android:id="@+id/kopruSaatAyar" style="@style/KopruSatir" android:text="@string/kopru_saat_ayar" app:icon="@drawable/ic_settings" />
                         <com.google.android.material.button.MaterialButton android:id="@+id/kopruHepsi" style="@style/KopruSatir" android:text="@string/kopru_hepsi" app:icon="@drawable/ic_devices_other" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView style="@style/KopruKart">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+                        <TextView style="@style/KopruBaslik" android:text="@string/kopru_yedek" android:layout_marginBottom="4dp" android:accessibilityHeading="true" />
+                        <TextView style="@style/KopruMetin" android:text="@string/kopru_yedek_alt" android:textSize="13sp" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/kopruYedekAl" style="@style/KopruSatir" android:text="@string/kopru_yedek_al" app:icon="@drawable/ic_file_save" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/kopruYedekDon" style="@style/KopruSatir" android:text="@string/kopru_yedek_don" app:icon="@drawable/ic_file_open" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
                 <TextView android:id="@+id/kopruAltBilgi" style="@style/KopruMetin" android:layout_marginTop="20dp" android:gravity="center" android:textSize="12sp" />

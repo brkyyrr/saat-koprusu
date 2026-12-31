@@ -1506,7 +1506,8 @@ public class HuaweiSupportProvider {
                     break;
                 case DeviceSettingsPreferenceConst.PREF_SYNC_CALENDAR:
                 case DeviceSettingsPreferenceConst.PREF_CALENDAR_LOOKAHEAD_DAYS:
-                    HuaweiP2PCalendarService.getRegisteredInstance(huaweiP2PManager).restartSynchronization();
+                    final HuaweiP2PCalendarService takvim = HuaweiP2PCalendarService.getRegisteredInstance(huaweiP2PManager);
+                    if (takvim != null) takvim.restartSynchronization();
                     break;
                 case DeviceSettingsPreferenceConst.PREF_UPLOAD_NOTIFICATIONS_APP_ICON:
                     startUploadNotificationsAppIcons();
@@ -2605,7 +2606,7 @@ public class HuaweiSupportProvider {
             final String trackName = options.getString(HuaweiGpxRouteInstallHandler.EXTRA_TRACK_NAME);
             HuaweiRouteTrack track = HuaweiGPSTrackConverter.getTrack(getDeviceState(), huaweiGpxRouteInstallHandler.getGpxFile(), trackName);
             HuaweiP2PFitnessData huaweiP2PFitnessData = HuaweiP2PFitnessData.getRegisteredInstance(huaweiP2PManager);
-            huaweiP2PFitnessData.sendTrack(track);
+            if (huaweiP2PFitnessData != null) huaweiP2PFitnessData.sendTrack(track);
             return;
         }
 

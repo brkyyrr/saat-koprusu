@@ -12,7 +12,7 @@ Saat Köprüsü'nün **Uygulamalar** sekmesinde, Huawei Watch GT 5 ile birlikte 
 | [Antrenman sayacı](#antrenman-sayacı) | Set ve dinlenme sürelerini sayar, süre bitince saatinize bildirim gönderir |
 | [Bilekten müzik](#bilekten-müzik) | Nabzınızla ve telefonun hareketiyle değişen müzik üretir |
 
-**Bugün** sekmesindeki [enerji puanı](#enerji-puanı) da bu sayfada açıklanır.
+**Bugün** sekmesindeki [enerji puanı](#enerji-puanı) ile [sağlık ve uyku](#sağlık-ve-uyku) ekranı ve [rota yükleme](#rota-yükleme) da bu sayfada açıklanır.
 
 ## Saatin müzik kartı nasıl kullanılır
 
@@ -86,6 +86,33 @@ Yön, Haritalar'ın simgesinden veya yazısından tanınır. Tanınamazsa düz o
 | Yüksek nabız | Her 4 dakikada 1 puan düşer |
 
 Gece saatle uyumadıysanız puan gösterilmez. Gece nabzının karşılaştırılması için önceki 14 günde en az üç gecelik kayıt gerekir.
+
+## Sağlık ve uyku
+
+**Bugün** sekmesindeki **Sağlık ve uyku** kartına dokunun.
+
+| Bölüm | Ne yapar |
+|---|---|
+| Haftan | Son 7 günün günlük adım, uyku, gece nabzı ve sabah enerjisi ortalamalarını önceki haftayla karşılaştırır. **Pazar 20:00'de saate gönder** seçeneğini açarsanız özet saatinize de gelir |
+| Stres | Son 24 saatin stres ölçümlerini gösterir. İlk açılışta bir dakikalık başlangıç ölçümü gerekir |
+| Kandaki oksijen | Son 24 saatin oksijen ölçümlerini gösterir |
+| Saatin uyarıları | Yüksek nabız, düşük nabız, düşük oksijen ve uzun oturma uyarılarını ayarlar. Uyarıyı saatin kendisi verir |
+
+**Bilmeniz gerekenler**
+
+- Haftalık karşılaştırma için iki haftada da en az üç günlük kayıt gerekir. Ölçülmeyen günler ortalamaya katılmaz.
+- Saatinizin desteklemediği bölümler gizlenir ve sayfanın sonunda adıyla belirtilir.
+- Stres ve oksijen ölçümü saatin pilini daha çabuk tüketir. İkisi de kapalı olarak gelir.
+
+> **Önemli:** Ölçümler ve uyarılar tıbbi amaçlı değildir. Kendinizi kötü hissediyorsanız uyarı beklemeden bir doktora başvurun.
+
+## Rota yükleme
+
+1. İzlemek istediğiniz yolu bir rota sitesinden **GPX** dosyası olarak telefonunuza indirin.
+2. Saat bağlıyken **Uygulamalar** sekmesinde **Rota yükle** seçeneğine dokunup dosyayı seçin.
+3. Açılan ekranda yüklemeyi onaylayın.
+
+Google Haritalar yol tarifini GPX olarak vermez; oradaki dönüşler için [yol tarifi](#yol-tarifi) özelliğini kullanın.
 
 ## Site hatırlatmaları
 
@@ -162,12 +189,16 @@ Müzik, hazır bir kayıt çalmak yerine telefonunuzda anlık olarak üretilir:
 | İlaç ve su: örnek bildirimin saatte görünmesi | Watch GT 5 üzerinde denendi, çalışıyor |
 | İlaç ve su: alarm, telefon bildirimi, düğmeler ve kayıt | Telefonda denendi, çalışıyor |
 | Enerji puanı | Hesap, örnek değerlerle denendi. Sonucun kişiye uygunluğu ölçülmedi |
+| Haftalık özetin saate gönderilmesi | Watch GT 5 üzerinde denendi, çalışıyor |
+| Yedek alma ve geri yükleme | Telefonda ve sanal telefonda denendi, çalışıyor |
+| Rota yükleme | Örnek rota saate gönderildi. Rotanın saatte izlenmesi henüz denenmedi |
+| Stres, oksijen, sağlık uyarıları ve takvim | Watch GT 5 bu özellikleri desteklediğini bildiriyor. Saat üzerinde henüz denenmedi |
 | Saatten **Aldım**, **İçtim**, **Bitti** veya **Ertele** yanıtı | Watch GT 5 üzerinde henüz denenmedi |
 | Tempoyu nabızdan alma | Watch GT 5 üzerinde henüz denenmedi |
 
 ## İzinler ve gizlilik
 
-Bu uygulamalar için yeni bir izin eklenmemiştir. Yol tarifi, var olan bildirim erişimini kullanır. Saat Köprüsü'nün internet izni yoktur. Ayrıntılar [güvenlik raporundadır](GUVENLIK.md).
+Beş uygulama için ek bir izin gerekmez. Yol tarifi, var olan bildirim erişimini kullanır. **Saat** sekmesindeki **Takvim randevuları** seçeneği, açtığınızda takvimi okuma izni ister. Saat Köprüsü'nün internet izni yoktur. Ayrıntılar [güvenlik raporundadır](GUVENLIK.md).
 
 ## Sorun yaşarsanız
 

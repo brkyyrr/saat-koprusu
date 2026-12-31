@@ -49,6 +49,7 @@ object Kopru {
     const val AYAR_YOL = "kopru_yol"
     const val AYAR_SABAH = "kopru_sabah"
     const val AYAR_SABAH_SAAT = "kopru_sabah_saat"
+    const val AYAR_HAFTA = "kopru_hafta"
     const val AYAR_EKRAN_ACIKKEN = "notifications_generic_whenscreenon"
     const val AYAR_RAHATSIZ_ETME = "notification_filter"
     private const val KURULDU = "kopru_kuruldu"
@@ -336,6 +337,10 @@ object Kopru {
     @JvmStatic
     fun bagliSaat(): GBDevice? = GBApplication.app().deviceManager?.devices?.firstOrNull { it.isInitialized }
 
+    /** Google takvimlerinin adı çoğunlukla e-posta adresidir; adres saate gönderilmez. */
+    @JvmStatic
+    fun takvimAdi(ad: String?): String = if (!acik) ad.orEmpty() else ad?.takeUnless { '@' in it } ?: GBApplication.getContext().getString(R.string.kopru_takvim)
+
     /** Saatteki uyku, nabız ve adım kayıtlarını telefona alır. */
     fun esitle() {
         bagliSaat()?.let { GBApplication.deviceService(it).onFetchRecordedData(RecordedDataTypes.TYPE_SYNC) }
@@ -351,7 +356,7 @@ object Kopru {
         LocalBroadcastManager.getInstance(baglam).registerReceiver(object : BroadcastReceiver() {
             override fun onReceive(c: Context, niyet: Intent) {
                 val bagli = bagliSaat() != null
-                if (bagli && !bagliydi) sira.postDelayed({ HavaDurumu.yenile(zorla = true); SabahOzeti.gerekirseGonder() }, BAGLANTI_SONRASI_MS)
+                if (bagli && !bagliydi) sira.postDelayed({ HavaDurumu.yenile(zorla = true); SabahOzeti.gerekirseGonder(); Haftalik.gerekirseGonder() }, BAGLANTI_SONRASI_MS)
                 if (!bagli) Kadranlar.taze = false
                 bagliydi = bagli
             }
@@ -363,6 +368,7 @@ object Kopru {
             }
         }, HAVA_ARALIGI_MS)
         SabahOzeti.kur(baglam)
+        Haftalik.kur(baglam)
         Hatirlatma.kontrol(baglam)
     }
 
